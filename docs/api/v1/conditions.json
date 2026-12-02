@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-01T09:05:40Z",
+  "generated_at": "2026-12-02T05:34:03Z",
   "rule_version": "0.1",
   "as_of": "2026-12-01",
   "source": "Open-Meteo forecast API (best match, model not named in response); Open-Meteo marine API; ERA5 archive for past days",
@@ -132,21 +132,21 @@
     },
     {
       "date": "2026-11-30",
-      "rain_mm": 7.5,
+      "rain_mm": 7.7,
       "rain_src": "archive",
-      "flow_idx": 65.493,
+      "flow_idx": 65.593,
       "ground_idx": 103.428,
-      "rain_shadow": 22.47,
+      "rain_shadow": 22.67,
       "air_temp_mean_c": 14.3,
       "water_temp_est_c": 12.9
     },
     {
       "date": "2026-12-01",
-      "rain_mm": 1.6,
+      "rain_mm": 2.9,
       "rain_src": "forecast",
-      "flow_idx": 63.494,
-      "ground_idx": 106.874,
-      "rain_shadow": 18.0,
+      "flow_idx": 64.334,
+      "ground_idx": 106.884,
+      "rain_shadow": 19.45,
       "air_temp_mean_c": 13.3,
       "water_temp_est_c": 13.0
     },
@@ -154,68 +154,68 @@
       "date": "2026-12-02",
       "rain_mm": 0.0,
       "rain_src": "forecast",
-      "flow_idx": 57.944,
-      "ground_idx": 110.017,
-      "rain_shadow": 13.14,
-      "air_temp_mean_c": 12.9,
-      "water_temp_est_c": 12.8
+      "flow_idx": 59.35,
+      "ground_idx": 110.111,
+      "rain_shadow": 14.2,
+      "air_temp_mean_c": 13.3,
+      "water_temp_est_c": 12.9
     },
     {
       "date": "2026-12-03",
-      "rain_mm": 16.9,
+      "rain_mm": 6.78,
       "rain_src": "forecast",
-      "flow_idx": 60.6,
-      "ground_idx": 112.511,
-      "rain_shadow": 26.49,
-      "air_temp_mean_c": 12.1,
-      "water_temp_est_c": 12.6
+      "flow_idx": 56.805,
+      "ground_idx": 112.743,
+      "rain_shadow": 17.14,
+      "air_temp_mean_c": 12.4,
+      "water_temp_est_c": 12.7
     },
     {
       "date": "2026-12-04",
-      "rain_mm": 7.1,
+      "rain_mm": 4.1,
       "rain_src": "forecast",
-      "flow_idx": 66.54,
-      "ground_idx": 115.196,
-      "rain_shadow": 26.44,
-      "air_temp_mean_c": 11.0,
-      "water_temp_est_c": 12.3
+      "flow_idx": 56.565,
+      "ground_idx": 115.041,
+      "rain_shadow": 16.61,
+      "air_temp_mean_c": 11.6,
+      "water_temp_est_c": 12.5
     },
     {
       "date": "2026-12-05",
       "rain_mm": 0.0,
       "rain_src": "forecast",
-      "flow_idx": 63.436,
-      "ground_idx": 118.394,
-      "rain_shadow": 19.3,
-      "air_temp_mean_c": 11.6,
+      "flow_idx": 52.958,
+      "ground_idx": 117.246,
+      "rain_shadow": 12.13,
+      "air_temp_mean_c": 10.3,
       "water_temp_est_c": 12.0
     },
     {
       "date": "2026-12-06",
-      "rain_mm": 0.0,
+      "rain_mm": 13.0,
       "rain_src": "forecast",
-      "flow_idx": 57.092,
-      "ground_idx": 121.186,
-      "rain_shadow": 14.09,
-      "air_temp_mean_c": 10.1,
+      "flow_idx": 54.163,
+      "ground_idx": 119.025,
+      "rain_shadow": 21.85,
+      "air_temp_mean_c": 10.3,
       "water_temp_est_c": 11.2
     },
     {
       "date": "2026-12-07",
-      "rain_mm": 0.0,
+      "rain_mm": 0.2,
       "rain_src": "forecast",
-      "flow_idx": 51.383,
-      "ground_idx": 123.26,
-      "rain_shadow": 10.29,
-      "air_temp_mean_c": 10.5,
-      "water_temp_est_c": 10.6
+      "flow_idx": 55.346,
+      "ground_idx": 120.87,
+      "rain_shadow": 16.15,
+      "air_temp_mean_c": 9.6,
+      "water_temp_est_c": 10.5
     }
   ],
   "rain_30d": {
     "from": "2026-11-02",
     "to": "2026-12-01",
-    "total_mm": 189.2,
-    "forecast_mm": 1.6,
+    "total_mm": 190.7,
+    "forecast_mm": 2.9,
     "storms": [
       {
         "start": "2026-11-03",
@@ -248,13 +248,13 @@
       {
         "start": "2026-11-29",
         "end": "2026-12-01",
-        "total_mm": 21.2,
+        "total_mm": 22.7,
         "wettest_day_mm": 12.1,
         "includes_forecast": true
       }
     ]
   },
-  "water_temp_trend": "falling",
+  "water_temp_trend": "steady",
   "flow_trend": "falling",
   "gauge": {
     "source": "CoCoRaHS volunteer gauges via NOAA ACIS; automated gauges from CDEC, OneShoreline and NOAA ACIS",
@@ -274,27 +274,27 @@
           },
           {
             "date": "2026-11-26",
-            "inches": null
+            "inches": 0.0
           },
           {
             "date": "2026-11-27",
-            "inches": null
+            "inches": 0.0
           },
           {
             "date": "2026-11-28",
-            "inches": null
+            "inches": 0.0
           },
           {
             "date": "2026-11-29",
-            "inches": null
+            "inches": 0.0
           },
           {
             "date": "2026-11-30",
-            "inches": null
+            "inches": 0.79
           },
           {
             "date": "2026-12-01",
-            "inches": null
+            "inches": 0.29
           }
         ]
       },
@@ -331,7 +331,7 @@
           },
           {
             "date": "2026-12-01",
-            "inches": null
+            "inches": 0.44
           }
         ]
       },
@@ -364,7 +364,7 @@
           },
           {
             "date": "2026-11-30",
-            "inches": null
+            "inches": 0.22
           },
           {
             "date": "2026-12-01",
@@ -426,7 +426,7 @@
           },
           {
             "date": "2026-11-30",
-            "inches": null
+            "inches": 0.15
           },
           {
             "date": "2026-12-01",
