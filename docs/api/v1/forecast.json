@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-04T16:44:01Z",
+  "generated_at": "2026-12-05T02:04:18Z",
   "rule_version": "0.1",
   "issue_date": "2026-12-04",
   "issued_at_utc": "2026-12-04T16:43:58Z",
@@ -67,12 +67,12 @@
         }
       },
       "ground_normal": {
-        "normal_idx": 39.752,
-        "pct_of_normal": 290.1,
+        "normal_idx": 42.358,
+        "pct_of_normal": 272.3,
         "compared_to_normal": "above",
-        "years": 28,
+        "years": 29,
         "normal_from": "1998-10-01",
-        "normal_to": "2026-11-28"
+        "normal_to": "2026-12-04"
       }
     },
     {
@@ -130,7 +130,7 @@
         "compared_to_normal": "above",
         "years": 28,
         "normal_from": "1998-10-01",
-        "normal_to": "2026-11-28"
+        "normal_to": "2026-12-04"
       }
     },
     {
@@ -188,7 +188,7 @@
         "compared_to_normal": "above",
         "years": 28,
         "normal_from": "1998-10-01",
-        "normal_to": "2026-11-28"
+        "normal_to": "2026-12-04"
       }
     },
     {
@@ -246,7 +246,7 @@
         "compared_to_normal": "above",
         "years": 28,
         "normal_from": "1998-10-01",
-        "normal_to": "2026-11-28"
+        "normal_to": "2026-12-04"
       }
     },
     {
@@ -304,7 +304,7 @@
         "compared_to_normal": "above",
         "years": 28,
         "normal_from": "1998-10-01",
-        "normal_to": "2026-11-28"
+        "normal_to": "2026-12-04"
       }
     },
     {
@@ -362,7 +362,7 @@
         "compared_to_normal": "above",
         "years": 28,
         "normal_from": "1998-10-01",
-        "normal_to": "2026-11-28"
+        "normal_to": "2026-12-04"
       }
     },
     {
@@ -420,7 +420,7 @@
         "compared_to_normal": "above",
         "years": 28,
         "normal_from": "1998-10-01",
-        "normal_to": "2026-11-28"
+        "normal_to": "2026-12-04"
       }
     }
   ]
