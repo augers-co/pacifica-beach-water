@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-06T16:54:07Z",
+  "generated_at": "2026-12-06T17:51:25Z",
   "rule_version": "0.1",
   "as_of": "2026-12-06",
   "source": "Open-Meteo forecast API (best match, model not named in response); Open-Meteo marine API; ERA5 archive for past days",
@@ -147,7 +147,7 @@
       "flow_idx": 49.451,
       "ground_idx": 119.927,
       "rain_shadow": 9.39,
-      "air_temp_mean_c": 9.5,
+      "air_temp_mean_c": 9.6,
       "water_temp_est_c": 11.6
     },
     {
@@ -167,8 +167,8 @@
       "flow_idx": 40.056,
       "ground_idx": 122.086,
       "rain_shadow": 5.0,
-      "air_temp_mean_c": 12.3,
-      "water_temp_est_c": 10.8
+      "air_temp_mean_c": 12.4,
+      "water_temp_est_c": 10.9
     },
     {
       "date": "2026-12-09",
@@ -177,37 +177,37 @@
       "flow_idx": 36.05,
       "ground_idx": 122.429,
       "rain_shadow": 3.65,
-      "air_temp_mean_c": 13.3,
+      "air_temp_mean_c": 13.2,
       "water_temp_est_c": 10.7
     },
     {
       "date": "2026-12-10",
-      "rain_mm": 0.1,
+      "rain_mm": 0.0,
       "rain_src": "forecast",
-      "flow_idx": 32.495,
+      "flow_idx": 32.445,
       "ground_idx": 122.361,
-      "rain_shadow": 2.77,
+      "rain_shadow": 2.67,
       "air_temp_mean_c": 12.9,
       "water_temp_est_c": 10.7
     },
     {
       "date": "2026-12-11",
-      "rain_mm": 0.2,
+      "rain_mm": 0.5,
       "rain_src": "forecast",
-      "flow_idx": 29.396,
-      "ground_idx": 121.94,
-      "rain_shadow": 2.22,
-      "air_temp_mean_c": 11.4,
-      "water_temp_est_c": 10.6
+      "flow_idx": 29.451,
+      "ground_idx": 121.935,
+      "rain_shadow": 2.45,
+      "air_temp_mean_c": 12.0,
+      "water_temp_est_c": 10.7
     },
     {
       "date": "2026-12-12",
       "rain_mm": 0.0,
       "rain_src": "forecast",
-      "flow_idx": 26.556,
-      "ground_idx": 121.221,
-      "rain_shadow": 1.62,
-      "air_temp_mean_c": 10.0,
+      "flow_idx": 26.755,
+      "ground_idx": 121.222,
+      "rain_shadow": 1.79,
+      "air_temp_mean_c": 9.9,
       "water_temp_est_c": 10.5
     }
   ],
