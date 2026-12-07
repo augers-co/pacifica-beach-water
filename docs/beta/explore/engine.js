@@ -72,7 +72,7 @@ window.PBEngine = function(DATA, BASEMAP){
     {id:"sp",    name:"SPILLS", sub:"reported", h:26},
   ];
   const on = new Set(["rain","flow","wtemp"]); // conditions
-  const sampleOn = new Set(["creek","LMMS","ADMS","PRLT","SPCM","beach"]); // samples: creek|beach|AVG|LMMS|ADMS|PRLT|SPCM|bwtf
+  const sampleOn = new Set(["creek","LMMS","ADMS","PRLT","SPCM","beach","bwtf"]); // samples: creek|beach|AVG|LMMS|ADMS|PRLT|SPCM|bwtf
   const anOn = new Set(["ent","ec"]);         // bacteria for coalition series
   const ann = new Set(["shadow","warm"]);
   const PHONE={on:false, lane:"rain"};
