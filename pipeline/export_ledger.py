@@ -254,6 +254,72 @@ SITES = [{"d": r.date.strftime("%Y-%m-%d"), "s": r.code,
           "ec": None if pd.isna(getattr(r, "ec", np.nan)) else round(float(r.ec), 1)}
          for r in wide.itertuples()]
 
+# ---- Surfrider's copy of the Coalition sites fills gaps --------------------
+# Since 2024-07 the Coalition's four sites are also posted to Surfrider's BWTF
+# portal ("<Site> - LM Water Quality Coalition"), usually within days of
+# sampling, while the Coalition's spreadsheets can lag by weeks or drop an
+# organism (2026-12-07: no enterococcus after 2026-09-14 in the workbook; all
+# of it on Surfrider). Precedence for each value: the Coalition's current
+# files, then anything already published from them, then Surfrider. Values
+# taken from Surfrider are tagged ("sf") so a later Surfrider correction still
+# replaces them. A Surfrider sample within three days of a Coalition sample at
+# the same site, on a different date, is taken as the same sample and left out
+# (the portal holds a few next-day duplicates). Disagreements are reported in
+# the "crosscheck" block for the Coalition to settle, never resolved here.
+BW_COAL = {"Linda Mar Bridge": "LMMS", "Adobe Sanchez": "ADMS",
+           "Peralta Bridge": "PRLT", "Creek Mouth": "SPCM"}
+PRIOR = json.loads(OUT.read_text()).get("sites", []) if OUT.exists() else []
+sf = pd.read_sql("""SELECT collection_date, "site name" AS site, entero, ecoli
+                    FROM bwtf_lindamar
+                    WHERE "site name" LIKE '%LM Water Quality Coalition%'""", con)
+sf["code"] = sf.site.str.replace(r"\s*-\s*LM Water Quality Coalition\s*$", "", regex=True).map(BW_COAL)
+unmapped = sorted(sf.loc[sf.code.isna(), "site"].unique())
+if unmapped:
+    sys.exit(f"unmapped Surfrider Coalition site name(s) {unmapped}: add them to BW_COAL "
+             "rather than silently dropping their results")
+sf["d"] = pd.to_datetime(sf.collection_date, errors="coerce").dt.strftime("%Y-%m-%d")
+for col, f in (("entero", "ent"), ("ecoli", "ec")):
+    sf[f] = pd.to_numeric(sf[col], errors="coerce")
+sf = sf.dropna(subset=["d"]).groupby(["d", "code"], as_index=False)[["ent", "ec"]].max()
+
+FIELDS = ("ent", "ec")
+cur = {(r["d"], r["s"]): r for r in SITES}
+pub = {(r["d"], r["s"]): r for r in PRIOR}
+seen = {}
+for d_, s_ in set(cur) | set(pub):
+    seen.setdefault(s_, set()).add(d_)
+CROSSCHECK = {"filled": 0, "rows": 0, "last": None, "conflicts": [], "near": []}
+for r in sf.itertuples():
+    k = (r.d, r.code)
+    sv = {f: (None if pd.isna(getattr(r, f)) else round(float(getattr(r, f)), 1)) for f in FIELDS}
+    if all(v is None for v in sv.values()):
+        continue
+    c, o = cur.get(k), pub.get(k)
+    if c is None and o is None:
+        t = pd.Timestamp(r.d)
+        near = sorted(x for x in seen.get(r.code, ()) if 0 < abs((pd.Timestamp(x) - t).days) <= 3)
+        if near:
+            CROSSCHECK["near"].append([r.d, r.code, near[0]])
+            continue
+        CROSSCHECK["rows"] += 1
+    for f in FIELDS:
+        if sv[f] is None:
+            continue
+        cv = c.get(f) if c else None
+        if cv is None and o and o.get(f) is not None and f not in o.get("sf", []):
+            cv = o[f]
+        if cv is not None:
+            if abs(cv - sv[f]) > 0.05:
+                CROSSCHECK["conflicts"].append([r.d, r.code, f, cv, sv[f]])
+            continue
+        if c is None:
+            c = cur[k] = {"d": r.d, "s": r.code, "ent": None, "ec": None}
+        c[f] = sv[f]
+        c.setdefault("sf", []).append(f)
+        CROSSCHECK["filled"] += 1
+        CROSSCHECK["last"] = max(filter(None, [CROSSCHECK["last"], r.d]))
+SITES = sorted(cur.values(), key=lambda r: (r["d"], r["s"]))
+
 # ---- retention: Coalition results stay published -------------------------
 # The Coalition's downloadable files have dropped history before (2026-10: the
 # enterococcus workbook was cut to 2026 only, though the site still showed every
@@ -262,8 +328,8 @@ SITES = [{"d": r.date.strftime("%Y-%m-%d"), "s": r.code,
 # Every run reports what it carried forward, so a deliberate retraction is
 # visible rather than silently preserved.
 RETAINED = {"values": 0, "rows": 0, "first": None, "last": None, "redated": []}
-if OUT.exists():
-    prior = json.loads(OUT.read_text()).get("sites", [])
+if PRIOR:
+    prior = PRIOR
     pk = {(r["d"], r["s"]): r for r in prior}
     cur = {(r["d"], r["s"]): r for r in SITES}
     # Same sample, different date: a new result whose values exactly match a
@@ -295,6 +361,8 @@ if OUT.exists():
             for f in ("ent", "ec"):
                 if cur[k].get(f) is None and old.get(f) is not None:
                     cur[k][f] = old[f]
+                    if f in old.get("sf", []):
+                        cur[k].setdefault("sf", []).append(f)
                     kept += 1
         if kept:
             RETAINED["values"] += kept
@@ -319,7 +387,7 @@ con.close()
 
 data = {"daily": DAILY, "creek": CREEK, "beach": BEACH,
         "spills": SPILLS, "sites": SITES, "bwtf": BWTF, "geo": GEO,
-        "retained": RETAINED}
+        "retained": RETAINED, "crosscheck": CROSSCHECK}
 OUT.write_text(json.dumps(data, separators=(",", ":"), allow_nan=False))
 print(f"daily {len(DAILY)} ({DAILY[0]['d']} -> {DAILY[-1]['d']})")
 print(f"creek {len(CREEK)}  beach {len(BEACH)} (nd={sum(1 for b in BEACH if b['nd'])})")
@@ -333,6 +401,9 @@ if RETAINED["values"]:
           f"{RETAINED['first']} -> {RETAINED['last']}, absent from the current Coalition files")
 for nd, pd_ in RETAINED["redated"]:
     print(f"sites re-dated in source: {nd} matches published {pd_} exactly; kept {pd_}")
+print(f"sites from Surfrider: {CROSSCHECK['filled']} values ({CROSSCHECK['rows']} new rows), "
+      f"latest {CROSSCHECK['last']}; {len(CROSSCHECK['conflicts'])} disagree with the Coalition files, "
+      f"{len(CROSSCHECK['near'])} left out as near-date duplicates")
 print(f"bwtf {len(BWTF)} ({BWTF[0]['d']} -> {BWTF[-1]['d']}, "
       f"pre-2015-09: {sum(1 for r in BWTF if r['d'] < '2015-09-21')})")
 print(f"json {OUT.stat().st_size/1024:.0f} KB")

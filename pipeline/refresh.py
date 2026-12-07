@@ -295,6 +295,10 @@ def run_export(export_path: Path):
              "that their current files no longer include")
     for nd, pd_ in ret.get("redated", []):
         warn(f"Coalition file dates a published week {nd} (published {pd_}); values identical, kept {pd_}")
+    xc = d.get("crosscheck") or {}
+    if xc.get("conflicts"):
+        warn(f"{len(xc['conflicts'])} Coalition result(s) differ between the Coalition's files and Surfrider's "
+             "copy; the Coalition's value is shown — see the crosscheck block for the Coalition to settle")
     d["built"] = date.today().isoformat()
     out_json.write_text(json.dumps(d, separators=(",", ":"), allow_nan=False))
     changes = {k: (len(d.get(k, [])) - prev.get(k, 0)) for k in prev} if prev else {}

@@ -17,8 +17,11 @@ Sites returned:
     same reach as the county SPCM/LM5 station). Sampled Dec 2013 → present.
   - "Linda Mar North" / "Linda Mar South" — surf-zone beach transects,
     2012 → ~2014.
-  - "Linda Mar Bridge - LM Water Quality Coalition" — the Coalition's upstream
-    LMMS site, recent.
+  - "<Site> - LM Water Quality Coalition" — the Coalition's four creek sites
+    (Linda Mar Bridge = LMMS, Adobe Sanchez = ADMS, Peralta Bridge = PRLT,
+    Creek Mouth = SPCM), 2024-07 → present, entero + E. coli, usually posted
+    within days of sampling. export_ledger.py uses these to fill gaps in the
+    Coalition's own spreadsheets (found 2026-12-07).
 """
 
 import sqlite3
@@ -63,7 +66,7 @@ def fetch():
         except Exception:
             continue
         df.columns = [c.strip() for c in df.columns]
-        lm = df[df["site name"].str.contains("san pedro|linda mar",
+        lm = df[df["site name"].str.contains("san pedro|linda mar|lm water quality coalition",
                                              case=False, na=False)]
         if len(lm):
             frames.append(lm)
