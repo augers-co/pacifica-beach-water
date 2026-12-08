@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-08T05:00:05Z",
+  "generated_at": "2026-12-08T06:33:15Z",
   "rule_version": "0.1",
   "as_of": "2026-12-07",
   "source": "Open-Meteo forecast API (best match, model not named in response); Open-Meteo marine API; ERA5 archive for past days",
@@ -157,8 +157,8 @@
       "flow_idx": 40.056,
       "ground_idx": 122.086,
       "rain_shadow": 5.0,
-      "air_temp_mean_c": 12.8,
-      "water_temp_est_c": 10.9
+      "air_temp_mean_c": 12.6,
+      "water_temp_est_c": 10.8
     },
     {
       "date": "2026-12-09",
@@ -177,38 +177,38 @@
       "flow_idx": 32.445,
       "ground_idx": 122.361,
       "rain_shadow": 2.67,
-      "air_temp_mean_c": 13.2,
+      "air_temp_mean_c": 13.3,
       "water_temp_est_c": 10.8
     },
     {
       "date": "2026-12-11",
-      "rain_mm": 0.3,
+      "rain_mm": 0.2,
       "rain_src": "forecast",
-      "flow_idx": 29.351,
+      "flow_idx": 29.301,
       "ground_idx": 121.935,
-      "rain_shadow": 2.25,
-      "air_temp_mean_c": 11.3,
+      "rain_shadow": 2.15,
+      "air_temp_mean_c": 11.5,
       "water_temp_est_c": 10.7
     },
     {
       "date": "2026-12-12",
       "rain_mm": 0.0,
       "rain_src": "forecast",
-      "flow_idx": 26.565,
-      "ground_idx": 121.212,
-      "rain_shadow": 1.64,
-      "air_temp_mean_c": 9.7,
-      "water_temp_est_c": 10.5
+      "flow_idx": 26.47,
+      "ground_idx": 121.207,
+      "rain_shadow": 1.57,
+      "air_temp_mean_c": 10.3,
+      "water_temp_est_c": 10.6
     },
     {
       "date": "2026-12-13",
       "rain_mm": 0.0,
       "rain_src": "forecast",
-      "flow_idx": 23.909,
-      "ground_idx": 120.232,
-      "rain_shadow": 1.2,
-      "air_temp_mean_c": 10.2,
-      "water_temp_est_c": 10.5
+      "flow_idx": 23.823,
+      "ground_idx": 120.218,
+      "rain_shadow": 1.14,
+      "air_temp_mean_c": 10.6,
+      "water_temp_est_c": 10.7
     }
   ],
   "rain_30d": {
