@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T00:03:39Z",
+  "generated_at": "2026-12-10T01:46:31Z",
   "rule_version": "0.1",
   "as_of": "2026-12-09",
   "source": "Open-Meteo forecast API (best match, model not named in response); Open-Meteo marine API; ERA5 archive for past days",
@@ -328,6 +328,43 @@
           {
             "date": "2026-12-08",
             "inches": null
+          },
+          {
+            "date": "2026-12-09",
+            "inches": null
+          }
+        ]
+      },
+      {
+        "sid": "PLD",
+        "name": "Pilarcitos Dam",
+        "kind": "automated",
+        "operator": "San Francisco Public Utilities Commission",
+        "note": "Calendar-day totals.",
+        "daily": [
+          {
+            "date": "2026-12-03",
+            "inches": 0.53
+          },
+          {
+            "date": "2026-12-04",
+            "inches": 0.01
+          },
+          {
+            "date": "2026-12-05",
+            "inches": 0.0
+          },
+          {
+            "date": "2026-12-06",
+            "inches": 0.0
+          },
+          {
+            "date": "2026-12-07",
+            "inches": 0.0
+          },
+          {
+            "date": "2026-12-08",
+            "inches": 0.0
           },
           {
             "date": "2026-12-09",
