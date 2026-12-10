@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-09T23:14:45Z",
+  "generated_at": "2026-12-10T00:03:39Z",
   "rule_version": "0.1",
   "as_of": "2026-12-09",
   "source": "Open-Meteo forecast API (best match, model not named in response); Open-Meteo marine API; ERA5 archive for past days",
@@ -147,7 +147,7 @@
       "flow_idx": 36.05,
       "ground_idx": 122.429,
       "rain_shadow": 3.65,
-      "air_temp_mean_c": 11.6,
+      "air_temp_mean_c": 11.7,
       "water_temp_est_c": 10.2
     },
     {
@@ -167,7 +167,7 @@
       "flow_idx": 29.201,
       "ground_idx": 121.935,
       "rain_shadow": 1.95,
-      "air_temp_mean_c": 10.8,
+      "air_temp_mean_c": 10.7,
       "water_temp_est_c": 9.8
     },
     {
@@ -177,7 +177,7 @@
       "flow_idx": 26.28,
       "ground_idx": 121.197,
       "rain_shadow": 1.42,
-      "air_temp_mean_c": 9.6,
+      "air_temp_mean_c": 9.5,
       "water_temp_est_c": 9.6
     },
     {
@@ -187,7 +187,7 @@
       "flow_idx": 23.652,
       "ground_idx": 120.189,
       "rain_shadow": 1.04,
-      "air_temp_mean_c": 9.9,
+      "air_temp_mean_c": 9.6,
       "water_temp_est_c": 9.6
     },
     {
@@ -197,8 +197,8 @@
       "flow_idx": 21.287,
       "ground_idx": 118.949,
       "rain_shadow": 0.76,
-      "air_temp_mean_c": 11.5,
-      "water_temp_est_c": 9.8
+      "air_temp_mean_c": 10.6,
+      "water_temp_est_c": 9.6
     },
     {
       "date": "2026-12-15",
@@ -207,8 +207,8 @@
       "flow_idx": 19.158,
       "ground_idx": 117.509,
       "rain_shadow": 0.55,
-      "air_temp_mean_c": 12.5,
-      "water_temp_est_c": 10.0
+      "air_temp_mean_c": 12.0,
+      "water_temp_est_c": 9.8
     }
   ],
   "rain_30d": {
@@ -328,43 +328,6 @@
           {
             "date": "2026-12-08",
             "inches": null
-          },
-          {
-            "date": "2026-12-09",
-            "inches": null
-          }
-        ]
-      },
-      {
-        "sid": "PLD",
-        "name": "Pilarcitos Dam",
-        "kind": "automated",
-        "operator": "San Francisco Public Utilities Commission",
-        "note": "Calendar-day totals.",
-        "daily": [
-          {
-            "date": "2026-12-03",
-            "inches": 0.53
-          },
-          {
-            "date": "2026-12-04",
-            "inches": 0.01
-          },
-          {
-            "date": "2026-12-05",
-            "inches": 0.0
-          },
-          {
-            "date": "2026-12-06",
-            "inches": 0.0
-          },
-          {
-            "date": "2026-12-07",
-            "inches": 0.0
-          },
-          {
-            "date": "2026-12-08",
-            "inches": 0.0
           },
           {
             "date": "2026-12-09",
