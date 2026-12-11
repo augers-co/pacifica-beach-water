@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-11T06:44:30Z",
+  "generated_at": "2026-12-11T08:04:21Z",
   "rule_version": "0.1",
-  "as_of": "2026-12-10",
+  "as_of": "2026-12-11",
   "source": "Open-Meteo forecast API (best match, model not named in response); Open-Meteo marine API; ERA5 archive for past days",
   "point": {
     "lat": 37.585,
@@ -10,16 +10,6 @@
   },
   "note": "Rain is a weather-model estimate, not a gauge. flow_idx, ground_idx and rain_shadow are indexes built from rain alone (no units). water_temp_est_c is an estimate of creek water temperature from air temperature, not a measurement; treat it as +/- 2 degrees C at best.",
   "days": [
-    {
-      "date": "2026-11-27",
-      "rain_mm": 0.0,
-      "rain_src": "archive",
-      "flow_idx": 68.928,
-      "ground_idx": 92.845,
-      "rain_shadow": 15.77,
-      "air_temp_mean_c": 12.9,
-      "water_temp_est_c": 11.1
-    },
     {
       "date": "2026-11-28",
       "rain_mm": 0.0,
@@ -105,7 +95,7 @@
       "rain_mm": 0.0,
       "rain_src": "archive",
       "flow_idx": 49.451,
-      "ground_idx": 119.927,
+      "ground_idx": 119.926,
       "rain_shadow": 9.39,
       "air_temp_mean_c": 10.1,
       "water_temp_est_c": 11.7
@@ -142,79 +132,89 @@
     },
     {
       "date": "2026-12-10",
-      "rain_mm": 0.0,
-      "rain_src": "forecast",
-      "flow_idx": 32.445,
+      "rain_mm": 0.2,
+      "rain_src": "archive",
+      "flow_idx": 32.545,
       "ground_idx": 122.361,
-      "rain_shadow": 2.67,
-      "air_temp_mean_c": 11.0,
-      "water_temp_est_c": 9.8
+      "rain_shadow": 2.87,
+      "air_temp_mean_c": 9.9,
+      "water_temp_est_c": 9.6
     },
     {
       "date": "2026-12-11",
       "rain_mm": 0.0,
       "rain_src": "forecast",
-      "flow_idx": 29.201,
-      "ground_idx": 121.935,
-      "rain_shadow": 1.95,
-      "air_temp_mean_c": 10.2,
-      "water_temp_est_c": 9.5
+      "flow_idx": 29.391,
+      "ground_idx": 121.945,
+      "rain_shadow": 2.09,
+      "air_temp_mean_c": 10.3,
+      "water_temp_est_c": 9.3
     },
     {
       "date": "2026-12-12",
       "rain_mm": 0.0,
       "rain_src": "forecast",
-      "flow_idx": 26.28,
-      "ground_idx": 121.197,
-      "rain_shadow": 1.42,
+      "flow_idx": 26.451,
+      "ground_idx": 121.226,
+      "rain_shadow": 1.53,
       "air_temp_mean_c": 9.7,
-      "water_temp_est_c": 9.3
+      "water_temp_est_c": 9.2
     },
     {
       "date": "2026-12-13",
       "rain_mm": 0.0,
       "rain_src": "forecast",
-      "flow_idx": 23.652,
-      "ground_idx": 120.189,
-      "rain_shadow": 1.04,
+      "flow_idx": 23.806,
+      "ground_idx": 120.234,
+      "rain_shadow": 1.11,
       "air_temp_mean_c": 10.5,
-      "water_temp_est_c": 9.4
+      "water_temp_est_c": 9.2
     },
     {
       "date": "2026-12-14",
       "rain_mm": 0.0,
       "rain_src": "forecast",
-      "flow_idx": 21.287,
-      "ground_idx": 118.949,
-      "rain_shadow": 0.76,
+      "flow_idx": 21.426,
+      "ground_idx": 119.008,
+      "rain_shadow": 0.81,
       "air_temp_mean_c": 12.0,
-      "water_temp_est_c": 9.6
+      "water_temp_est_c": 9.5
     },
     {
       "date": "2026-12-15",
       "rain_mm": 0.0,
       "rain_src": "forecast",
-      "flow_idx": 19.158,
-      "ground_idx": 117.509,
-      "rain_shadow": 0.55,
+      "flow_idx": 19.283,
+      "ground_idx": 117.58,
+      "rain_shadow": 0.59,
       "air_temp_mean_c": 12.6,
-      "water_temp_est_c": 9.9
+      "water_temp_est_c": 9.7
     },
     {
       "date": "2026-12-16",
       "rain_mm": 0.0,
       "rain_src": "forecast",
-      "flow_idx": 17.243,
-      "ground_idx": 115.9,
-      "rain_shadow": 0.4,
+      "flow_idx": 17.355,
+      "ground_idx": 115.981,
+      "rain_shadow": 0.43,
       "air_temp_mean_c": 12.2,
-      "water_temp_est_c": 10.1
+      "water_temp_est_c": 10.0
+    },
+    {
+      "date": "2026-12-17",
+      "rain_mm": 0.0,
+      "rain_src": "forecast",
+      "flow_idx": 15.619,
+      "ground_idx": 114.237,
+      "rain_shadow": 0.32,
+      "air_temp_mean_c": 12.8,
+      "water_temp_est_c": 10.4
     }
   ],
   "rain_30d": {
-    "from": "2026-11-11",
-    "to": "2026-12-10",
-    "total_mm": 196.9,
+    "from": "2026-11-12",
+    "to": "2026-12-11",
+    "total_mm": 197.1,
     "forecast_mm": 0.0,
     "storms": [
       {
@@ -269,10 +269,6 @@
         "note": "Each report covers the 24 hours to about 7am on its date.",
         "daily": [
           {
-            "date": "2026-12-04",
-            "inches": null
-          },
-          {
             "date": "2026-12-05",
             "inches": null
           },
@@ -295,6 +291,10 @@
           {
             "date": "2026-12-10",
             "inches": null
+          },
+          {
+            "date": "2026-12-11",
+            "inches": null
           }
         ]
       },
@@ -305,10 +305,6 @@
         "operator": "CoCoRaHS volunteer observer",
         "note": "Each report covers the 24 hours to about 7am on its date.",
         "daily": [
-          {
-            "date": "2026-12-04",
-            "inches": 0.48
-          },
           {
             "date": "2026-12-05",
             "inches": 0.0
@@ -331,6 +327,47 @@
           },
           {
             "date": "2026-12-10",
+            "inches": null
+          },
+          {
+            "date": "2026-12-11",
+            "inches": null
+          }
+        ]
+      },
+      {
+        "sid": "PLD",
+        "name": "Pilarcitos Dam",
+        "kind": "automated",
+        "operator": "San Francisco Public Utilities Commission",
+        "note": "Calendar-day totals.",
+        "daily": [
+          {
+            "date": "2026-12-05",
+            "inches": 0.0
+          },
+          {
+            "date": "2026-12-06",
+            "inches": 0.0
+          },
+          {
+            "date": "2026-12-07",
+            "inches": 0.0
+          },
+          {
+            "date": "2026-12-08",
+            "inches": 0.0
+          },
+          {
+            "date": "2026-12-09",
+            "inches": 0.0
+          },
+          {
+            "date": "2026-12-10",
+            "inches": null
+          },
+          {
+            "date": "2026-12-11",
             "inches": null
           }
         ]
@@ -368,10 +405,6 @@
         "note": "Calendar-day totals.",
         "daily": [
           {
-            "date": "2026-12-04",
-            "inches": 0.0
-          },
-          {
             "date": "2026-12-05",
             "inches": 0.0
           },
@@ -393,6 +426,10 @@
           },
           {
             "date": "2026-12-10",
+            "inches": null
+          },
+          {
+            "date": "2026-12-11",
             "inches": null
           }
         ]
