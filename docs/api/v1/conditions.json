@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-11T08:04:21Z",
+  "generated_at": "2026-12-12T01:18:35Z",
   "rule_version": "0.1",
   "as_of": "2026-12-11",
   "source": "Open-Meteo forecast API (best match, model not named in response); Open-Meteo marine API; ERA5 archive for past days",
@@ -132,89 +132,89 @@
     },
     {
       "date": "2026-12-10",
-      "rain_mm": 0.2,
+      "rain_mm": 0.1,
       "rain_src": "archive",
-      "flow_idx": 32.545,
+      "flow_idx": 32.495,
       "ground_idx": 122.361,
-      "rain_shadow": 2.87,
-      "air_temp_mean_c": 9.9,
+      "rain_shadow": 2.77,
+      "air_temp_mean_c": 9.8,
       "water_temp_est_c": 9.6
     },
     {
       "date": "2026-12-11",
       "rain_mm": 0.0,
       "rain_src": "forecast",
-      "flow_idx": 29.391,
-      "ground_idx": 121.945,
-      "rain_shadow": 2.09,
-      "air_temp_mean_c": 10.3,
-      "water_temp_est_c": 9.3
+      "flow_idx": 29.296,
+      "ground_idx": 121.94,
+      "rain_shadow": 2.02,
+      "air_temp_mean_c": 10.8,
+      "water_temp_est_c": 9.4
     },
     {
       "date": "2026-12-12",
       "rain_mm": 0.0,
       "rain_src": "forecast",
-      "flow_idx": 26.451,
-      "ground_idx": 121.226,
-      "rain_shadow": 1.53,
-      "air_temp_mean_c": 9.7,
-      "water_temp_est_c": 9.2
+      "flow_idx": 26.366,
+      "ground_idx": 121.211,
+      "rain_shadow": 1.47,
+      "air_temp_mean_c": 10.1,
+      "water_temp_est_c": 9.3
     },
     {
       "date": "2026-12-13",
       "rain_mm": 0.0,
       "rain_src": "forecast",
-      "flow_idx": 23.806,
-      "ground_idx": 120.234,
-      "rain_shadow": 1.11,
-      "air_temp_mean_c": 10.5,
+      "flow_idx": 23.729,
+      "ground_idx": 120.212,
+      "rain_shadow": 1.08,
+      "air_temp_mean_c": 9.5,
       "water_temp_est_c": 9.2
     },
     {
       "date": "2026-12-14",
       "rain_mm": 0.0,
       "rain_src": "forecast",
-      "flow_idx": 21.426,
-      "ground_idx": 119.008,
-      "rain_shadow": 0.81,
-      "air_temp_mean_c": 12.0,
-      "water_temp_est_c": 9.5
+      "flow_idx": 21.356,
+      "ground_idx": 118.978,
+      "rain_shadow": 0.79,
+      "air_temp_mean_c": 11.4,
+      "water_temp_est_c": 9.3
     },
     {
       "date": "2026-12-15",
       "rain_mm": 0.0,
       "rain_src": "forecast",
-      "flow_idx": 19.283,
-      "ground_idx": 117.58,
-      "rain_shadow": 0.59,
-      "air_temp_mean_c": 12.6,
-      "water_temp_est_c": 9.7
+      "flow_idx": 19.221,
+      "ground_idx": 117.544,
+      "rain_shadow": 0.57,
+      "air_temp_mean_c": 12.3,
+      "water_temp_est_c": 9.6
     },
     {
       "date": "2026-12-16",
       "rain_mm": 0.0,
       "rain_src": "forecast",
-      "flow_idx": 17.355,
-      "ground_idx": 115.981,
-      "rain_shadow": 0.43,
-      "air_temp_mean_c": 12.2,
-      "water_temp_est_c": 10.0
+      "flow_idx": 17.299,
+      "ground_idx": 115.94,
+      "rain_shadow": 0.42,
+      "air_temp_mean_c": 12.0,
+      "water_temp_est_c": 9.8
     },
     {
       "date": "2026-12-17",
       "rain_mm": 0.0,
       "rain_src": "forecast",
-      "flow_idx": 15.619,
-      "ground_idx": 114.237,
-      "rain_shadow": 0.32,
-      "air_temp_mean_c": 12.8,
-      "water_temp_est_c": 10.4
+      "flow_idx": 15.569,
+      "ground_idx": 114.192,
+      "rain_shadow": 0.31,
+      "air_temp_mean_c": 12.7,
+      "water_temp_est_c": 10.2
     }
   ],
   "rain_30d": {
     "from": "2026-11-12",
     "to": "2026-12-11",
-    "total_mm": 197.1,
+    "total_mm": 197.0,
     "forecast_mm": 0.0,
     "storms": [
       {
@@ -331,7 +331,7 @@
           },
           {
             "date": "2026-12-11",
-            "inches": null
+            "inches": 0.09
           }
         ]
       },
@@ -364,7 +364,7 @@
           },
           {
             "date": "2026-12-10",
-            "inches": null
+            "inches": 0.02
           },
           {
             "date": "2026-12-11",
@@ -426,7 +426,7 @@
           },
           {
             "date": "2026-12-10",
-            "inches": null
+            "inches": 0.0
           },
           {
             "date": "2026-12-11",
