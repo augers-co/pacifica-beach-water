@@ -21,7 +21,7 @@ We did none of the sampling.
 | `daily_rain_and_ground.csv` | Updated weekly. One row per day since 1998: modelled rain and two "how wet is the valley" indexes built from rain alone. |
 | `rule_v0_1_worked.csv` | **This file never changes.** It is the frozen record of version 0.1 of the rule: the 243 tests from 2022-01-03 to 2026-10-19, with the inputs exactly as they were when the rule was fixed, and the arithmetic worked out row by row so you can check it in a spreadsheet. (The rain archive revises past rain a little each week, and new tests keep arriving, so rebuilt inputs drift; this file is the fixed reference.) |
 | `forecast_log.csv` | Forecasts written down each day before the outcome is known (added to daily; never edited). |
-| `forecast_scored.csv` | The logged forecasts lined up against the county's results as they arrive. Rebuilt weekly. |
+| `forecast_scored.csv` | The logged forecasts lined up against the county's results as they arrive. Rebuilt weekly. Since 9 Dec 2026 it also holds every test after the frozen record (after 2026-10-19), with or without a logged forecast, and results the state's copy does not have yet, read from the county's weekly results files and marked as such. |
 | `build/pacifica-open.sqlite` | The whole database in one file (not stored in the repository; see "Check it yourself", route c). |
 
 The forecast log records the weather forecast as it stood when each forecast
@@ -70,6 +70,8 @@ added to, never edited.
 | `chance_lead0` to `chance_lead6`, `level_lead0` to `level_lead6` | scored | The chance and level that were logged for that test date, 0 to 6 days ahead. |
 | `rain3_error_mm_lead0`, `_lead1`, `_lead3` | scored | Logged `rain3_mm` minus `rain3_actual_mm` (mm); plus means more rain was forecast than fell. |
 | `temp_mean_c_lead1`, `temp_mean_actual_c`, `sun_mj_m2_lead1`, `sun_actual_mj_m2` | scored | The temperature and sunshine forecast logged one day ahead, beside what the archive says happened. |
+| `result_source` | scored | Added 9 Dec 2026. `state` (the state's public database) or `county weekly file`: the county's own weekly results table, posted about two days after the sample (https://drive.google.com/drive/folders/171NAXgey8FhasyTF34tdYJafFUIFNhK-). A `county weekly file` result is provisional; the state's number replaces it once the state's copy has the day. |
+| `forecast_logged` | scored | Added 9 Dec 2026. 1 if a forecast was logged for the day; 0 for a test after the frozen record that came before the log began, kept so that every result the rule never saw is scored with the actual weather. |
 
 A blank cell means no value was available.
 
@@ -84,6 +86,7 @@ not stated by the source" rather than guessing.
 | Source | What it provides | Where to get it yourself | Included here | Terms, and the credit it asks for |
 |---|---|---|---|---|
 | State Water Resources Control Board (CEDEN), for San Mateo County Environmental Health | The county's weekly bacteria tests, including station LM5 at the creek mouth | https://data.ca.gov/dataset/surface-water-fecal-indicator-bacteria-results | Yes (`ceden_raw`, and the test list above) | Rights field on that page: "No Restrictions on Public Use"; no licence named. No credit required; see Credits. |
+| San Mateo County Environmental Health: weekly results tables (PDF) | The same county tests, about two days after sampling, weeks before the state's copy | https://drive.google.com/drive/folders/171NAXgey8FhasyTF34tdYJafFUIFNhK- (linked from the county's Beach Data Map) | In part: only the days the state's copy does not have yet, as provisional `result_mpn` values in `forecast_scored.csv` and in the API's `latest_results.json` and `track_record.json`; the table itself (`county_weekly`, built by `pipeline/fetch_county_weekly.py`) is not in the database file | Terms not stated by the source. These are the county's own postings of the tests the state republishes with no restrictions, and each is replaced by the state's copy when it arrives. |
 | State Water Resources Control Board (BeachWatch) | Beach bacteria results and advisories / postings | https://data.ca.gov/dataset/beach-water-quality-postings-and-closures | Yes (`beachwatch_raw`, `advisories_raw`) | "No Restrictions on Public Use"; licence: Open Data Commons Attribution License. Credit required; see Credits. |
 | Open-Meteo (ERA5 reanalysis) | Modelled daily and hourly rain, temperature, sunshine for the creek valley | https://archive-api.open-meteo.com/v1/archive | Yes (`weather_daily`, `wx_extra_daily`, `rain_hourly`) | Creative Commons Attribution 4.0 (https://open-meteo.com/en/licence); the free service is for non-commercial use. Credit required; see Credits. The terms of the upstream Copernicus ERA5 licence were not read. |
 | This project, from the Open-Meteo rain | The wetness indexes (`flow_idx`, `ground_idx`) | built by `pipeline/features.py` | Yes (`rain_context`) | Same as Open-Meteo above. |

@@ -7,6 +7,17 @@ open-data/forecast_scored.csv. That file is derived: it is rebuilt from the log
 and the database every time and may be regenerated at any time. The log itself
 is never touched by this script.
 
+The state's copy of the county's results (ceden_raw) lags by weeks. For a day
+it does not have yet, the result is taken from the county's own weekly results
+file (table county_weekly, written by pipeline/fetch_county_weekly.py), and the
+row's result_source says so. Those results are provisional: once the state's
+copy has the day, its number is used instead.
+
+Rows: every test that has a forecast logged for it, and also every test after
+the last test the rule was fitted on (models/forecast_v0_1.json, data.last_test)
+even without a logged forecast, so that each result the rule has never seen is
+scored at least with the recorded weather. forecast_logged says which.
+
 Columns: target_date, result_mpn, failed (1 if over 104), far_over (1 if over
 312), chance_lead0 .. chance_lead6, level_lead0 .. level_lead6 (blank where no
 forecast was logged at that lead), then what actually happened, from the
@@ -21,13 +32,20 @@ little, so these can drift):
   temp_mean_c_lead1,                the temperature and sunshine forecast logged
   temp_mean_actual_c,               one day ahead, beside the values in
   sun_mj_m2_lead1, sun_actual_mj_m2 wx_extra_daily (blank if not available)
+and last (added 9 Dec 2026):
+  result_source                     "state" (the state's copy) or "county weekly
+                                    file" (provisional, see above)
+  forecast_logged                   1 if any forecast was logged for the day,
+                                    0 for a test kept only because the rule
+                                    never saw it
 
 Then prints a plain summary: the number of tests scored so far; for leads 0, 1
 and 3, how many tests fell in each level and the share that failed, beside the
 odds in models/forecast_v0_1.json (those odds come from the 2022-2026 record,
 held out; they are not a promise); and a ranking score (AUC) once at least 20
 tests at that lead have both outcomes. A test is "scored" once at least one
-forecast for its date is in the log.
+forecast for its date is in the log. A second table covers every test after
+the fitted record, with the rule fed the recorded weather.
 
 The summary ends with "Was it the rule or the weather forecast?": for leads 0,
 1 and 3, how many tests changed level between the forecast as issued and the
@@ -45,6 +63,8 @@ import json
 import sqlite3
 import sys
 from pathlib import Path
+
+import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # find forecast_rule even under python -I
 import forecast_rule as fr  # noqa: E402
@@ -105,6 +125,35 @@ def load_extra_actuals(con):
         return {}
 
 
+def county_weekly_tests(con, known):
+    """LM5 enterococcus days from the county's weekly results files that the
+    state's copy does not have (dates not in `known`): columns date, value.
+    Empty, with a note, if the table is not in the database."""
+    try:
+        cw = pd.read_sql("""SELECT sample_date, ent FROM county_weekly
+                            WHERE site LIKE 'Linda Mar #5%' AND ent IS NOT NULL""", con)
+    except Exception as e:  # pandas wraps sqlite3.Error; the table is absent if the fetch failed
+        print(f"note: no county weekly results ({e}); scoring from the state's copy only",
+              file=sys.stderr)
+        return pd.DataFrame({"date": pd.Series(dtype="datetime64[ns]"), "value": pd.Series(dtype=float)})
+    cw["date"] = pd.to_datetime(cw.sample_date).dt.normalize()
+    cw = cw.groupby("date", as_index=False).ent.max().rename(columns={"ent": "value"})
+    return cw[~cw.date.isin(known)].sort_values("date").reset_index(drop=True)
+
+
+def all_tests(con):
+    """The state's tests (fr.load_tests) plus the county weekly files' days the
+    state does not have yet, each with rain3, ground, fail, far and source."""
+    state = fr.load_tests(con).assign(source="state")
+    extra = county_weekly_tests(con, set(fr.county_series(con).date))
+    if extra.empty:
+        return state
+    wx = pd.read_sql("SELECT date, precip_mm FROM weather_daily", con)
+    rc = pd.read_sql("SELECT date, ground_idx FROM rain_context", con)
+    extra = fr._attach(extra, wx, rc).assign(source="county weekly file")
+    return pd.concat([state, extra], ignore_index=True).sort_values("date").reset_index(drop=True)
+
+
 def fmt(v, nd):
     return "" if v is None else f"{v:.{nd}f}"
 
@@ -119,16 +168,18 @@ def main():
         return 1
     con = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
     try:
-        tests = fr.load_tests(con)
+        tests = all_tests(con)
         extra = load_extra_actuals(con)
     finally:
         con.close()
     log = read_log()
+    fitted_through = json.loads(MODEL.read_text())["data"]["last_test"]
 
     rows = []
     for _, t in tests.iterrows():
         d = str(t.date.date())
-        if not any((d, k) in log for k in LEADS):
+        has_forecast = any((d, k) in log for k in LEADS)
+        if not has_forecast and d <= fitted_through:
             continue
         row = {"target_date": d, "result_mpn": f"{t.value:g}", "failed": int(t.fail), "far_over": int(t.far)}
         for k in LEADS:
@@ -150,11 +201,17 @@ def main():
         row["temp_mean_actual_c"] = fmt(actual_t, 1)
         row["sun_mj_m2_lead1"] = fmt(num(l1.get("sun_mj_m2")), 2)
         row["sun_actual_mj_m2"] = fmt(actual_m, 2)
+        row["result_source"] = t.source
+        row["forecast_logged"] = int(has_forecast)
         rows.append(row)
 
-    print(f"Tests scored so far: {len(rows)} "
+    n_logged = sum(r["forecast_logged"] for r in rows)
+    n_prov = sum(r["result_source"] != "state" for r in rows)
+    print(f"Tests scored so far: {n_logged} with a logged forecast, and {len(rows) - n_logged} more "
+          f"since the rule was fitted (through {fitted_through}) with none logged "
           f"(county tests from {tests.date.min().date()} to {tests.date.max().date()} "
-          f"in the database; {len(log)} forecasts in the log)")
+          f"in the database; {len(log)} forecasts in the log). "
+          f"{n_prov} of the {len(rows)} results are from the county's weekly files and provisional.")
     if not rows:
         print("No tests scored yet: none of the logged forecasts is for a date with a county result. "
               "Results reach the database weeks after the sample. No file written.")
@@ -164,7 +221,8 @@ def main():
                + [f"chance_lead{k}" for k in LEADS] + [f"level_lead{k}" for k in LEADS]
                + ["rain3_actual_mm", "ground_actual", "chance_actual_weather", "level_actual_weather"]
                + [f"rain3_error_mm_lead{k}" for k in ERROR_LEADS]
-               + ["temp_mean_c_lead1", "temp_mean_actual_c", "sun_mj_m2_lead1", "sun_actual_mj_m2"])
+               + ["temp_mean_c_lead1", "temp_mean_actual_c", "sun_mj_m2_lead1", "sun_actual_mj_m2"]
+               + ["result_source", "forecast_logged"])
     OUT.parent.mkdir(exist_ok=True)
     with open(OUT, "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=columns, lineterminator="\n")
@@ -192,6 +250,20 @@ def main():
         else:
             print(f"  ranking score (AUC): not shown until at least {MIN_TESTS_FOR_AUC} tests "
                   "with both outcomes exist")
+
+    unseen = [r for r in rows if r["target_date"] > fitted_through]
+    print(f"\nEvery test after the fitted record (after {fitted_through}), the rule fed the recorded "
+          f"weather: {len(unseen)} tests")
+    if unseen:
+        print(f"  {'level':17} {'tests':>5} {'share failed':>13}   odds stated in the model file")
+        for name, _ in fr.LEVELS:
+            g = [r for r in unseen if r["level_actual_weather"] == name]
+            s = stated.get(name, {})
+            odds = f"{s['pct_fail']:.0%} failed (n={s['n']})" if s.get("pct_fail") is not None else "n/a"
+            print(f"  {name:17} {len(g):>5} {share(g, 'failed'):>13}   {odds}")
+        for r in unseen:
+            src = "" if r["result_source"] == "state" else "  (county weekly file, provisional)"
+            print(f"    {r['target_date']}  {r['result_mpn']:>6} MPN  {r['level_actual_weather']}{src}")
 
     print("\nWas it the rule or the weather forecast?")
     print("  'As issued' is the forecast logged ahead of time. 'Actual weather' is the same rule fed the "

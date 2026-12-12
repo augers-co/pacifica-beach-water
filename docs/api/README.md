@@ -118,17 +118,21 @@ guide, this guide, the county's beach page), `base_address` and
 ### `latest_results.json` (weekly)
 
 The most recent county test result for each county series shown on the
-project's page. These arrive weeks after the sample; they are not current
-conditions.
+project's page, and at #7. A county result comes first from the county's own
+weekly results file, about two days after the sample, and is marked
+provisional; the state's public database has it weeks later, and its number is
+used from then on. These are past results, not current conditions.
 
 | Field | Meaning |
 |---|---|
-| `results[].series` | `lm5_enterococcus`, `lm5_e_coli`, `creek_e_coli`, `creek_enterococcus`, and `surfrider_creek_mouth_enterococcus` (see below). |
-| `results[].station` | Where the sample was taken. |
+| `results[].series` | `lm5_enterococcus`, `lm5_e_coli`, `creek_e_coli`, `creek_enterococcus`, `lm7_enterococcus`, `lm7_e_coli` (added 9 Dec 2026), and `surfrider_creek_mouth_enterococcus` (see below). |
+| `results[].station` | Where the sample was taken. LM7 is the county's station in front of the pump station, about 200 yards north of the creek mouth (LM5). |
 | `results[].sampled_by` | Who took it (San Mateo County Environmental Health, or for the Surfrider series the Surfrider Foundation Blue Water Task Force, San Mateo County chapter). |
-| `results[].source_url` | Where the results are published: the state's data page for the county series, https://bwtf.surfrider.org/ for the Surfrider series. |
+| `results[].source_url` | Where this result was read: the state's data page, or the county's weekly results folder (https://drive.google.com/drive/folders/171NAXgey8FhasyTF34tdYJafFUIFNhK-) for a provisional result; https://bwtf.surfrider.org/ for the Surfrider series. |
+| `results[].source` | Added 9 Dec 2026. `state database`, `county weekly results file` or `Surfrider Blue Water Task Force`. |
+| `results[].provisional` | Added 9 Dec 2026. True when the result comes from the county's weekly results file and the state's copy does not have that day yet. Checked against the state's copy for April to October 2026, the files matched on 26 of 27 sampling days; on the other, the county's file carried the previous week's numbers. |
 | `results[].as_of` | The Pacific date the weekly job read the results. Newer results may exist at the source. |
-| `results[].recent` | Only on `lm5_enterococcus`: the last eight county sampling days, oldest first, each with `date`, `result_mpn` (highest of the day) and `compared_to_standard` (over or under 104). |
+| `results[].recent` | Only on `lm5_enterococcus`: the last eight county sampling days, oldest first, each with `date`, `result_mpn` (highest of the day), `compared_to_standard` (over or under 104) and `provisional` (added 9 Dec 2026). |
 | `results[].analyte` | The bacteria measured. |
 | `results[].date` | Sample date. |
 | `results[].result_mpn` | The result, MPN per 100 mL (highest of the day). |
@@ -147,8 +151,9 @@ https://www.lindamarwaterquality.org/test-results.
 ### `track_record.json` (weekly)
 
 Each county test that had a forecast logged for it, so anyone can see how the
-forecast did. Until a county result arrives for a forecast date, `tests` and
-`summary` are empty and `note` says so.
+forecast did, including tests read from the county's weekly results files
+(marked `provisional`). Until a county result arrives for a forecast date,
+`tests` and `summary` are empty and `note` says so.
 
 | Field | Meaning |
 |---|---|
@@ -162,6 +167,7 @@ forecast did. Until a county result arrives for a forecast date, `tests` and
 | `tests[].level_key_with_recorded_rain` | The same level as a key (`lower`, `usual`, `high`, `very_high`), or `null`. |
 | `tests[].gauge_72h_inches` | Inches of rain reported by a CoCoRaHS volunteer gauge on the test day and the two days before (each report covers the 24 hours to about 7am), from NOAA ACIS; `null` if not available. |
 | `tests[].gauge_name` | The gauge used: `Pacifica 1.9 S`, or `Pacifica 0.3 W` if the first lacked a report for any of the three days; `null` if neither. |
+| `tests[].provisional` | Added 9 Dec 2026. True when the result comes from the county's weekly results file; it is replaced by the state's copy when that arrives. |
 | `summary[]` | For leads 0, 1 and 3 and each level: `tests`, `over`, `over_share`, beside `stated_fail_share` and `stated_tests` from `levels.json`. With few tests these shares swing a lot. |
 
 ### `health_survey.json` (updated by hand)

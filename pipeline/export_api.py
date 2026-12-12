@@ -18,10 +18,13 @@ https://augers-co.github.io/pacifica-beach-water/api/v1/)
     meta.json            what each file holds, links, and a note on the address
   Weekly (--weekly; needs data/pacifica.db, and skips cleanly without it):
     latest_results.json  the most recent county result for each county series
-                         the public page already shows, the last eight county
-                         ocean tests, and the latest Surfrider result at the
-                         creek mouth (latest only; Surfrider's data is not
-                         redistributed here, see bwtf.surfrider.org)
+                         the public page already shows, plus #7 (pump station),
+                         the last eight county ocean tests, and the latest
+                         Surfrider result at the creek mouth (latest only;
+                         Surfrider's data is not redistributed here, see
+                         bwtf.surfrider.org). A day the state's copy lacks comes
+                         from the county's weekly results files, marked
+                         provisional (pipeline/fetch_county_weekly.py)
     track_record.json    each scored test from open-data/forecast_scored.csv
                          beside the forecasts logged for it, with a summary
 The two modes write different files, so the daily and weekly workflows never
@@ -90,6 +93,10 @@ WEATHER_TEXT = {"rain_day0_src", "rain_day1_src", "rain_day2_src", "weather_sour
 SCORED_LEADS = (0, 1, 3)
 SAMPLED_BY = "San Mateo County Environmental Health"
 COUNTY_SOURCE = "https://data.ca.gov/dataset/surface-water-fecal-indicator-bacteria-results"
+# The county's own weekly results tables (pipeline/fetch_county_weekly.py), posted
+# about two days after sampling; used for days the state's copy does not have yet.
+COUNTY_WEEKLY_SOURCE = "https://drive.google.com/drive/folders/171NAXgey8FhasyTF34tdYJafFUIFNhK-"
+SOURCE_STATE, SOURCE_WEEKLY = "state database", "county weekly results file"
 
 # Surfrider's creek-mouth site. Only the latest result is published here; the
 # standard is the freshwater 110 the public page already uses for this series
@@ -127,6 +134,18 @@ SERIES = [
          station_like="%San Pedro Creek%", analyte="E. coli", analyte_like="%E. coli%", standard=320),
     dict(key="creek_enterococcus", station="San Pedro Creek (county creek station)",
          station_like="%San Pedro Creek%", analyte="enterococcus", analyte_like="%Enterococcus%", standard=110),
+]
+# How each series is found in the county's weekly files (table county_weekly), and
+# the two series at #7, about 200 yards north, which only those files carry now
+# (the state's copy of #7 stops in March 2026). Added 9 Dec 2026.
+WEEKLY = {"lm5_enterococcus": ("Linda Mar #5%", "ent"), "lm5_e_coli": ("Linda Mar #5%", "ecoli"),
+          "creek_e_coli": ("San Pedro Creek%", "ecoli"), "creek_enterococcus": ("San Pedro Creek%", "ent"),
+          "lm7_enterococcus": ("Linda Mar #7%", "ent"), "lm7_e_coli": ("Linda Mar #7%", "ecoli")}
+SERIES_WEEKLY_ONLY = [
+    dict(key="lm7_enterococcus", station="Beach in front of the pump station (county station LM7)",
+         analyte="enterococcus", standard=104),
+    dict(key="lm7_e_coli", station="Beach in front of the pump station (county station LM7)",
+         analyte="E. coli", standard=320),
 ]
 
 
@@ -567,39 +586,68 @@ def meta_file(now):
 
 
 # ------------------------------------------------------------------ weekly files
+def weekly_series(con, key):
+    """One series from the county's weekly results files (date, v), or an empty
+    frame if the table is missing (its fetch failed) or holds nothing for it."""
+    like, col = WEEKLY[key]
+    try:
+        df = pd.read_sql(f"SELECT sample_date, {col} AS v FROM county_weekly "
+                         "WHERE site LIKE ? AND v IS NOT NULL", con, params=[like])
+    except Exception as e:  # pandas wraps sqlite3.Error
+        print(f"note: no county weekly results ({e})", file=sys.stderr)
+        return pd.DataFrame({"date": pd.Series(dtype="datetime64[ns]"), "v": pd.Series(dtype=float)})
+    df["date"] = pd.to_datetime(df.sample_date).dt.normalize()
+    return df.groupby("date", as_index=False).v.max()
+
+
 def latest_results_file(con, today, now):
     out = []
     recent = None
-    for s in SERIES:
-        df = pd.read_sql("""SELECT SampleDate, Result FROM ceden_raw
-                            WHERE StationName LIKE ? AND Analyte LIKE ?""",
-                         con, params=[s["station_like"], s["analyte_like"]])
-        df["date"] = pd.to_datetime(df.SampleDate).dt.tz_localize(None).dt.normalize()
-        df["v"] = pd.to_numeric(df.Result, errors="coerce")
-        df = df.dropna(subset=["v"]).groupby("date", as_index=False).v.max().sort_values("date")
+    for s in SERIES + SERIES_WEEKLY_ONLY:
+        if "station_like" in s:
+            df = pd.read_sql("""SELECT SampleDate, Result FROM ceden_raw
+                                WHERE StationName LIKE ? AND Analyte LIKE ?""",
+                             con, params=[s["station_like"], s["analyte_like"]])
+            df["date"] = pd.to_datetime(df.SampleDate).dt.tz_localize(None).dt.normalize()
+            df["v"] = pd.to_numeric(df.Result, errors="coerce")
+            df = df.dropna(subset=["v"]).groupby("date", as_index=False).v.max()
+        else:
+            df = pd.DataFrame({"date": pd.Series(dtype="datetime64[ns]"), "v": pd.Series(dtype=float)})
+        df = df.assign(src=SOURCE_STATE)
+        # Days the state's copy does not have yet, from the county's own weekly files.
+        wk = weekly_series(con, s["key"])
+        wk = wk[~wk.date.isin(df.date)].assign(src=SOURCE_WEEKLY)
+        df = pd.concat([df, wk], ignore_index=True).sort_values("date")
         if df.empty:
             continue
         last = df.iloc[-1]
         d = last.date.date()
         v = float(last.v)
+        weekly = last.src == SOURCE_WEEKLY
         row = {"series": s["key"], "station": s["station"], "sampled_by": SAMPLED_BY,
                "analyte": s["analyte"], "date": d.isoformat(),
                "result_mpn": int(v) if v.is_integer() else round(v, 1),
                "unit": "MPN per 100 mL", "standard_mpn": s["standard"],
                "compared_to_standard": "over" if v > s["standard"] else "under",
-               "days_old": (today - d).days, "source_url": COUNTY_SOURCE, "as_of": today.isoformat()}
+               "days_old": (today - d).days,
+               "source_url": COUNTY_WEEKLY_SOURCE if weekly else COUNTY_SOURCE,
+               "as_of": today.isoformat(),
+               "source": last.src, "provisional": bool(weekly)}
         if s["key"] == "lm5_enterococcus":
             row["recent"] = [{"date": r.date.date().isoformat(),
                               "result_mpn": int(r.v) if float(r.v).is_integer() else round(float(r.v), 1),
-                              "compared_to_standard": "over" if r.v > s["standard"] else "under"}
+                              "compared_to_standard": "over" if r.v > s["standard"] else "under",
+                              "provisional": r.src == SOURCE_WEEKLY}
                              for r in df.tail(RECENT_COUNTY_TESTS).itertuples()]
         out.append(row)
     sr = surfrider_latest(con, today)
     if sr:
         out.append(sr)
     return {**header(fr.VERSION, now),
-            "note": "County results reach the state's public database weeks after the sample, so these "
-                    "are not current conditions. For current postings see the county's beach page.",
+            "note": "County results come first from the county's own weekly results files, about two days "
+                    "after the sample, and are marked provisional; the state's public database has them "
+                    "weeks later, and its number is used once it does. These are past results, not "
+                    "current conditions. For current postings see the county's beach page.",
             "county_beach_advisories": COUNTY_ADVISORIES,
             "results": out,
             "caveats": CAVEATS}
@@ -627,7 +675,8 @@ def surfrider_latest(con, today):
             "result_mpn": int(v) if v.is_integer() else round(v, 1),
             "unit": "MPN per 100 mL", "standard_mpn": s["standard"],
             "compared_to_standard": "over" if v > s["standard"] else "under",
-            "days_old": (today - d).days, "source_url": s["source_url"], "as_of": today.isoformat()}
+            "days_old": (today - d).days, "source_url": s["source_url"], "as_of": today.isoformat(),
+            "source": "Surfrider Blue Water Task Force", "provisional": False}
 
 
 def _track_extras(r, log_row, gauge):
@@ -649,7 +698,9 @@ def track_record_file(now):
         return {**base, "note": "No county results have arrived yet for a forecast date.",
                 "tests": [], "summary": [], "caveats": CAVEATS}
     with open(SCORED, encoding="utf-8", newline="") as f:
-        rows = list(csv.DictReader(f))
+        # Only tests that had a forecast logged for them; the scored file also holds
+        # the tests since the fitted record with none logged (forecast_logged 0).
+        rows = [r for r in csv.DictReader(f) if r.get("forecast_logged", "1") != "0"]
     if not rows:
         return {**base, "note": "No county results have arrived yet for a forecast date.",
                 "tests": [], "summary": [], "caveats": CAVEATS}
@@ -671,7 +722,8 @@ def track_record_file(now):
         tests.append({"date": r["target_date"], "result_mpn": int(v) if v.is_integer() else round(v, 1),
                       "compared_to_standard": "over" if v > fr.STANDARD else "under",
                       "far_over": v > fr.FAR_OVER, "forecasts": fc}
-                     | _track_extras(r, log0.get(r["target_date"]), gauges.get(r["target_date"], (None, None))))
+                     | _track_extras(r, log0.get(r["target_date"]), gauges.get(r["target_date"], (None, None)))
+                     | {"provisional": r.get("result_source", "state") != "state"})
     odds = model_levels()
     summary = []
     for k in SCORED_LEADS:
@@ -683,8 +735,10 @@ def track_record_file(now):
                             "over_share": round(over / len(g), 3) if g else None,
                             "stated_fail_share": round(odds[name]["pct_fail"], 3),
                             "stated_tests": odds[name]["n"]})
-    return {**base, "note": "Each county test that had a forecast logged for it. The stated shares come "
-                            "from the 2022-2026 record; with few tests, the shares here will swing a lot.",
+    return {**base, "note": "Each county test that had a forecast logged for it. A result marked provisional "
+                            "comes from the county's weekly results file and is replaced by the state's "
+                            "copy when that arrives. The stated shares come from the 2022-2026 record; "
+                            "with few tests, the shares here will swing a lot.",
             "tests": tests, "summary": summary, "caveats": CAVEATS}
 
 
