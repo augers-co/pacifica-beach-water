@@ -1,0 +1,7 @@
+record,measure,tests,base,with,diff,weight_per_m,lo,hi
+2015 to 2021,"average height, 24 hours",508,0.5892,0.5781,-0.0112,0.093,-0.195,0.413
+2015 to 2021,"highest height, 72 hours",508,0.5892,0.5881,-0.0011,0.079,-0.138,0.312
+2015 to 2021,"west swell only, 24 hours",508,0.5892,0.5779,-0.0113,0.038,-0.167,0.245
+"2015 to 2026, with a term from 2022","average height, 24 hours",919,0.6543,0.6501,-0.0042,0.032,-0.206,0.283
+"2015 to 2026, with a term from 2022","highest height, 72 hours",919,0.6543,0.6523,-0.002,0.042,-0.137,0.222
+"2015 to 2026, with a term from 2022","west swell only, 24 hours",919,0.6543,0.6513,-0.003,0.006,-0.146,0.158

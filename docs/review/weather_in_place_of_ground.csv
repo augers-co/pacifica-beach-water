@@ -1,0 +1,16 @@
+measure,score,county,surfrider,weight_per_sd
+"temp_mean past 7 d, in place of ground",0.6586,0.6737,0.6393,0.54
+"temp_mean past 14 d, in place of ground",0.6648,0.6881,0.6366,0.57
+"temp_mean past 30 d, in place of ground",0.6797,0.699,0.6563,0.63
+"temp_mean past 60 d, in place of ground",0.6869,0.7096,0.6584,0.65
+"temp_mean past 90 d, in place of ground",0.6732,0.7036,0.6377,0.6
+"temp_max past 7 d, in place of ground",0.6526,0.6722,0.627,0.53
+"temp_max past 14 d, in place of ground",0.6571,0.6869,0.6231,0.55
+"temp_max past 30 d, in place of ground",0.679,0.6965,0.6582,0.62
+"temp_max past 60 d, in place of ground",0.6884,0.7086,0.6608,0.63
+"temp_max past 90 d, in place of ground",0.6781,0.7072,0.6441,0.6
+"solar_mj past 7 d, in place of ground",0.5871,0.5761,0.6074,0.17
+"solar_mj past 14 d, in place of ground",0.6001,0.5928,0.6133,0.23
+"solar_mj past 30 d, in place of ground",0.6233,0.6162,0.6323,0.33
+"solar_mj past 60 d, in place of ground",0.655,0.6551,0.6569,0.48
+"solar_mj past 90 d, in place of ground",0.6819,0.6923,0.6724,0.6

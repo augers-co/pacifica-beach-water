@@ -1,0 +1,9 @@
+indicator,place,n,typical,lo,hi
+ent,Linda Mar Bridge,32,121,93,153
+ent,Sanchez Adobe,32,203,161,251
+ent,Peralta Bridge,32,304,249,366
+ent,Creek mouth,32,201,159,252
+ecoli,Linda Mar Bridge,77,179,135,238
+ecoli,Sanchez Adobe,80,149,117,194
+ecoli,Peralta Bridge,80,270,218,343
+ecoli,Creek mouth,80,183,138,241

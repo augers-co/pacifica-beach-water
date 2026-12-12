@@ -1,0 +1,51 @@
+candidate,group,stepwise_rounds_of_5,stepwise_all_data,logistic_rounds_of_5,logistic_all_data
+L_p0,rain,2,True,1,False
+L_p1,rain,0,False,0,False
+L_p2,rain,0,False,0,False
+L_s2,rain,2,False,4,True
+L_s3,rain,1,False,0,False
+L_s7,rain,0,False,0,False
+L_prev14,rain,0,False,0,False
+L_prev30,rain,0,False,0,False
+days_since_rain,rain,0,False,0,False
+days_since_storm,rain,0,False,0,False
+since1.0,rain,0,False,0,False
+since2.5,rain,1,False,0,False
+since5.0,rain,0,False,0,False
+since10.0,rain,0,False,0,False
+log_event,rain,0,False,0,False
+L_gr_prev1,rain,5,True,4,True
+L_gr_prev3,rain,0,False,1,False
+L_gr_prev7,rain,0,False,0,False
+L_gr_prev14,rain,0,False,2,False
+L_gr_prev30,rain,0,False,0,False
+gr_days_since_rain,rain,0,False,1,False
+gr_days_since_storm,rain,0,False,0,False
+gr_log_event,rain,1,False,0,False
+log_ground,rain-derived index,0,False,0,False
+log_flow,rain-derived index,0,False,0,False
+api_fast,rain-derived index,0,False,0,False
+api_slow,rain-derived index,1,False,0,False
+wy_pct,rain-derived index,0,False,0,False
+wy_cum,rain-derived index,0,False,0,False
+gr_log_ground,rain-derived index,1,False,0,False
+gr_log_flow,rain-derived index,0,False,0,False
+gr_api_fast,rain-derived index,1,False,1,False
+gr_api_slow,rain-derived index,2,False,0,False
+gr_wy_pct,rain-derived index,0,False,0,False
+temp3,air temperature,0,False,0,False
+temp7,air temperature,0,False,0,False
+tmax1,air temperature,0,False,0,False
+solar1,sunshine,0,False,2,False
+solar3,sunshine,0,False,0,False
+sea_temp_7d,sea temperature,0,False,1,False
+wv_h24,waves,0,False,0,False
+wv_hmax72,waves,0,False,0,False
+wv_period24,waves,0,False,2,False
+wv_power24,waves,0,False,0,False
+wv_south24,waves,0,False,0,False
+tide9_h,tide (fixed 09:00),0,False,1,True
+tide9_ebb,tide (fixed 09:00),3,True,3,False
+tide_dayrange,tide (fixed 09:00),0,False,1,False
+doy_sin,season,4,True,5,True
+doy_cos,season,0,False,0,False

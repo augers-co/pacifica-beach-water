@@ -1,0 +1,3 @@
+other,tests,other_catches,other_wrongly_warns,forecast_catches_at_same_wrong_warnings,forecast_wrongly_warns_at_that,forecast_cutoff_1,forecast_wrongly_warns_at_same_catches,forecast_catches_at_that,forecast_cutoff_2
+"72-hour rule, 0.1 inch",243,0.287,0.097,0.313,0.097,0.796,0.065,0.287,0.803
+Last week's county test failed,240,0.66,0.548,0.823,0.548,0.476,0.323,0.673,0.606

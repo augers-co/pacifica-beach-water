@@ -1,0 +1,31 @@
+beach,tests,dry,dry_failed,MayOct,NovApr,nNovApr,w,lo,hi,group,tests_agent,dry_tests,dry_share_failed,dry_third_driest_share_failed,dry_third_middle_share_failed,dry_third_wettest_share_failed,dry_weight_log10G,dry_weight_lo90,dry_weight_hi90,match_class,d_share,d_w
+Arroyo Burro Beach (Santa Barbara),243,216,0.065,0.03,0.12,85,0.23,-0.55,1.15,Named beaches elsewhere,243,216.0,0.0648,0.0972,0.0,0.0972,0.2304,-0.6006,1.1536,does not match,0.0,0.0
+Bean Hollow State Beach,231,169,0.012,0.01,0.02,63,,,,San Mateo County,231,169.0,0.0118,0.0,0.0179,0.0179,,,,not assessed (too few dry-day failures or passes),0.0,
+Capitola Beach at Soquel Creek,223,179,0.134,0.15,0.08,49,-0.02,-0.56,0.55,Named beaches elsewhere,223,179.0,0.1341,0.1167,0.1356,0.15,-0.0219,-0.5814,0.5273,does not match,0.0,0.0
+Cowell Beach (Santa Cruz),283,228,0.044,0.04,0.05,66,-0.21,-1.02,0.67,Named beaches elsewhere,283,228.0,0.0439,0.0526,0.0658,0.0132,-0.2068,-1.0438,0.6705,does not match,0.0,0.0
+Doheny State Beach at San Juan Creek,261,209,0.096,0.09,0.1,93,0.75,0.14,1.56,Named beaches elsewhere,261,209.0,0.0957,0.0429,0.087,0.1571,0.7529,0.1361,1.5085,does not match,0.0,0.0
+Dunes State Beach (Half Moon Bay),234,157,0.032,0.01,0.07,58,,,,San Mateo County,234,157.0,0.0318,0.0,0.0192,0.0769,,,,not assessed (too few dry-day failures or passes),0.0,
+East Beach at Mission Creek (Santa Barbara),269,230,0.143,0.08,0.23,95,1.74,1.15,2.62,Named beaches elsewhere,269,230.0,0.1435,0.039,0.0658,0.3247,1.7361,1.1456,2.5956,does not match,0.001,0.0
+Francis State Beach (Half Moon Bay),240,161,0.006,0.01,0.0,61,,,,San Mateo County,240,161.0,0.0062,0.0,0.0189,0.0,,,,not assessed (too few dry-day failures or passes),0.0,
+Gazos Creek Access,236,177,0.102,0.1,0.1,58,0.27,-0.32,0.94,San Mateo County,236,177.0,0.1017,0.0678,0.1186,0.1186,0.2718,-0.3187,0.883,does not match,0.0,0.0
+Linda Mar Beach #5 (Pacifica),243,166,0.572,0.65,0.43,60,-1.42,-2.05,-0.9,San Mateo County,243,166.0,0.5723,0.7679,0.6,0.3455,-1.4208,-2.0427,-0.899,matches Linda Mar,0.0,0.0
+Linda Mar Beach #7 (Pacifica),242,165,0.036,0.03,0.05,60,,,,San Mateo County,242,165.0,0.0364,0.0,0.0364,0.0727,,,,not assessed (too few dry-day failures or passes),0.0,
+Montara/Moss Beach Fitzgerald,201,140,0.221,0.24,0.18,50,-0.56,-1.29,0.08,San Mateo County,201,140.0,0.2214,0.2128,0.2826,0.1702,-0.5623,-1.3132,0.0751,does not match,0.0,0.0
+Oceanside OC-100 Harbor Beach (substitute for OC-110),214,196,0.046,0.05,0.04,52,,,,Named beaches elsewhere,214,196.0,0.0459,0.0455,0.0462,0.0462,,,,not assessed (too few dry-day failures or passes),0.0,
+Pescadero State Beach,236,165,0.006,0.01,0.0,58,,,,San Mateo County,236,165.0,0.0061,0.0,0.0182,0.0,,,,not assessed (too few dry-day failures or passes),0.0,
+Pillar Point Harbor #5,239,159,0.296,0.26,0.36,61,0.75,0.23,1.38,San Mateo County,239,159.0,0.2956,0.1321,0.4151,0.3396,0.7509,0.1553,1.328,does not match,0.0,0.0
+Pillar Point Harbor #7,234,157,0.166,0.17,0.16,61,-0.07,-0.85,0.72,San Mateo County,234,157.0,0.1656,0.1509,0.2115,0.1346,-0.0656,-0.8037,0.6577,does not match,0.0,0.0
+Pillar Point Harbor #8,236,158,0.057,0.06,0.05,60,,,,San Mateo County,236,158.0,0.057,0.0189,0.0962,0.0566,,,,not assessed (too few dry-day failures or passes),0.0,
+Pillar Point Harbor #9,237,159,0.321,0.35,0.27,59,-0.82,-1.49,-0.23,San Mateo County,237,159.0,0.3208,0.3962,0.3396,0.2264,-0.8174,-1.4644,-0.2604,matches Linda Mar,0.0,0.0
+Poche Beach (San Clemente),219,197,0.051,0.07,0.02,80,-0.53,-1.54,0.35,Named beaches elsewhere,219,197.0,0.0508,0.0909,0.0154,0.0455,-0.5338,-1.5135,0.3764,does not match,0.0,0.0
+Pomponio State Beach,238,163,0.037,0.02,0.07,58,,,,San Mateo County,238,163.0,0.0368,0.0,0.0185,0.0926,,,,not assessed (too few dry-day failures or passes),0.0,
+Rio Del Mar at Aptos Creek,120,98,0.031,0.01,0.09,22,,,,Named beaches elsewhere,120,98.0,0.0306,0.0,0.0,0.0909,,,,not assessed (too few dry-day failures or passes),0.0,
+Rockaway Beach (Pacifica),233,166,0.054,0.06,0.03,58,,,,San Mateo County,233,166.0,0.0542,0.1071,0.0364,0.0182,,,,not assessed (too few dry-day failures or passes),0.0,
+Roosevelt State Beach (Half Moon Bay),236,157,0.032,0.02,0.05,59,,,,San Mateo County,236,157.0,0.0318,0.0,0.0192,0.0769,,,,not assessed (too few dry-day failures or passes),0.0,
+San Gregorio State Beach,236,160,0.056,0.05,0.07,56,,,,San Mateo County,236,160.0,0.0563,0.037,0.0377,0.0943,,,,not assessed (too few dry-day failures or passes),0.0,
+Santa Monica Pier,1114,956,0.428,0.4,0.46,406,-0.01,-0.18,0.15,Named beaches elsewhere,1114,956.0,0.4278,0.4326,0.4057,0.4451,-0.0132,-0.1701,0.148,does not match,0.0,0.0
+Sharp Park Beach #3 (Pacifica),225,160,0.0,0.0,0.0,55,,,,San Mateo County,225,160.0,0.0,0.0,0.0,0.0,,,,not assessed (too few dry-day failures or passes),0.0,
+Surfers Beach (Half Moon Bay),227,153,0.02,0.03,0.0,58,,,,San Mateo County,227,153.0,0.0196,0.0392,0.0196,0.0,,,,not assessed (too few dry-day failures or passes),0.0,
+Surfrider Beach at Malibu Lagoon,1101,930,0.139,0.08,0.23,382,1.71,1.38,2.11,Named beaches elsewhere,1101,930.0,0.1387,0.0419,0.0742,0.3,1.7109,1.3902,2.1163,does not match,0.0,0.0
+Topanga Beach,1101,917,0.214,0.18,0.26,380,0.55,0.35,0.75,Named beaches elsewhere,1101,917.0,0.2137,0.1307,0.2295,0.281,0.5463,0.3545,0.7565,does not match,0.0,0.0
+Venice Beach (Half Moon Bay),188,126,0.087,0.03,0.19,48,2.68,1.72,4.3,San Mateo County,188,126.0,0.0873,0.0,0.0714,0.1905,2.6769,1.7171,4.2842,does not match,0.0,0.0

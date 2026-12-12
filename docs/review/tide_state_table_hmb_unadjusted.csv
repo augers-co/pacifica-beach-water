@@ -1,0 +1,9 @@
+state,tests,failed,far_over,model_said,subset
+Low,50,0.68,0.36,0.603,all tests
+Mid-incoming,72,0.583,0.194,0.627,all tests
+High,75,0.573,0.227,0.602,all tests
+Mid-outgoing,46,0.674,0.261,0.648,all tests
+Low,33,0.606,0.273,0.52,no rain in 3 days
+Mid-incoming,58,0.586,0.138,0.595,no rain in 3 days
+High,59,0.542,0.153,0.558,no rain in 3 days
+Mid-outgoing,28,0.5,0.071,0.532,no rain in 3 days

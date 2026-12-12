@@ -1,0 +1,9 @@
+variant,score
+"window 1 day(s), rain from weather_daily",0.6944789014384888
+"window 2 day(s), rain from weather_daily",0.7080585841439795
+"window 3 day(s), rain from weather_daily",0.7089943635611847
+"window 5 day(s), rain from weather_daily",0.6849687710822397
+"window 7 day(s), rain from weather_daily",0.6703444973994037
+"three days, table rain3",0.7089943635611847
+rain not through a logarithm (table rain3),0.7042066549150182
+index not through a logarithm,0.7001153402537486

@@ -1,0 +1,7 @@
+date,result_mpn,failed,level_actual_weather,chance_actual_weather,level_lead0,level_lead1,level_lead3,result_source,last_week_mpn,last_week_failed,lm7_enterococcus
+2026-10-26,75,0,high,0.718,,,,county weekly file,20,0,10.0
+2026-11-02,309,1,very high,0.873,,,,county weekly file,75,0,10.0
+2026-11-09,1250,1,usual,0.614,,,,county weekly file,309,1,
+2026-11-16,4106,1,very high,0.94,,,,county weekly file,1250,1,41.0
+2026-11-23,364,1,high,0.718,high,high,usual,county weekly file,4106,1,31.0
+2026-11-30,1050,1,high,0.838,high,very high,high,county weekly file,364,1,1414.0

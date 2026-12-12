@@ -1,0 +1,6 @@
+pairing,pairs,rank corr,90% range,dry pairs,"rank corr, dry",creek typical,ocean typical,ocean as share of creek (median),"failed, creek high / low"
+"County, same morning",97,0.34,0.16 to 0.50,79,0.2,304,122,0.5,67% / 49%
+"County, creek 5 to 9 days before",110,0.24,0.07 to 0.38,87,0.25,319,136,0.5,67% / 51%
+"Surfrider, creek 1 to 6 days before",89,0.3,0.12 to 0.46,64,0.16,371,185,0.66,77% / 64%
+"Surfrider, creek 5 to 9 days before",47,0.46,0.23 to 0.66,31,0.31,342,175,0.71,87% / 54%
+"Surfrider, creek 1 to 4 days after",88,0.2,0.01 to 0.37,64,0.24,329,187,0.68,77% / 64%

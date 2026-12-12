@@ -1,0 +1,4 @@
+input,tests,base,with,diff,diff_county,diff_surfrider,weight_per_m,lo,hi
+"west swell, window 250-340 (the measure)",407,0.6996,0.6979,-0.0017,-0.0025,-0.0024,-0.012,-0.263,0.243
+check: window 230-340,407,0.6996,0.6964,-0.0031,-0.0038,-0.0045,-0.027,-0.355,0.292
+check: window 270-340,407,0.6996,0.7001,0.0005,-0.0009,-0.0005,-0.151,-0.392,0.079

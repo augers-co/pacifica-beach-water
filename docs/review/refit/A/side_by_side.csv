@@ -1,0 +1,276 @@
+item,quantity,paper_prints,reproduced_from_as_fitted,current_record
+2,"weight, intercept",2.055,2.0552,2.0656
+2,"90% range, intercept",,1.574 to 2.611,1.583 to 2.622
+2,"weight, rain",0.617,0.6174,0.6279
+2,"90% range, rain",0.46 to 0.80,0.457 to 0.802,0.467 to 0.820
+2,"weight, ground",-1.227,-1.2265,-1.2392
+2,"90% range, ground",-1.58 to -0.93,-1.577 to -0.926,-1.590 to -0.939
+2/3/5/7/9,cv_fail,0.71 (0.708),0.7078,0.709
+2/3/5/7/9,cv_far,0.76,0.7571,0.758
+2/3/5/7/9,fwd_fail,0.68,0.6832,0.6844
+2/3/5/7/9,fwd_far,0.75,0.75,0.7501
+2/3/5/7/9,brier,,0.2013,0.2009
+2/3/5/7/9,auc_range_lo,0.67,0.6671,0.6693
+2/3/5/7/9,auc_range_hi,0.75,0.7494,0.7505
+2/3/5/7/9,auc_dry,0.68,0.6747,0.6769
+2/3/5/7/9,auc_wet,0.75,0.7453,0.7448
+2/3/5/7/9,dry_n,331,331.0,330.0
+2/3/5/7/9,wet_n,117,117.0,118.0
+2/3/5/7/9,shuffle_max,never above 0.57,0.5707,0.5652
+2/3/5/7/9,ground_w_with_season,-0.95,-0.9501,-0.9585
+2/3/5/7/9,ground_w_with_season_lo,-1.74,-1.7365,-1.746
+2/3/5/7/9,ground_w_with_season_hi,-0.28,-0.277,-0.2884
+2/3/5/7/9,n_r3gt10_G_lt25,6,6.0,6.0
+2/3/5/7/9,n_r3gt10_G_lt50,13,13.0,13.0
+2/3/5/7/9,n_r3_gt75,1,1.0,1.0
+2/3/5/7/9,rule_auc_447_r3,0.59,0.5859,0.5878
+2/3/5/7/9,last_auc_447,0.54,0.5436,0.5436
+2/3/5/7/9,fc_auc_447,0.71,0.707,0.7082
+2/3/5/7/9,grid_min_other,0.68,0.6797,0.6798
+2/3/5/7/9,grid_max_other,0.71,0.7093,0.7104
+2/3/5/7/9,grid_best_minus_own,no more than 0.001,0.0015,0.0014
+a2_a6_by_year,year [2022],,2022.0,2022.0
+a2_a6_by_year,year [2023],,2023.0,2023.0
+a2_a6_by_year,year [2024],,2024.0,2024.0
+a2_a6_by_year,year [2025],,2025.0,2025.0
+a2_a6_by_year,year [2026],,2026.0,2026.0
+a2_a6_by_year,tests [2022],,99.0,99.0
+a2_a6_by_year,tests [2023],,97.0,97.0
+a2_a6_by_year,tests [2024],,89.0,89.0
+a2_a6_by_year,tests [2025],,88.0,88.0
+a2_a6_by_year,tests [2026],,75.0,75.0
+a2_a6_by_year,failed_n [2022],,67.0,67.0
+a2_a6_by_year,failed_n [2023],,61.0,61.0
+a2_a6_by_year,failed_n [2024],,62.0,62.0
+a2_a6_by_year,failed_n [2025],,56.0,56.0
+a2_a6_by_year,failed_n [2026],,43.0,43.0
+a2_a6_by_year,failed [2022],,0.6768,0.6768
+a2_a6_by_year,failed [2023],,0.6289,0.6289
+a2_a6_by_year,failed [2024],,0.6966,0.6966
+a2_a6_by_year,failed [2025],,0.6364,0.6364
+a2_a6_by_year,failed [2026],,0.5733,0.5733
+a2_a6_by_year,chance [2022],,0.661,0.6603
+a2_a6_by_year,chance [2023],,0.6314,0.6317
+a2_a6_by_year,chance [2024],,0.6674,0.6662
+a2_a6_by_year,chance [2025],,0.6521,0.6514
+a2_a6_by_year,chance [2026],,0.6153,0.6175
+a2_a6_by_year,auc_fail [2022],,0.687,0.6866
+a2_a6_by_year,auc_fail [2023],,0.7846,0.7892
+a2_a6_by_year,auc_fail [2024],,0.6637,0.6655
+a2_a6_by_year,auc_fail [2025],,0.6529,0.6523
+a2_a6_by_year,auc_fail [2026],,0.7653,0.7682
+a2_a6_by_year,auc_far [2022],,0.7419,0.7415
+a2_a6_by_year,auc_far [2023],,0.7797,0.7855
+a2_a6_by_year,auc_far [2024],,0.7581,0.7606
+a2_a6_by_year,auc_far [2025],,0.7109,0.7121
+a2_a6_by_year,auc_far [2026],,0.8267,0.8208
+a4_levels,tests [About 4 in 10],,118.0,118.0
+a4_levels,tests [About 6 in 10],,121.0,122.0
+a4_levels,tests [About 8 in 10],,156.0,153.0
+a4_levels,tests [About 9 in 10],,53.0,55.0
+a4_levels,failed_n [About 4 in 10],,50.0,50.0
+a4_levels,failed_n [About 6 in 10],,71.0,72.0
+a4_levels,failed_n [About 8 in 10],,121.0,119.0
+a4_levels,failed_n [About 9 in 10],,47.0,48.0
+a4_levels,failed [About 4 in 10],,0.4237,0.4237
+a4_levels,failed [About 6 in 10],,0.5868,0.5902
+a4_levels,failed [About 8 in 10],,0.7756,0.7778
+a4_levels,failed [About 9 in 10],,0.8868,0.8727
+a4_levels,far_over [About 4 in 10],,0.1102,0.1186
+a4_levels,far_over [About 6 in 10],,0.1322,0.1311
+a4_levels,far_over [About 8 in 10],,0.359,0.3595
+a4_levels,far_over [About 9 in 10],,0.717,0.6909
+a4_levels,far_over_n [About 4 in 10],,13.0,14.0
+a4_levels,far_over_n [About 6 in 10],,16.0,16.0
+a4_levels,far_over_n [About 8 in 10],,56.0,55.0
+a4_levels,far_over_n [About 9 in 10],,38.0,38.0
+a3_table1_grid,ground [150],,150.0,150.0
+a3_table1_grid,ground [30],,30.0,30.0
+a3_table1_grid,ground [4],,4.0,4.0
+a3_table1_grid,rain_0 [150],,0.3512,0.3473
+a3_table1_grid,rain_0 [30],,0.5606,0.5585
+a3_table1_grid,rain_0 [4],,0.7886,0.7891
+a3_table1_grid,rain_5 [150],,0.6207,0.621
+a3_table1_grid,rain_5 [30],,0.7941,0.7958
+a3_table1_grid,rain_5 [4],,0.9186,0.9202
+a3_table1_grid,rain_25 [150],,0.8018,0.8045
+a3_table1_grid,rain_25 [30],,0.9051,0.9073
+a3_table1_grid,rain_25 [4],,0.9654,0.9666
+a6_table_B1,tests [Under 6 (driest)],,71.0,71.0
+a6_table_B1,tests [6 to 15],,66.0,66.0
+a6_table_B1,tests [15 to 40],,67.0,67.0
+a6_table_B1,tests [40 to 100],,71.0,71.0
+a6_table_B1,tests [100 and over (wettest)],,56.0,55.0
+a6_table_B1,failed_n [Under 6 (driest)],,53.0,53.0
+a6_table_B1,failed_n [6 to 15],,47.0,47.0
+a6_table_B1,failed_n [15 to 40],,42.0,42.0
+a6_table_B1,failed_n [40 to 100],,41.0,41.0
+a6_table_B1,failed_n [100 and over (wettest)],,16.0,15.0
+a6_table_B1,failed [Under 6 (driest)],,0.7465,0.7465
+a6_table_B1,failed [6 to 15],,0.7121,0.7121
+a6_table_B1,failed [15 to 40],,0.6269,0.6269
+a6_table_B1,failed [40 to 100],,0.5775,0.5775
+a6_table_B1,failed [100 and over (wettest)],,0.2857,0.2727
+a6_table_B1,chance [Under 6 (driest)],,0.8022,0.8028
+a6_table_B1,chance [6 to 15],,0.7173,0.7172
+a6_table_B1,chance [15 to 40],,0.5892,0.5874
+a6_table_B1,chance [40 to 100],,0.4631,0.4601
+a6_table_B1,chance [100 and over (wettest)],,0.3769,0.3733
+a6_table_B2,tests [None],,265.0,264.0
+a6_table_B2,tests [Under 1 mm],,66.0,66.0
+a6_table_B2,tests [1 to 5 mm],,40.0,41.0
+a6_table_B2,tests [5 to 15 mm],,34.0,34.0
+a6_table_B2,tests [15 to 40 mm],,31.0,31.0
+a6_table_B2,tests [40 mm and over],,12.0,12.0
+a6_table_B2,failed_n [None],,158.0,157.0
+a6_table_B2,failed_n [Under 1 mm],,41.0,41.0
+a6_table_B2,failed_n [1 to 5 mm],,26.0,27.0
+a6_table_B2,failed_n [5 to 15 mm],,27.0,27.0
+a6_table_B2,failed_n [15 to 40 mm],,25.0,25.0
+a6_table_B2,failed_n [40 mm and over],,12.0,12.0
+a6_table_B2,failed [None],,0.5962,0.5947
+a6_table_B2,failed [Under 1 mm],,0.6212,0.6212
+a6_table_B2,failed [1 to 5 mm],,0.65,0.6585
+a6_table_B2,failed [5 to 15 mm],,0.7941,0.7941
+a6_table_B2,failed [15 to 40 mm],,0.8065,0.8065
+a6_table_B2,failed [40 mm and over],,1.0,1.0
+a6_table_B2,chance [None],,0.5908,0.5901
+a6_table_B2,chance [Under 1 mm],,0.6242,0.6229
+a6_table_B2,chance [1 to 5 mm],,0.7122,0.7114
+a6_table_B2,chance [5 to 15 mm],,0.7958,0.7975
+a6_table_B2,chance [15 to 40 mm],,0.8197,0.8219
+a6_table_B2,chance [40 mm and over],,0.9088,0.9109
+a7_single_inputs_and_season,auc_fail [rain alone],,0.5562,0.5576
+a7_single_inputs_and_season,auc_fail [ground alone],,0.6346,0.6346
+a7_single_inputs_and_season,auc_fail [rain + ground (base)],,0.7078,0.709
+a7_single_inputs_and_season,auc_fail [rain + smooth season (in place of ground)],,0.6869,0.6879
+a7_single_inputs_and_season,auc_fail [rain + ground + smooth season],,0.6932,0.6943
+a7_single_inputs_and_season,auc_far [rain alone],,0.6494,0.6518
+a7_single_inputs_and_season,auc_far [ground alone],,0.6087,0.6087
+a7_single_inputs_and_season,auc_far [rain + ground (base)],,0.7571,0.758
+a7_single_inputs_and_season,auc_far [rain + smooth season (in place of ground)],,0.7383,0.7396
+a7_single_inputs_and_season,auc_far [rain + ground + smooth season],,0.7435,0.7455
+a7_single_inputs_and_season,brier [rain alone],,0.2226,0.2225
+a7_single_inputs_and_season,brier [ground alone],,0.2174,0.2174
+a7_single_inputs_and_season,brier [rain + ground (base)],,0.2013,0.2009
+a7_single_inputs_and_season,brier [rain + smooth season (in place of ground)],,0.2082,0.2079
+a7_single_inputs_and_season,brier [rain + ground + smooth season],,0.2062,0.206
+a7_single_inputs_and_season,auc_county [rain alone],,0.5927,0.5954
+a7_single_inputs_and_season,auc_county [ground alone],,0.6363,0.6363
+a7_single_inputs_and_season,auc_county [rain + ground (base)],,0.7333,0.7365
+a7_single_inputs_and_season,auc_county [rain + smooth season (in place of ground)],,0.7134,0.7157
+a7_single_inputs_and_season,auc_county [rain + ground + smooth season],,0.7215,0.7242
+a7_single_inputs_and_season,auc_surfrider [rain alone],,0.5174,0.5174
+a7_single_inputs_and_season,auc_surfrider [ground alone],,0.6343,0.6343
+a7_single_inputs_and_season,auc_surfrider [rain + ground (base)],,0.6802,0.6797
+a7_single_inputs_and_season,auc_surfrider [rain + smooth season (in place of ground)],,0.6551,0.6549
+a7_single_inputs_and_season,auc_surfrider [rain + ground + smooth season],,0.6623,0.6625
+a9_table_C2,fast_keeps [0.8],,0.8,0.8
+a9_table_C2,fast_keeps [0.85],,0.85,0.85
+a9_table_C2,fast_keeps [0.9],,0.9,0.9
+a9_table_C2,fast_keeps [0.95],,0.95,0.95
+a9_table_C2,slow_0.95 [0.8],,0.6978,0.6986
+a9_table_C2,slow_0.95 [0.85],,0.7005,0.7018
+a9_table_C2,slow_0.95 [0.9],,0.7026,0.7034
+a9_table_C2,slow_0.95 [0.95],,0.7093,0.7104
+a9_table_C2,slow_0.96 [0.8],,0.7042,0.7056
+a9_table_C2,slow_0.96 [0.85],,0.7034,0.7047
+a9_table_C2,slow_0.96 [0.9],,0.7066,0.7076
+a9_table_C2,slow_0.96 [0.95],,0.7085,0.7099
+a9_table_C2,slow_0.97 [0.8],,0.7066,0.7078
+a9_table_C2,slow_0.97 [0.85],,0.7069,0.7084
+a9_table_C2,slow_0.97 [0.9],,0.7077,0.709
+a9_table_C2,slow_0.97 [0.95],,0.7066,0.7076
+a9_table_C2,slow_0.98 [0.8],,0.7049,0.7059
+a9_table_C2,slow_0.98 [0.85],,0.7049,0.7062
+a9_table_C2,slow_0.98 [0.9],,0.7046,0.7053
+a9_table_C2,slow_0.98 [0.95],,0.7004,0.701
+a9_table_C2,slow_0.99 [0.8],,0.6909,0.6914
+a9_table_C2,slow_0.99 [0.85],,0.6903,0.6907
+a9_table_C2,slow_0.99 [0.9],,0.6888,0.6891
+a9_table_C2,slow_0.99 [0.95],,0.6797,0.6798
+a9_windows,auc [rain window 1 days (index as in table)],,0.6945,0.6945
+a9_windows,auc [rain window 2 days (index as in table)],,0.708,0.7081
+a9_windows,auc [rain window 3 days (index as in table)],,0.709,0.709
+a9_windows,auc [rain window 5 days (index as in table)],,0.685,0.685
+a9_windows,auc [rain window 7 days (index as in table)],,0.6703,0.6703
+a9_windows,auc [rain not logged],,0.7038,0.7042
+a9_windows,auc [index not logged],,0.701,0.7001
+a9_windows,auc [table inputs (model's own)],,0.7078,0.709
+a11_table_A1,tests [2000-2013],,640.0,640.0
+a11_table_A1,tests [2014-2021],,382.0,382.0
+a11_table_A1,tests [2022-2026],,243.0,243.0
+a11_table_A1,tests [2022-2026 (county rows of the table)],,243.0,243.0
+a11_table_A1,share_failing [2000-2013],,0.0938,0.0938
+a11_table_A1,share_failing [2014-2021],,0.3482,0.3482
+a11_table_A1,share_failing [2022-2026],,0.6173,0.6173
+a11_table_A1,share_failing [2022-2026 (county rows of the table)],,0.6173,0.6173
+a11_table_A1,rain_w [2000-2013],,0.748,0.748
+a11_table_A1,rain_w [2014-2021],,0.7157,0.7157
+a11_table_A1,rain_w [2022-2026],,0.7954,0.7954
+a11_table_A1,rain_w [2022-2026 (county rows of the table)],,0.7695,0.7954
+a11_table_A1,ground_w [2000-2013],,-0.0314,-0.0314
+a11_table_A1,ground_w [2014-2021],,-0.4382,-0.4382
+a11_table_A1,ground_w [2022-2026],,-1.3935,-1.3935
+a11_table_A1,ground_w [2022-2026 (county rows of the table)],,-1.3629,-1.3935
+a11_table_A1,hidden_year_auc [2000-2013],,0.6797,0.6797
+a11_table_A1,hidden_year_auc [2014-2021],,0.6223,0.6223
+a11_table_A1,hidden_year_auc [2022-2026],,0.728,0.728
+a11_table_A1,hidden_year_auc [2022-2026 (county rows of the table)],,0.7263,0.728
+a11_thirds,rain_free_tests [2000-2013],,464.0,464.0
+a11_thirds,rain_free_tests [2014-2021],,280.0,280.0
+a11_thirds,rain_free_tests [2022-2026],,177.0,177.0
+a11_thirds,driest [2000-2013],,0.0452,0.0452
+a11_thirds,driest [2014-2021],,0.3404,0.3404
+a11_thirds,driest [2022-2026],,0.7797,0.7797
+a11_thirds,middle [2000-2013],,0.039,0.039
+a11_thirds,middle [2014-2021],,0.2688,0.2688
+a11_thirds,middle [2022-2026],,0.5254,0.5254
+a11_thirds,wettest [2000-2013],,0.0581,0.0581
+a11_thirds,wettest [2014-2021],,0.2151,0.2151
+a11_thirds,wettest [2022-2026],,0.3729,0.3729
+a11_earlier_years_check,mean_predicted [2000-2013],,0.0883,0.0887
+a11_earlier_years_check,mean_predicted [2014-2021],,0.3331,0.3342
+a11_earlier_years_check,mean_predicted [2000-2021],,0.1801,0.1807
+a11_earlier_years_check,share_failed_2022_26 [2000-2013],,0.6173,0.6173
+a11_earlier_years_check,share_failed_2022_26 [2014-2021],,0.6173,0.6173
+a11_earlier_years_check,share_failed_2022_26 [2000-2021],,0.6173,0.6173
+a11_earlier_years_check,auc_2022_26 [2000-2013],,0.6847,0.6903
+a11_earlier_years_check,auc_2022_26 [2014-2021],,0.7166,0.7219
+a11_earlier_years_check,auc_2022_26 [2000-2021],,0.7156,0.7213
+a11_earlier_years_check,share_at_lowest_level [2000-2013],,0.9918,0.9918
+a11_earlier_years_check,share_at_lowest_level [2014-2021],,0.8354,0.8354
+a11_earlier_years_check,share_at_lowest_level [2000-2021],,0.9753,0.9753
+a10_after_fitted_record,rain3 [2026-10-22/Surfrider],,13.0,13.0
+a10_after_fitted_record,rain3 [2026-10-26/County],,0.0,0.0
+a10_after_fitted_record,rain3 [2026-11-02/County],,3.9,3.9
+a10_after_fitted_record,rain3 [2026-11-09/County],,0.0,0.0
+a10_after_fitted_record,rain3 [2026-11-13/Surfrider],,28.5,28.5
+a10_after_fitted_record,rain3 [2026-11-16/County],,27.0,27.0
+a10_after_fitted_record,rain3 [2026-11-21/Surfrider],,36.3,36.3
+a10_after_fitted_record,rain3 [2026-11-23/County],,5.2,5.2
+a10_after_fitted_record,rain3 [2026-11-27/Surfrider],,11.4,11.4
+a10_after_fitted_record,rain3 [2026-11-30/County],,19.8,19.8
+a10_after_fitted_record,rain3 [2026-12-07/(no result yet)],,0.0,0.0
+a10_after_fitted_record,ground [2026-10-22/Surfrider],,3.0977,3.0977
+a10_after_fitted_record,ground [2026-10-26/County],,6.604,6.604
+a10_after_fitted_record,ground [2026-11-02/County],,9.7016,9.7016
+a10_after_fitted_record,ground [2026-11-09/County],,14.5812,14.5812
+a10_after_fitted_record,ground [2026-11-13/Surfrider],,15.5083,15.5083
+a10_after_fitted_record,ground [2026-11-16/County],,23.015,23.015
+a10_after_fitted_record,ground [2026-11-21/Surfrider],,54.7598,54.7598
+a10_after_fitted_record,ground [2026-11-23/County],,70.6208,70.6208
+a10_after_fitted_record,ground [2026-11-27/Surfrider],,92.8449,92.8449
+a10_after_fitted_record,ground [2026-11-30/County],,103.4279,103.4279
+a10_after_fitted_record,ground [2026-12-07/(no result yet)],,121.274,121.274
+a10_after_fitted_record,chance [2026-10-22/Surfrider],,0.9562,0.9575
+a10_after_fitted_record,chance [2026-10-26/County],,0.7407,0.7407
+a10_after_fitted_record,chance [2026-11-02/County],,0.8613,0.863
+a10_after_fitted_record,chance [2026-11-09/County],,0.652,0.651
+a10_after_fitted_record,chance [2026-11-13/Surfrider],,0.9361,0.9379
+a10_after_fitted_record,chance [2026-11-16/County],,0.92,0.922
+a10_after_fitted_record,chance [2026-11-21/Surfrider],,0.8964,0.8988
+a10_after_fitted_record,chance [2026-11-23/County],,0.7138,0.715
+a10_after_fitted_record,chance [2026-11-27/Surfrider],,0.7678,0.7699
+a10_after_fitted_record,chance [2026-11-30/County],,0.8112,0.8138
+a10_after_fitted_record,chance [2026-12-07/(no result yet)],,0.3774,0.3737

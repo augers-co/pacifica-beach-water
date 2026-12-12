@@ -1,0 +1,3 @@
+indicator,pairs,identical,within10pct,typical_sheet_over_web,rank_corr,sheet_only_mornings
+ent,144,0.95,0.96,1.02,0.97,1
+ecoli,373,0.98,0.99,0.99,1.0,8

@@ -1,0 +1,354 @@
+### build
+
+== County beach (LM5), enterococcus: n=573  2015-01-05 -> 2026-10-19  over standard 48%  over 3x 19%  inputs=67
+   most-missing inputs: {'coal_ec_max4': '84%', 'coal_ec_roll4': '84%', 'coal_ec_age': '84%', 'coal_ec_last': '84%', 'coal_ent_last': '81%', 'coal_ent_max4': '80%', 'coal_ent_roll4': '80%', 'coal_ent_age': '80%'}
+
+== County creek, E. coli: n=533  2015-09-21 -> 2026-10-19  over standard 50%  over 3x 16%  inputs=67
+   most-missing inputs: {'coal_ec_max4': '83%', 'coal_ec_roll4': '83%', 'coal_ec_age': '83%', 'coal_ec_last': '83%', 'coal_ent_last': '80%', 'coal_ent_max4': '80%', 'coal_ent_roll4': '80%', 'coal_ent_age': '80%'}
+
+== Surfrider creek mouth, enterococcus: n=432  2015-01-18 -> 2026-11-27  over standard 68%  over 3x 36%  inputs=67
+   most-missing inputs: {'coal_ec_roll4': '82%', 'coal_ec_age': '82%', 'coal_ec_last': '82%', 'coal_ec_max4': '82%', 'coal_ent_last': '79%', 'coal_ent_max4': '78%', 'coal_ent_roll4': '78%', 'coal_ent_age': '78%'}
+
+spot check, beach row for a known storm morning (2024-11-25) and a dry one (2025-08-18):
+                                 479                  515
+date             2024-11-25 00:00:00  2025-08-18 00:00:00
+value                         2146.0                256.0
+r24                              4.5                  0.0
+r72                             45.4                  1.1
+rmax72                           8.0                  0.1
+hrs_since_rain                   2.0               1440.0
+days_since_rain                  2.0                 98.0
+log_flow                         1.8                -0.04
+wy_pct                        128.71               100.56
+temp7                          12.24                 15.8
+solar3                          7.25                 19.0
+sky72                           0.49                 0.86
+tide_h                          0.96                 1.11
+tide_dh                        -0.25                -0.07
+hrs_since_high                  3.23                 1.25
+tide_range                      1.19                 1.96
+hour                           10.23                10.25
+self_last                       2.54                 2.45
+creek_last                      2.65                  2.7
+surf_last                       3.39                 3.21
+coal_ent_last                    2.5                 2.71
+donor_sg                        0.95                 0.45
+spill_gal30                      0.0                  0.0
+### extra
+regional: 63 station-organism series, 36 stations, 2010-01-04 -> 2026-10-19, median 36 results per sampling day
+   stations: ['Aquatic Park', 'Bean Hollow Creek', 'Bean Hollow State Beach', 'Calera Creek', 'Coyote Point County Park', 'Dunes State Beach', 'Erckenbrack Park', 'Fitzgerald Marine (Moss Beach)', 'Francis State Beach', 'Frenchmans Creek', 'Gazos Creek', 'Gazos Creek Access', 'Gull Park, Foster City', 'Kiteboard Beach', 'Lakeshore Park Rec Center', 'Marlin Park', 'Montara State Beach', 'Oyster Point Marina', 'Pescadero Creek', 'Pescadero State Beach', 'Pilarcitos Creek', 'Pillar Point #5', 'Pillar Point #7', 'Pillar Point #9', 'Pillar point #8', 'Pomponio Creek', 'Pomponio State Beach', 'Rockaway Beach', 'Roosevelt State Beach', 'San Gregorio Creek']
+
+======================================================================================================================
+County beach (LM5), enterococcus   unseen-year samples n=383
+======================================================================================================================
+   inputs                                   AUC >std  AUC >3x  rank r   gain vs everything-so-far: over standard [95% CI]        over 3x [95% CI]
+   everything so far                        0.683     0.760    +0.38
+   + gauge rain                             0.688     0.767    +0.39    +0.006 [-0.010,+0.020] -               +0.007 [-0.008,+0.023] -
+   + sewage plant flow                      0.684     0.770    +0.39    +0.002 [-0.013,+0.016] -               +0.010 [-0.005,+0.027] -
+   + plant flow, as published 6 wks late    0.677     0.769    +0.37    -0.005 [-0.017,+0.006] -               +0.009 [-0.004,+0.022] -
+   + waves & sea temperature                0.680     0.758    +0.37    -0.003 [-0.012,+0.005] -               -0.002 [-0.010,+0.007] -
+   + other county stations, prior week      0.680     0.752    +0.37    -0.003 [-0.019,+0.011] -               -0.008 [-0.025,+0.008] -
+   + other county stations, same morning    0.688     0.754    +0.39    +0.005 [-0.012,+0.024] -               -0.006 [-0.028,+0.013] -
+   gauge rain REPLACING model rain          0.688     0.757    +0.39    +0.005 [-0.021,+0.033] -               -0.003 [-0.032,+0.028] -
+   + all new (except same-morning)          0.666     0.772    +0.35    -0.017 [-0.041,+0.008] -               +0.013 [-0.013,+0.038] -
+
+======================================================================================================================
+County creek, E. coli   unseen-year samples n=377
+======================================================================================================================
+   inputs                                   AUC >std  AUC >3x  rank r   gain vs everything-so-far: over standard [95% CI]        over 3x [95% CI]
+   everything so far                        0.713     0.776    +0.45
+   + gauge rain                             0.708     0.804    +0.46    -0.006 [-0.025,+0.015] -               +0.028 [-0.005,+0.067] -
+   + sewage plant flow                      0.707     0.775    +0.44    -0.006 [-0.013,+0.001] -               -0.002 [-0.010,+0.006] -
+   + plant flow, as published 6 wks late    0.715     0.777    +0.45    +0.001 [-0.005,+0.008] -               +0.001 [-0.004,+0.005] -
+   + waves & sea temperature                0.703     0.766    +0.43    -0.010 [-0.021,+0.001] -               -0.011 [-0.025,+0.002] -
+   + other county stations, prior week      0.712     0.770    +0.45    -0.002 [-0.010,+0.006] -               -0.007 [-0.014,+0.001] -
+   + other county stations, same morning    0.709     0.770    +0.45    -0.005 [-0.017,+0.008] -               -0.007 [-0.022,+0.007] -
+   gauge rain REPLACING model rain          0.692     0.790    +0.43    -0.022 [-0.046,+0.004] -               +0.014 [-0.025,+0.060] -
+   + all new (except same-morning)          0.706     0.790    +0.45    -0.007 [-0.028,+0.014] -               +0.013 [-0.020,+0.054] -
+
+======================================================================================================================
+Surfrider creek mouth, enterococcus   unseen-year samples n=324
+======================================================================================================================
+   inputs                                   AUC >std  AUC >3x  rank r   gain vs everything-so-far: over standard [95% CI]        over 3x [95% CI]
+   everything so far                        0.642     0.709    +0.35
+   + gauge rain                             0.650     0.716    +0.37    +0.008 [-0.009,+0.025] -               +0.007 [-0.010,+0.026] -
+   + sewage plant flow                      0.635     0.711    +0.35    -0.007 [-0.022,+0.007] -               +0.002 [-0.012,+0.019] -
+   + plant flow, as published 6 wks late    0.653     0.710    +0.36    +0.012 [-0.004,+0.027] -               +0.002 [-0.014,+0.016] -
+   + waves & sea temperature                0.641     0.701    +0.34    -0.000 [-0.016,+0.015] -               -0.007 [-0.023,+0.009] -
+   + other county stations, prior week      0.637     0.704    +0.34    -0.005 [-0.012,+0.003] -               -0.005 [-0.012,+0.004] -
+   + other county stations, same morning    0.642     0.709    +0.35    +0.000 [+0.000,+0.000] -               +0.000 [+0.000,+0.000] -
+   gauge rain REPLACING model rain          0.641     0.715    +0.36    -0.001 [-0.036,+0.033] -               +0.007 [-0.030,+0.046] -
+   + all new (except same-morning)          0.656     0.720    +0.36    +0.015 [-0.014,+0.044] -               +0.012 [-0.015,+0.041] -
+### rule1
+
+=== County beach (LM5), enterococcus: self_roll4 range 1.00..3.64; temp7 terciles [12.2, 15.1]; log_ground quartiles [0.83, 1.48, 1.9]
+ -- 2015-2021: n=330, over 38%, over 3x 15%
+   rain, 3 days to the test
+                  under 1 mm: n=241  over  30%  over 3x   6%  typical    42
+                     1-10 mm: n= 46  over  39%  over 3x  20%  typical    77
+                    10-25 mm: n= 30  over  80%  over 3x  53%  typical   430
+                      25+ mm: n= 13  over  85%  over 3x  77%  typical  1057
+   rain, 30 days before
+                 under 10 mm: n=165  over  32%  over 3x  10%  typical    44
+                    10-50 mm: n= 63  over  40%  over 3x  14%  typical    76
+                      50+ mm: n=102  over  46%  over 3x  25%  typical   106
+   days since rain
+                    0-2 days: n= 73  over  60%  over 3x  40%  typical   194
+                         3-7: n= 57  over  33%  over 3x  14%  typical    60
+                        8-30: n= 80  over  29%  over 3x   4%  typical    41
+                         30+: n=120  over  32%  over 3x   8%  typical    45
+   air temp, 7-day mean
+                  under 12 C: n= 93  over  44%  over 3x  26%  typical   106
+                   12-14.5 C: n= 96  over  42%  over 3x  15%  typical    62
+                 over 14.5 C: n=141  over  31%  over 3x   9%  typical    47
+   last four tests here, geometric mean
+                 under limit: n=221  over  33%  over 3x  12%  typical    50
+                  1-3x limit: n= 80  over  46%  over 3x  21%  typical   101
+                     over 3x: n= 26  over  54%  over 3x  23%  typical   151
+   tests 4-10 weeks back (what is really posted)
+                 under limit: n=226  over  34%  over 3x  12%  typical    55
+                  1-3x limit: n= 73  over  48%  over 3x  25%  typical    92
+                     over 3x: n= 21  over  57%  over 3x  24%  typical   142
+   Surfrider creek mouth, last four
+                 under limit: n= 72  over  35%  over 3x  12%  typical    55
+                  1-3x limit: n=129  over  35%  over 3x  16%  typical    59
+                     over 3x: n=113  over  45%  over 3x  18%  typical    86
+   ground index
+                driest third: n=117  over  36%  over 3x  10%  typical    49
+                      middle: n=115  over  37%  over 3x  17%  typical    68
+               wettest third: n= 98  over  42%  over 3x  19%  typical    83
+   by month: 1:43%(28)  2:41%(29)  3:64%(28)  4:27%(26)  5:13%(23)  6:21%(28)  7:21%(28)  8:47%(32)  9:21%(28)  10:45%(29)  11:60%(30)  12:43%(21)
+ -- since 2022: n=243, over 62%, over 3x 25%
+   rain, 3 days to the test
+                  under 1 mm: n=177  over  56%  over 3x  16%  typical   113
+                     1-10 mm: n= 40  over  75%  over 3x  45%  typical   323
+                    10-25 mm: n= 15  over  80%  over 3x  53%  typical   299
+                      25+ mm: n= 11  over  82%  over 3x  64%  typical   578
+   rain, 30 days before
+                 under 10 mm: n=111  over  67%  over 3x  23%  typical   158
+                    10-50 mm: n= 55  over  64%  over 3x  29%  typical   169
+                      50+ mm: n= 77  over  53%  over 3x  25%  typical   139
+   days since rain
+                    0-2 days: n= 53  over  83%  over 3x  60%  typical   457
+                         3-7: n= 52  over  33%  over 3x   8%  typical    77
+                        8-30: n= 75  over  63%  over 3x  15%  typical   125
+                         30+: n= 63  over  67%  over 3x  22%  typical   140
+   air temp, 7-day mean
+                  under 12 C: n= 87  over  57%  over 3x  23%  typical   143
+                   12-14.5 C: n= 67  over  52%  over 3x  21%  typical   133
+                 over 14.5 C: n= 89  over  73%  over 3x  30%  typical   186
+   last four tests here, geometric mean
+                 under limit: n= 72  over  57%  over 3x  25%  typical   149
+                  1-3x limit: n=127  over  58%  over 3x  22%  typical   135
+                     over 3x: n= 44  over  80%  over 3x  34%  typical   240
+   tests 4-10 weeks back (what is really posted)
+                 under limit: n= 71  over  55%  over 3x  20%  typical   134
+                  1-3x limit: n=138  over  62%  over 3x  25%  typical   149
+                     over 3x: n= 34  over  76%  over 3x  35%  typical   236
+   Surfrider creek mouth, last four
+                 under limit: n= 56  over  57%  over 3x  34%  typical   163
+                  1-3x limit: n=137  over  64%  over 3x  18%  typical   146
+                     over 3x: n= 50  over  60%  over 3x  34%  typical   166
+   ground index
+                driest third: n= 74  over  80%  over 3x  36%  typical   222
+                      middle: n= 76  over  59%  over 3x  22%  typical   151
+               wettest third: n= 93  over  49%  over 3x  18%  typical   117
+   by month: 1:57%(21)  2:53%(19)  3:30%(20)  4:57%(23)  5:57%(23)  6:45%(22)  7:59%(22)  8:77%(22)  9:82%(22)  10:76%(21)  11:87%(15)  12:69%(13)
+
+=== County creek, E. coli: self_roll4 range 1.38..4.07; temp7 terciles [12.1, 15.1]; log_ground quartiles [0.82, 1.49, 1.91]
+ -- 2015-2021: n=296, over 51%, over 3x 17%
+   rain, 3 days to the test
+                  under 1 mm: n=212  over  45%  over 3x   8%  typical   256
+                     1-10 mm: n= 42  over  48%  over 3x  26%  typical   386
+                    10-25 mm: n= 29  over  79%  over 3x  45%  typical   863
+                      25+ mm: n= 13  over  85%  over 3x  62%  typical  1387
+   rain, 30 days before
+                 under 10 mm: n=142  over  49%  over 3x  13%  typical   305
+                    10-50 mm: n= 58  over  48%  over 3x  19%  typical   275
+                      50+ mm: n= 96  over  54%  over 3x  21%  typical   410
+   days since rain
+                    0-2 days: n= 67  over  66%  over 3x  40%  typical   637
+                         3-7: n= 52  over  44%  over 3x  12%  typical   303
+                        8-30: n= 64  over  41%  over 3x   5%  typical   216
+                         30+: n=113  over  50%  over 3x  12%  typical   293
+   air temp, 7-day mean
+                  under 12 C: n= 89  over  43%  over 3x  21%  typical   274
+                   12-14.5 C: n= 81  over  46%  over 3x  14%  typical   318
+                 over 14.5 C: n=126  over  60%  over 3x  16%  typical   383
+   last four tests here, geometric mean
+                 under limit: n= 40  over  15%  over 3x   8%  typical   101
+                  1-3x limit: n= 84  over  36%  over 3x  10%  typical   232
+                     over 3x: n=169  over  67%  over 3x  23%  typical   519
+   tests 4-10 weeks back (what is really posted)
+                 under limit: n= 41  over  20%  over 3x   7%  typical   118
+                  1-3x limit: n= 71  over  34%  over 3x   8%  typical   206
+                     over 3x: n=174  over  65%  over 3x  23%  typical   512
+   Surfrider creek mouth, last four
+                 under limit: n= 63  over  52%  over 3x  24%  typical   429
+                  1-3x limit: n=110  over  43%  over 3x  15%  typical   267
+                     over 3x: n=113  over  60%  over 3x  16%  typical   373
+   ground index
+                driest third: n=105  over  50%  over 3x  17%  typical   323
+                      middle: n=103  over  57%  over 3x  18%  typical   340
+               wettest third: n= 88  over  44%  over 3x  15%  typical   324
+   by month: 1:46%(24)  2:32%(25)  3:48%(23)  4:23%(22)  5:53%(19)  6:28%(25)  7:46%(24)  8:59%(27)  9:52%(27)  10:72%(29)  11:73%(30)  12:67%(21)
+ -- since 2022: n=237, over 50%, over 3x 16%
+   rain, 3 days to the test
+                  under 1 mm: n=172  over  45%  over 3x  10%  typical   331
+                     1-10 mm: n= 39  over  64%  over 3x  28%  typical   607
+                    10-25 mm: n= 15  over  67%  over 3x  40%  typical   770
+                      25+ mm: n= 11  over  55%  over 3x  27%  typical   605
+   rain, 30 days before
+                 under 10 mm: n=109  over  59%  over 3x  17%  typical   467
+                    10-50 mm: n= 53  over  40%  over 3x  17%  typical   361
+                      50+ mm: n= 75  over  45%  over 3x  13%  typical   334
+   days since rain
+                    0-2 days: n= 53  over  68%  over 3x  36%  typical   783
+                         3-7: n= 51  over  41%  over 3x   6%  typical   275
+                        8-30: n= 71  over  38%  over 3x  13%  typical   318
+                         30+: n= 62  over  56%  over 3x  10%  typical   386
+   air temp, 7-day mean
+                  under 12 C: n= 86  over  41%  over 3x  12%  typical   324
+                   12-14.5 C: n= 63  over  40%  over 3x  13%  typical   319
+                 over 14.5 C: n= 88  over  67%  over 3x  22%  typical   565
+   last four tests here, geometric mean
+                 under limit: n=  1  over 100%  over 3x 100%  typical  1581
+                  1-3x limit: n= 90  over  40%  over 3x   6%  typical   284
+                     over 3x: n=146  over  56%  over 3x  21%  typical   483
+   tests 4-10 weeks back (what is really posted)
+                 under limit: n=  1  over   0%  over 3x   0%  typical   173
+                  1-3x limit: n= 92  over  53%  over 3x  12%  typical   376
+                     over 3x: n=144  over  49%  over 3x  18%  typical   413
+   Surfrider creek mouth, last four
+                 under limit: n= 53  over  38%  over 3x  13%  typical   302
+                  1-3x limit: n=135  over  52%  over 3x  13%  typical   403
+                     over 3x: n= 49  over  59%  over 3x  27%  typical   510
+   ground index
+                driest third: n= 73  over  63%  over 3x  23%  typical   550
+                      middle: n= 74  over  51%  over 3x  16%  typical   420
+               wettest third: n= 90  over  39%  over 3x   9%  typical   290
+   by month: 1:27%(22)  2:39%(18)  3:32%(19)  4:36%(22)  5:50%(20)  6:36%(22)  7:52%(21)  8:77%(22)  9:64%(22)  10:57%(21)  11:67%(15)  12:77%(13)
+
+=== Surfrider creek mouth, enterococcus: self_roll4 range 1.51..3.45; temp7 terciles [12.0, 14.8]; log_ground quartiles [0.84, 1.51, 1.91]
+ -- 2015-2021: n=223, over 70%, over 3x 42%
+   rain, 3 days to the test
+                  under 1 mm: n=157  over  64%  over 3x  35%  typical   177
+                     1-10 mm: n= 29  over  72%  over 3x  38%  typical   279
+                    10-25 mm: n= 26  over  92%  over 3x  62%  typical   621
+                      25+ mm: n= 11  over 100%  over 3x 100%  typical  2665
+   rain, 30 days before
+                 under 10 mm: n=105  over  63%  over 3x  33%  typical   171
+                    10-50 mm: n= 48  over  75%  over 3x  48%  typical   421
+                      50+ mm: n= 70  over  79%  over 3x  50%  typical   306
+   days since rain
+                    0-2 days: n= 55  over  85%  over 3x  64%  typical   637
+                         3-7: n= 44  over  66%  over 3x  32%  typical   170
+                        8-30: n= 49  over  59%  over 3x  35%  typical   188
+                         30+: n= 75  over  69%  over 3x  36%  typical   188
+   air temp, 7-day mean
+                  under 12 C: n= 73  over  73%  over 3x  45%  typical   291
+                   12-14.5 C: n= 69  over  68%  over 3x  38%  typical   244
+                 over 14.5 C: n= 81  over  70%  over 3x  42%  typical   220
+   last four tests here, geometric mean
+                 under limit: n= 40  over  38%  over 3x  15%  typical   109
+                  1-3x limit: n= 99  over  69%  over 3x  36%  typical   206
+                     over 3x: n= 79  over  89%  over 3x  62%  typical   489
+   tests 4-10 weeks back (what is really posted)
+                 under limit: n= 36  over  53%  over 3x  31%  typical   148
+                  1-3x limit: n= 83  over  69%  over 3x  31%  typical   212
+                     over 3x: n= 83  over  82%  over 3x  58%  typical   393
+   ground index
+                driest third: n= 79  over  71%  over 3x  41%  typical   231
+                      middle: n= 76  over  75%  over 3x  49%  typical   331
+               wettest third: n= 68  over  65%  over 3x  35%  typical   197
+   by month: 1:80%(20)  2:58%(19)  3:65%(20)  4:47%(19)  5:50%(14)  6:75%(16)  7:58%(19)  8:60%(20)  9:73%(15)  10:83%(23)  11:95%(20)  12:94%(18)
+ -- since 2022: n=209, over 66%, over 3x 30%
+   rain, 3 days to the test
+                  under 1 mm: n=154  over  62%  over 3x  22%  typical   144
+                     1-10 mm: n= 23  over  61%  over 3x  30%  typical   146
+                    10-25 mm: n= 15  over  73%  over 3x  60%  typical   533
+                      25+ mm: n= 17  over 100%  over 3x  71%  typical   903
+   rain, 30 days before
+                 under 10 mm: n= 92  over  74%  over 3x  27%  typical   183
+                    10-50 mm: n= 45  over  56%  over 3x  31%  typical   173
+                      50+ mm: n= 72  over  61%  over 3x  32%  typical   194
+   days since rain
+                    0-2 days: n= 48  over  75%  over 3x  52%  typical   354
+                         3-7: n= 44  over  61%  over 3x  30%  typical   152
+                        8-30: n= 58  over  52%  over 3x  22%  typical   139
+                         30+: n= 59  over  75%  over 3x  19%  typical   166
+   air temp, 7-day mean
+                  under 12 C: n= 70  over  56%  over 3x  27%  typical   177
+                   12-14.5 C: n= 61  over  66%  over 3x  26%  typical   173
+                 over 14.5 C: n= 78  over  74%  over 3x  35%  typical   201
+   last four tests here, geometric mean
+                 under limit: n= 52  over  58%  over 3x  29%  typical   178
+                  1-3x limit: n=109  over  70%  over 3x  28%  typical   181
+                     over 3x: n= 48  over  65%  over 3x  35%  typical   200
+   tests 4-10 weeks back (what is really posted)
+                 under limit: n= 54  over  61%  over 3x  28%  typical   195
+                  1-3x limit: n=107  over  67%  over 3x  28%  typical   162
+                     over 3x: n= 48  over  67%  over 3x  35%  typical   229
+   ground index
+                driest third: n= 65  over  75%  over 3x  37%  typical   216
+                      middle: n= 68  over  68%  over 3x  32%  typical   204
+               wettest third: n= 76  over  55%  over 3x  21%  typical   147
+   by month: 1:47%(15)  2:67%(18)  3:30%(20)  4:69%(16)  5:53%(19)  6:69%(16)  7:78%(18)  8:74%(19)  9:74%(19)  10:78%(18)  11:79%(19)  12:75%(12)
+### rule2
+daily rain record: 1998-01-01 to 2026-12-07 missing days: 0
+   LM5 since 2022, 'real rain' = a day with 1.0+ mm
+                   rain 10+ mm in 3 days: n= 27  over  78%  over 3x  56%  typical   354
+                  rain 1-10 mm in 3 days: n= 39  over  77%  over 3x  46%  typical   347
+      dry 3 days, 1.0 mm day 3-7 days ago: n= 45  over  33%  over 3x   9%  typical    82
+             dry 3 days, 8-14 days since: n= 31  over  71%  over 3x  19%  typical   149
+            dry 3 days, 15-30 days since: n= 39  over  54%  over 3x  10%  typical    97
+              dry 3 days, 30+ days since: n= 62  over  66%  over 3x  23%  typical   139
+   LM5 since 2022, 'real rain' = a day with 2.5+ mm
+                   rain 10+ mm in 3 days: n= 27  over  78%  over 3x  56%  typical   354
+                  rain 1-10 mm in 3 days: n= 39  over  77%  over 3x  46%  typical   347
+      dry 3 days, 2.5 mm day 3-7 days ago: n= 30  over  33%  over 3x   7%  typical    74
+             dry 3 days, 8-14 days since: n= 28  over  61%  over 3x  21%  typical   136
+            dry 3 days, 15-30 days since: n= 37  over  49%  over 3x   8%  typical    89
+              dry 3 days, 30+ days since: n= 82  over  66%  over 3x  21%  typical   140
+   LM5 since 2022, 'real rain' = a day with 5.0+ mm
+                   rain 10+ mm in 3 days: n= 27  over  78%  over 3x  56%  typical   354
+                  rain 1-10 mm in 3 days: n= 39  over  77%  over 3x  46%  typical   347
+      dry 3 days, 5.0 mm day 3-7 days ago: n= 22  over  36%  over 3x   9%  typical    75
+             dry 3 days, 8-14 days since: n= 23  over  57%  over 3x  13%  typical   114
+            dry 3 days, 15-30 days since: n= 35  over  37%  over 3x   9%  typical    80
+              dry 3 days, 30+ days since: n= 97  over  67%  over 3x  21%  typical   141
+   LM5 since 2022, 'real rain' = a day with 10.0+ mm
+                   rain 10+ mm in 3 days: n= 27  over  78%  over 3x  56%  typical   354
+                  rain 1-10 mm in 3 days: n= 39  over  77%  over 3x  46%  typical   347
+      dry 3 days, 10.0 mm day 3-7 days ago: n= 11  over  18%  over 3x   0%  typical    55
+             dry 3 days, 8-14 days since: n= 20  over  55%  over 3x  15%  typical   130
+            dry 3 days, 15-30 days since: n= 29  over  34%  over 3x  10%  typical    75
+              dry 3 days, 30+ days since: n=117  over  65%  over 3x  19%  typical   131
+
+-- same split, 2015-2021 (2.5 mm)
+   LM5 2015-2021
+                   rain 10+ mm in 3 days: n= 44  over  80%  over 3x  59%  typical   537
+                  rain 1-10 mm in 3 days: n= 46  over  39%  over 3x  20%  typical    74
+           dry 3 days, rain 3-7 days ago: n= 32  over  34%  over 3x   9%  typical    55
+                   dry 3 days, 8-30 days: n= 73  over  27%  over 3x   4%  typical    41
+                    dry 3 days, 30+ days: n=135  over  30%  over 3x   7%  typical    40
+
+-- year by year since 2022 (share over the limit, n)
+       mean                     size                  
+state   dry flushed light   wet  dry flushed light wet
+yr                                                    
+2022   0.57    0.25  0.88  1.00   37       4     8   3
+2023   0.72    0.20  0.89  0.71   29       5     9   7
+2024   0.71    0.40  0.67  0.78   28       5     9   9
+2025   0.56    0.40  0.75  0.75   27      10     8   4
+2026   0.46    0.33  0.60  0.75   26       6     5   4
+
+ dry days only (more than a week since 2.5 mm), n = 147  over 61%
+             warm: 7-day air temp 14.5 C+: yes n= 70 over 71% / 3x 23%   no n= 77 over 51% / 3x 13%   by year (yes-no, pts): 2022:+27 2023:+12 2024:+48 2025:+10 2026:+10
+             ground index in driest third: yes n= 61 over 79% / 3x 31%   no n= 86 over 48% / 3x 8%   by year (yes-no, pts): 2022:+28 2023:+47 2024:+43 2025:-9 2026:+39
+        posted tests 4-10 wk back over 3x: yes n= 13 over 62% / 3x 15%   no n=134 over 60% / 3x 18%   by year (yes-no, pts): 2022:-8 2025:+5
+     posted tests 4-10 wk back over limit: yes n= 95 over 65% / 3x 21%   no n= 52 over 52% / 3x 12%   by year (yes-no, pts): 2022:+28 2023:-1 2024:+33 2025:+9 2026:+8
+
+ dry days by month since 2022: 1:44%(9)  2:29%(7)  3:25%(4)  4:43%(7)  5:56%(16)  6:42%(19)  7:59%(22)  8:75%(20)  9:83%(18)  10:73%(15)  11:100%(5)  12:60%(5)
+ dry days by days-since-rain: 8-14:61%(28)  15-30:49%(37)  31-60:52%(31)  61-120:66%(35)  120+:94%(16)
+ ground index tercile cuts (log10): [1.02, 1.79] -> index [10.4, 61.3]

@@ -1,0 +1,37 @@
+old dry-day tests 331 dry 7+ 236
+dry-day failed share 0.601 | by group {'county': {'size': 178, 'mean': 0.562}, 'surfrider': {'size': 153, 'mean': 0.647}}
+ground-only score on dry sets: [['A', 331, 0.669], ['B', 236, 0.619]]
+group    county  surfrider
+ground                    
+driest     0.78       0.77
+mid        0.52       0.69
+wettest    0.38       0.48
+                              structure     all  county  surfrider  dry_season  rainy_season  dry_days  rain_days   brier   d_all  d_county  d_surfrider
+0                           1 one model  0.7078  0.7333     0.6802      0.6264        0.7444    0.6747     0.7453  0.2013  0.0000    0.0000       0.0000
+1        2a two by season (May-Oct dry)  0.6971  0.7167     0.6732      0.5962        0.7389    0.6632     0.7074  0.2044 -0.0106   -0.0166      -0.0070
+2        2b two by season (Apr-Oct dry)  0.7030  0.7230     0.6783      0.6125        0.7389    0.6698     0.7230  0.2029 -0.0047   -0.0103      -0.0019
+3   3 two by weather (dry: ground only)  0.7054  0.7245     0.6801      0.6164        0.7395    0.6686     0.7276  0.2024 -0.0024   -0.0088      -0.0001
+4  3b two by weather (both inputs each)  0.6990  0.7196     0.6735      0.6015        0.7423    0.6603     0.7276  0.2041 -0.0088   -0.0137      -0.0066
+5           4 one model + rain x ground  0.7060  0.7307     0.6796      0.6235        0.7402    0.6733     0.7255  0.2020 -0.0018   -0.0027      -0.0005
+tests: dry season 240 failed 0.696 | rainy season 208 0.587 | dry days 331 | rain days 117 0.769
+level, dry season minus rainy -0.89 -3.33 0.94
+rain weight, dry minus rainy -0.21 -0.73 0.76
+ground weight, dry minus rainy 0.61 -0.4 1.91
+rain x ground weight [-0.25004102] [-0.84631379] [0.20387548]
+                        n  min_change  max_change  any_range_excludes_zero
+tests                                                                     
+all 448               448     -0.0198     -0.0037                    False
+dry days              331     -0.0295     -0.0029                    False
+dry season (May-Oct)  240     -0.0217     -0.0002                    False
+rain + ground 0.7078
+                                    measure   score  county  surfrider  weight_per_sd
+8    temp_max past 60 d, in place of ground  0.6884  0.7086     0.6608         0.6324
+3   temp_mean past 60 d, in place of ground  0.6869  0.7096     0.6584         0.6464
+14   solar_mj past 90 d, in place of ground  0.6819  0.6923     0.6724         0.6028
+                                  model     all  county  surfrider   brier                    steps_chosen  change_vs_smooth  weight      lo      hi
+0                       smooth (as now)  0.7078  0.7333     0.6802  0.2013  [None, None, None, None, None]               NaN     NaN     NaN     NaN
+1                  step in ground index  0.6464  0.6278     0.6720  0.2150         [100, 40, 100, 10, 100]               NaN     NaN     NaN     NaN
+2                          step in rain  0.6897  0.7104     0.6627  0.2057             [5, 5, 2.5, 2.5, 5]               NaN     NaN     NaN     NaN
+3  added step: ground index 100 or more  0.7070     NaN        NaN     NaN                             NaN           -0.0007 -0.8189 -1.4432 -0.2528
+4   added step: ground index 40 or more  0.7011     NaN        NaN     NaN                             NaN           -0.0067 -0.0244 -0.6689  0.6374
+5         added step: rain 5 mm or more  0.7037     NaN        NaN     NaN                             NaN           -0.0040  0.3337 -0.8791  1.5200

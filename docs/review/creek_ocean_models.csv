@@ -1,0 +1,44 @@
+item,variant,metric,value,lo90,hi90,n,note
+2,creek mouth,weight_log10_mouth,0.7743343757110543,-0.3440276705260325,1.9539848820997123,97,skipped=0 {}; excludes_zero=False; fails=56
+2,creek mouth,pooled_heldout_AUC_with_creek,0.6219512195121951,,,97,"each of 2024,2025,2026 hidden in turn; fail>104"
+2,creek mouth,pooled_heldout_AUC_without_creek,0.6062717770034843,,,97,same mornings
+2,creek mouth,AUC_difference_with_minus_without,0.015679442508710784,,,97,rises_by_0.01=True
+2,creek mouth,AUC_hidden_2024_with_without,0.7777777777777778,0.7777777777777778,,20,"value=with, lo90 column=without (not a range)"
+2,creek mouth,AUC_hidden_2025_with_without,0.6100478468899522,0.5741626794258373,,41,"value=with, lo90 column=without (not a range)"
+2,creek mouth,AUC_hidden_2026_with_without,0.6875,0.71875,,36,"value=with, lo90 column=without (not a range)"
+2,Linda Mar Bridge,weight_log10_bridge,0.4154816469871555,-0.3540509182309207,1.7004319464758462,97,skipped=0 {}; excludes_zero=False; fails=55
+2,Linda Mar Bridge,pooled_heldout_AUC_with_creek,0.612987012987013,,,97,"each of 2024,2025,2026 hidden in turn; fail>104"
+2,Linda Mar Bridge,pooled_heldout_AUC_without_creek,0.6125541125541125,,,97,same mornings
+2,Linda Mar Bridge,AUC_difference_with_minus_without,0.00043290043290045155,,,97,rises_by_0.01=False
+2,Linda Mar Bridge,AUC_hidden_2024_with_without,0.6078431372549019,0.5490196078431373,,20,"value=with, lo90 column=without (not a range)"
+2,Linda Mar Bridge,AUC_hidden_2025_with_without,0.5956937799043063,0.5741626794258373,,41,"value=with, lo90 column=without (not a range)"
+2,Linda Mar Bridge,AUC_hidden_2026_with_without,0.709375,0.71875,,36,"value=with, lo90 column=without (not a range)"
+2,Sanchez Adobe,weight_log10_sanchez,-0.5480719928687078,-1.8167490431880795,0.35328050682726847,94,skipped=0 {}; excludes_zero=False; fails=53
+2,Sanchez Adobe,pooled_heldout_AUC_with_creek,0.6175793833410033,,,94,"each of 2024,2025,2026 hidden in turn; fail>104"
+2,Sanchez Adobe,pooled_heldout_AUC_without_creek,0.6106764841233318,,,94,same mornings
+2,Sanchez Adobe,AUC_difference_with_minus_without,0.00690289921767151,,,94,rises_by_0.01=False
+2,Sanchez Adobe,AUC_hidden_2024_with_without,0.5416666666666666,0.5416666666666666,,19,"value=with, lo90 column=without (not a range)"
+2,Sanchez Adobe,AUC_hidden_2025_with_without,0.5502645502645502,0.5661375661375662,,39,"value=with, lo90 column=without (not a range)"
+2,Sanchez Adobe,AUC_hidden_2026_with_without,0.74375,0.728125,,36,"value=with, lo90 column=without (not a range)"
+2,Peralta Bridge,weight_log10_peralta,0.08728568501425271,-0.8465180041795863,0.9860595254009749,99,skipped=0 {}; excludes_zero=False; fails=58
+2,Peralta Bridge,pooled_heldout_AUC_with_creek,0.563919259882254,,,99,"each of 2024,2025,2026 hidden in turn; fail>104"
+2,Peralta Bridge,pooled_heldout_AUC_without_creek,0.6076534903280068,,,99,same mornings
+2,Peralta Bridge,AUC_difference_with_minus_without,-0.04373423044575275,,,99,rises_by_0.01=False
+2,Peralta Bridge,AUC_hidden_2024_with_without,0.75,0.7777777777777778,,20,"value=with, lo90 column=without (not a range)"
+2,Peralta Bridge,AUC_hidden_2025_with_without,0.5043859649122807,0.5701754385964912,,43,"value=with, lo90 column=without (not a range)"
+2,Peralta Bridge,AUC_hidden_2026_with_without,0.721875,0.71875,,36,"value=with, lo90 column=without (not a range)"
+2,creek mouth + Peralta Bridge,weight_log10_mouth,1.2507267301180542,-0.13915397918839362,3.1797070164898518,97,skipped=0 {}; excludes_zero=False; fails=56
+2,creek mouth + Peralta Bridge,weight_log10_peralta,-0.6711501864166975,-2.3855692351005837,0.4819265681791211,97,skipped=0 {}; excludes_zero=False; fails=56
+2,creek mouth + Peralta Bridge,pooled_heldout_AUC_with_creek,0.6341463414634146,,,97,"each of 2024,2025,2026 hidden in turn; fail>104"
+2,creek mouth + Peralta Bridge,pooled_heldout_AUC_without_creek,0.6062717770034843,,,97,same mornings
+2,creek mouth + Peralta Bridge,AUC_difference_with_minus_without,0.027874564459930307,,,97,rises_by_0.01=True
+2,creek mouth + Peralta Bridge,AUC_hidden_2024_with_without,0.7777777777777778,0.7777777777777778,,20,"value=with, lo90 column=without (not a range)"
+2,creek mouth + Peralta Bridge,AUC_hidden_2025_with_without,0.5885167464114832,0.5741626794258373,,41,"value=with, lo90 column=without (not a range)"
+2,creek mouth + Peralta Bridge,AUC_hidden_2026_with_without,0.69375,0.71875,,36,"value=with, lo90 column=without (not a range)"
+3,previous creek-mouth result (5-9 d earlier),weight_log10_prevm,0.49968542407088334,-0.19757893326868045,1.2797410712375072,97,skipped=0 {}; excludes_zero=False; fails=55
+3,previous creek-mouth result (5-9 d earlier),pooled_heldout_AUC_with_creek,0.6536796536796536,,,97,"each of 2024,2025,2026 hidden in turn; fail>104"
+3,previous creek-mouth result (5-9 d earlier),pooled_heldout_AUC_without_creek,0.6402597402597403,,,97,same mornings
+3,previous creek-mouth result (5-9 d earlier),AUC_difference_with_minus_without,0.013419913419913332,,,97,rises_by_0.01=True
+3,previous creek-mouth result (5-9 d earlier),AUC_hidden_2024_with_without,0.6078431372549019,0.5882352941176471,,20,"value=with, lo90 column=without (not a range)"
+3,previous creek-mouth result (5-9 d earlier),AUC_hidden_2025_with_without,0.6076555023923444,0.5980861244019139,,41,"value=with, lo90 column=without (not a range)"
+3,previous creek-mouth result (5-9 d earlier),AUC_hidden_2026_with_without,0.734375,0.721875,,36,"value=with, lo90 column=without (not a range)"

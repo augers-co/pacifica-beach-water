@@ -1,0 +1,25 @@
+item,kind,creek_site,station,subset,n,rho,lo90,hi90,skipped,excludes_zero,detail
+1,spearman,Linda Mar Bridge,5,all,97,0.2409614200502329,0.05316224840092397,0.4175946683901825,0,True,
+1,spearman,Linda Mar Bridge,5,dry,77,0.09817195229004051,-0.11111100427247077,0.3085861625033576,0,False,
+1,spearman,Sanchez Adobe,5,all,94,0.08598983518771662,-0.10483492506863042,0.27566134657252456,0,False,
+1,spearman,Sanchez Adobe,5,dry,76,-0.004193805017605582,-0.20994979051239757,0.19503195843218554,0,False,
+1,spearman,Peralta Bridge,5,all,99,0.20398435384356056,0.02722541564696112,0.36500393118570723,0,True,
+1,spearman,Peralta Bridge,5,dry,79,0.04389849483344039,-0.14663461221602203,0.23075266424031998,0,False,
+1,spearman,Creek mouth,5,all,97,0.3445027360230224,0.15931102199902,0.5026237800599846,0,True,
+1,spearman,Creek mouth,5,dry,78,0.214409143858093,0.018474818901810068,0.4020509222284563,0,True,
+4,spearman,Linda Mar Bridge,7,all,94,0.05939077424944768,-0.13190492096644627,0.2435915796262793,0,False,
+4,spearman,Linda Mar Bridge,7,dry,74,-0.08642229600290044,-0.2700761008687085,0.10821645542294732,0,False,
+4,spearman,Sanchez Adobe,7,all,90,-0.03369877221128666,-0.2321658542598538,0.15135958062810342,0,False,
+4,spearman,Sanchez Adobe,7,dry,72,-0.13938257289878273,-0.33141652761701357,0.052128112498754,0,False,
+4,spearman,Peralta Bridge,7,all,94,0.19415580432058,0.013758273988168066,0.3613952803802469,0,True,
+4,spearman,Peralta Bridge,7,dry,74,0.11603472036919414,-0.08453331417848525,0.3050442875432171,0,False,
+4,spearman,Creek mouth,7,all,93,0.1325667277927048,-0.05976834301775935,0.3077213508563367,0,False,
+4,spearman,Creek mouth,7,dry,74,-0.05822762461410915,-0.2588920982597793,0.14353990839479722,0,False,
+1,mouth_median_table,Creek mouth,5,above,48,,,,0,,median_count=317.0; fails=32; share_fail=0.667
+1,mouth_median_table,Creek mouth,5,below,48,,,,0,,median_count=317.0; fails=23; share_fail=0.479
+1,mouth_median_table,Creek mouth,5,at,1,,,,0,,median_count=317.0; fails=1; share_fail=1.000
+4,mouth_median_table,Creek mouth,7,above,46,,,,0,,median_count=309.0; fails=5; share_fail=0.109
+4,mouth_median_table,Creek mouth,7,below,46,,,,0,,median_count=309.0; fails=1; share_fail=0.022
+4,mouth_median_table,Creek mouth,7,at,1,,,,0,,median_count=309.0; fails=0; share_fail=0.000
+4,st7_fail_mornings_mouth,Creek mouth,7,fail,6,,,,0,,2024-11-25:4106; 2024-12-16:10462; 2025-04-07:717; 2025-11-17:15531; 2026-01-19:148; 2026-04-13:789
+4,st7_pass_mornings_mouth_geomean,Creek mouth,7,pass,87,,,,0,,geomean=278.4

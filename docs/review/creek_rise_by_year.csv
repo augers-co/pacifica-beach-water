@@ -1,0 +1,11 @@
+indicator,frm,to,year,n,ratio,lo,hi,typ_up,typ_dn
+entero,Linda Mar Bridge,Adobe Sanchez,2024,18,1.16,0.77,1.74,250,290
+entero,Linda Mar Bridge,Adobe Sanchez,2025,38,0.69,0.48,0.99,299,207
+entero,Linda Mar Bridge,Adobe Sanchez,2026,38,1.41,1.05,1.86,151,214
+entero,Adobe Sanchez,Peralta Bridge,2024,19,1.48,1.08,2.14,287,426
+entero,Adobe Sanchez,Peralta Bridge,2025,37,1.87,1.46,2.5,225,420
+entero,Adobe Sanchez,Peralta Bridge,2026,39,1.51,1.27,1.83,218,331
+ecoli,Linda Mar Bridge,Adobe Sanchez,2025,37,0.58,0.37,0.9,276,161
+ecoli,Linda Mar Bridge,Adobe Sanchez,2026,37,1.17,0.78,1.71,112,132
+ecoli,Adobe Sanchez,Peralta Bridge,2025,38,2.19,1.65,2.88,167,366
+ecoli,Adobe Sanchez,Peralta Bridge,2026,39,1.51,1.12,2.15,136,206

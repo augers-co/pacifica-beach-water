@@ -1,0 +1,9 @@
+last,fc,tests,share_failed
+last week failed,lower than usual,39,0.385
+last week failed,usual,37,0.649
+last week failed,high,51,0.784
+last week failed,very high,21,0.857
+last week passed,lower than usual,34,0.324
+last week passed,usual,27,0.593
+last week passed,high,23,0.696
+last week passed,very high,8,0.875

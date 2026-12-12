@@ -1,0 +1,13 @@
+item,compared,n_values,max_abs_difference,tolerance,reproduced,note
+1/4,"scores (base, with, county and Surfrider change) of 9 tests from pooled_reruns_candidates.csv",36,0.0,0.0005,True,
+1/4,weights and 90% ranges of those tests from pooled_reruns_weights.csv,39,2.6645352591003757e-15,0.0005,True,
+5,"creek 5-9 days reading A: weight, range, scores",6,0.002785779757955076,0.006,True,published to 2 decimals
+6,"42 past-weather rows: change, weight, range",42,0.004995280386136808,0.006,True,saved file rounded to 2 decimals
+6,"dry-day exploration (38 rows): change, weight",38,0.0049649775488129,0.006,True,saved file rounded to 3/2 decimals
+6,two-models scores (6 structures x 8 columns),48,4.973351606507581e-05,0.0006,True,saved file rounded to 4 decimals
+2,selection scores (6 rows x 5 columns),30,0.0,6e-05,True,
+2,"rounds each of 50 candidates was chosen, and all-data picks",50,0.0,0.0,True,
+7,groundwater stand-in fits a-e: all/county/surfrider/Brier,20,4.785750038083236e-05,0.0006,True,
+7,"warmth: counts against temperature, 54 rows",54,0.0004987695319174021,0.0011,True,
+5/7,same-morning creek-mouth count weight and range (D1),3,3.2751579226442118e-15,1e-09,True,
+4,tide height checks: 12 rows (text compared by rounding to 2 decimals),12,0.0,0.0,True,

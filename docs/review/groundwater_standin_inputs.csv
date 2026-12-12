@@ -1,0 +1,6 @@
+model,tests,all,county,surfrider,brier,weights
+a. rain + ground index,448,0.7078,0.7333,0.6802,0.2013,"{1: '+0.62 (+0.46 to +0.80)', 2: '-1.23 (-1.58 to -0.93)'}"
+b. rain + creek-flow measure,448,0.6959,0.7084,0.6824,0.2061,"{1: '+0.60 (+0.44 to +0.80)', 2: '-1.17 (-1.55 to -0.85)'}"
+c. rain + ground index + creek-flow measure,448,0.7041,0.7247,0.6823,0.2026,"{2: '-0.81 (-1.37 to -0.32)', 3: '-0.50 (-1.08 to +0.07)'}"
+d. rain + ground index + flow above normal,448,0.7045,0.7295,0.6768,0.2023,"{2: '-1.21 (-1.56 to -0.92)', 3: '-0.22 (-0.71 to +0.27)'}"
+e. rain + flow above normal only,448,0.5407,0.5655,0.5143,0.2263,{2: '-0.40 (-0.86 to +0.06)'}

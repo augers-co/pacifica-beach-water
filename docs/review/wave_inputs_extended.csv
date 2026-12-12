@@ -1,0 +1,4 @@
+input,tests,base,with,diff,diff_county,diff_surfrider,weight_per_m,lo,hi
+"average height, 24 hours",411,0.6988,0.6968,-0.002,-0.0014,-0.0043,-0.033,-0.423,0.373
+"highest height, 72 hours",411,0.6988,0.6937,-0.0052,-0.0055,-0.0059,-0.011,-0.318,0.307
+"west swell only, 24 hours",411,0.6988,0.6972,-0.0016,-0.0014,-0.0034,-0.017,-0.271,0.23

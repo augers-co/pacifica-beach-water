@@ -1,0 +1,33 @@
+indicator,group,place,n,typical,lo,hi
+entero,dry (<1 mm),Linda Mar Bridge,96,221.34,179.89,278.4
+entero,dry (<1 mm),Adobe Sanchez,96,225.81,188.49,274.7
+entero,dry (<1 mm),Peralta Bridge,98,369.24,306.71,450.63
+entero,dry (<1 mm),Creek Mouth,97,293.74,241.56,355.62
+entero,some rain (1 to <10 mm),Linda Mar Bridge,12,185.83,130.88,274.28
+entero,some rain (1 to <10 mm),Adobe Sanchez,12,228.79,172.46,303.64
+entero,some rain (1 to <10 mm),Peralta Bridge,12,345.49,282.56,422.19
+entero,some rain (1 to <10 mm),Creek Mouth,12,343.03,237.13,491.68
+entero,heavier rain (10 mm+),Linda Mar Bridge,12,1051.5,449.59,2561.95
+entero,heavier rain (10 mm+),Adobe Sanchez,11,1311.84,550.5,3126.32
+entero,heavier rain (10 mm+),Peralta Bridge,12,1886.76,854.44,4250.16
+entero,heavier rain (10 mm+),Creek Mouth,12,3113.19,1511.58,6438.95
+entero,any rain (1 mm+),Linda Mar Bridge,24,442.04,254.03,788.11
+entero,any rain (1 mm+),Adobe Sanchez,23,527.44,312.36,912.61
+entero,any rain (1 mm+),Peralta Bridge,24,807.38,496.81,1310.85
+entero,any rain (1 mm+),Creek Mouth,24,1033.4,600.2,1840.08
+ecoli,dry (<1 mm),Linda Mar Bridge,74,176.12,132.32,238.15
+ecoli,dry (<1 mm),Adobe Sanchez,77,150.61,118.98,193.08
+ecoli,dry (<1 mm),Peralta Bridge,77,273.9,213.18,350.12
+ecoli,dry (<1 mm),Creek Mouth,76,190.85,144.23,253.98
+ecoli,some rain (1 to <10 mm),Linda Mar Bridge,7,131.16,61.7,300.36
+ecoli,some rain (1 to <10 mm),Adobe Sanchez,9,155.08,105.65,231.79
+ecoli,some rain (1 to <10 mm),Peralta Bridge,9,234.97,136.4,436.97
+ecoli,some rain (1 to <10 mm),Creek Mouth,9,223.14,121.98,394.41
+ecoli,heavier rain (10 mm+),Linda Mar Bridge,8,444.71,202.51,947.7
+ecoli,heavier rain (10 mm+),Adobe Sanchez,9,819.95,539.69,1281.09
+ecoli,heavier rain (10 mm+),Peralta Bridge,9,898.61,508.69,1706.45
+ecoli,heavier rain (10 mm+),Creek Mouth,9,1081.34,477.26,2527.94
+ecoli,any rain (1 mm+),Linda Mar Bridge,15,251.54,135.04,447.49
+ecoli,any rain (1 mm+),Adobe Sanchez,18,356.59,228.55,548.32
+ecoli,any rain (1 mm+),Peralta Bridge,18,459.5,284.46,774.7
+ecoli,any rain (1 mm+),Creek Mouth,18,491.21,265.47,886.34

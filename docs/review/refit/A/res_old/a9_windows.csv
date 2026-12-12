@@ -1,0 +1,9 @@
+setting,auc
+rain window 1 days (index as in table),0.6945441883745729
+rain window 2 days (index as in table),0.7079715348958673
+rain window 3 days (index as in table),0.7089726012491567
+rain window 5 days (index as in table),0.6849687710822397
+rain window 7 days (index as in table),0.6703227350873757
+rain not logged,0.7037714086744575
+index not logged,0.7010075950468978
+table inputs (model's own),0.707753911775587

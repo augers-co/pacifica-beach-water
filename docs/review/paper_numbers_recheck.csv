@@ -1,0 +1,36 @@
+paper_section,claim,paper_value,recomputed,verdict,note
+"Abstract, 3",Tests in the fit (2022-01-03 to 2026-10-19),243,243,match,frozen file; Mac run_jp4514h2
+"3, 4",Failed / far over,150 / 61,150 / 61,match,frozen file
+3,"Weights b0, b1, b2","2.051, 0.770, -1.363","2.051, 0.770, -1.363",match,own IRLS fit
+3,"90% range, rain weight",0.51 to 1.13,0.53 to 1.13,close,bootstrap draws differ (paper's not in repo)
+3,"90% range, ground weight",-1.87 to -0.98,-1.85 to -0.95,close,bootstrap draws differ
+"Abstract, 5","Ranking score, each year hidden",0.73 (0.726),0.726,match,
+Open data,"Ranking score far over, hidden years",0.795 (0.80 in paper),0.795,match,
+Open data,Forward in time 2024-26: fail / far over,0.712 / 0.755,0.712 / 0.755,match,
+3,"Levels (held out): lower, usual, high, very high, % failed","36, 62, 76, 87","36.5, 62.5, 75.7, 87.1",match,"n 74, 64, 74, 31 match"
+3,"Worked examples, chance of failing","77, 41, 96, 97, 29%","77.4, 40.8, 95.9, 97.4, 28.6%",match,
+3,Tests that passed,93 (38%),93 (38.3%),match,
+3,1-10 mm rain: dry ground vs wet ground failed,91% (11 tests) vs 53% (17 tests),91% (11) vs 53% (15),minor mismatch,"lowest vs highest third of G; wet-third count 15, not 17"
+5,Shuffled results: highest score in 500 shuffles,never above 0.62,0.606,consistent,own permutation draws
+5,Rain alone / ground alone,0.58 / 0.63,0.577 / 0.626,match,models/forecast_v0_1.json
+8,Days given 45-55%: failed,23% (26 tests),23.1% (26),match,
+8,"Wet ground (G>150), no rain: tests, failed, stated chance","9, 4, 27%","9, 4, 27.1%",match,
+8,Most rain in a fitted test; tests over 75 mm,1 test over 75 mm,77.6 mm; 1,match,
+8,"Over 10 mm on ground drier than 50: tests, failed","5, all","5, 5",match,none with G<25: match
+2,County tests at LM5 since 2000,"1,265","1,265",match,"database, Mac run_ppbbjk2"
+2,Tests per era,640 / 382 / 243,640 / 382 / 243,match,
+2,Share failing per era,9% / 35% / 62%,9.4% / 34.8% / 61.7%,match,
+2,Era weights on rain,0.75 / 0.71 / 0.77,0.75 / 0.72 / 0.80,close,database rain revised since 18 Nov
+2,Era weights on ground,-0.04 / -0.43 / -1.36,-0.03 / -0.44 / -1.39,close,same
+2,Era scores on hidden years,0.68 / 0.62 / 0.73,0.680 / 0.622 / 0.728,match,
+2,"No-rain tests failing on driest/middle/wettest ground, 2000-13",4 / 3 / 8%,5 / 4 / 6%,approximate,tercile definition not stated in paper
+2,"Same, 2014-21",32 / 22 / 26%,33 / 25 / 23% (or 34 / 27 / 21%),approximate,paper's wettest>middle not reproduced
+2,"Same, 2022-26",77 / 49 / 40%,76 / 55 / 39% (or 78 / 53 / 37%),approximate,
+5,Earlier-era models on 2022-26: mean predicted,"9%, 33%, 18%","9%, 33%, 18%",match,
+5,Earlier-era models on 2022-26: ranking score,0.69 to 0.72,"0.69, 0.722, 0.721",match,
+5,Earlier-era models: tests at lowest level,84% to 99%,"99%, 84%, 98%",match,
+7a,Failed ocean tests with <1 mm in 3 days,100 of 150 (67%),100 of 150 (frozen); 99 (database),match,
+7a,"Failed county creek tests, rain-free",78 of 119,78 of 119,match,
+7a,"Failed Surfrider creek-mouth tests, rain-free",94 of 133,99 of 143,data extended,database now runs to 27 Nov 2026
+7a,Rain-free share of ocean tests; rain-free failing; 2000-13 rain-free failing,73%; 56%; about 4%,73%; 56%; 4.7%,match,4.7% rounds to 5%
+7b,"Coalition dry-weather typical level: Linda Mar Br, Adobe Sanchez, Peralta, mouth","212, 218, 363, 277","193, 200, 318, 248",pattern holds,from Surfrider's copy of Coalition results; paper used the Coalition spreadsheets

@@ -1,0 +1,3 @@
+input,tests,base_all,with_all,diff_all,diff_county,diff_surfrider,weight_per_m,lo,hi
+"average wave height, 24 hours before",406,0.7006,0.698,-0.0027,-0.0032,-0.003,-0.0215,-0.4237,0.3875
+"highest wave height, 72 hours before",408,0.7025,0.6985,-0.004,-0.0047,-0.0029,0.0069,-0.2997,0.3303

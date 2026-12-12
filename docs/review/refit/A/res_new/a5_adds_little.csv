@@ -1,0 +1,9 @@
+level,recent_failed,tests,failed
+About 4 in 10,False,63,0.4126984126984127
+About 4 in 10,True,55,0.43636363636363634
+About 6 in 10,False,45,0.6222222222222222
+About 6 in 10,True,77,0.5714285714285714
+About 8 in 10,False,33,0.7878787878787878
+About 8 in 10,True,119,0.773109243697479
+About 9 in 10,False,15,0.8666666666666667
+About 9 in 10,True,40,0.875

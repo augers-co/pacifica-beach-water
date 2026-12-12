@@ -1,0 +1,9 @@
+compared_with,site,bacteria,days_in_both,identical,days_that_differ
+state (CEDEN/BeachWatch),Linda Mar #5,E. coli,27,26,"2026-06-01: file 833, state [10.0]"
+state (CEDEN/BeachWatch),Linda Mar #5,Enterococcus,27,26,"2026-06-01: file 119, state [20.0]"
+state (CEDEN/BeachWatch),San Pedro Creek,E. coli,26,25,"2026-06-01: file 1354, state [175.0]"
+Coalition spreadsheets (county results),Linda Mar #5,E. coli,25,23,"2026-06-01: file 833, coalition [10.0]; 2026-07-06: file 85, coalition [88.0]"
+Coalition spreadsheets (county results),Linda Mar #5,Enterococcus,17,16,"2026-06-01: file 119, coalition [20.0]"
+Coalition spreadsheets (county results),Linda Mar #7,E. coli,24,21,"2026-06-01: file 41, coalition [10.0]; 2026-06-15: file 10, coalition [31.0]; 2026-10-19: file 10, coalition [75.0]"
+Coalition spreadsheets (county results),Linda Mar #7,Enterococcus,17,15,"2026-06-01: file 160, coalition [10.0]; 2026-06-15: file 31, coalition [10.0]"
+Coalition spreadsheets (county results),San Pedro Creek,E. coli,25,23,"2026-06-01: file 1354, coalition [175.0]; 2026-11-02: file 3448, coalition [3348.0]"

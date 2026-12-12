@@ -6,3 +6,23 @@ __pycache__/
 Files/
 docs/index.html.bak
 docs/_refresh_ck.js
+
+# Test-by-test results from Surfrider and the Coalition: used, not redistributed
+# (each group publishes its own; see docs/review/refit/REPLICATE.md)
+docs/review/pooled_reruns_tests.csv
+docs/review/pooled_selection_tests.csv
+docs/review/pooled_surfrider_tests.csv
+docs/review/three_group_tests.csv
+docs/review/creek_ocean_pairs.csv
+docs/review/hf183_read_off_chart.csv
+docs/review/hf183_with_bacteria_counts.csv
+docs/review/hf183_with_weather.csv
+docs/review/post-review/check2_per_test.csv
+docs/review/post-review/check2_test_list.csv
+docs/review/refit/pooled_tests.csv
+docs/review/refit/A/pm_out/pooled_tests.csv
+docs/review/refit/A/res_new/per_test.csv
+docs/review/refit/A/res_old/per_test.csv
+docs/review/refit/C/run_new/rule_frames.pkl
+docs/review/refit/A/res_new/a10_after_fitted_record.csv
+docs/review/refit/A/res_old/a10_after_fitted_record.csv

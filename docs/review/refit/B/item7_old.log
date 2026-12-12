@@ -1,0 +1,36 @@
+old tests with measure 448 | correlation with log ground index (measure): 0.827 | anomaly: 0.127 | anomaly sd 0.38
+a. rain + ground index 0.7078 0.7333 0.6802 0.2013 +0.62 (+0.46 to +0.80); -1.23 (-1.58 to -0.93)
+b. rain + creek-flow measure 0.6959 0.7084 0.6824 0.2061 +0.60 (+0.44 to +0.80); -1.17 (-1.55 to -0.85)
+c. rain + ground index + creek-flow measure 0.7041 0.7247 0.6823 0.2026 -0.81 (-1.37 to -0.32); -0.50 (-1.08 to +0.07)
+d. rain + ground index + flow above normal 0.7045 0.7295 0.6768 0.2023 -1.21 (-1.56 to -0.92); -0.22 (-0.71 to +0.27)
+e. rain + flow above normal only 0.5407 0.5655 0.5143 0.2263 -0.40 (-0.86 to +0.06)
+dry-day tests 331
+              size   mean
+above                    
+above normal   245  0.600
+below normal    86  0.605
+                        size  mean
+group     above                   
+county    above normal   133  0.56
+          below normal    45  0.56
+surfrider above normal   112  0.64
+          below normal    41  0.66
+                                      counts mornings          measure    n  per_degC     lo     hi  times_per_3C
+1   ocean, county + Surfrider (enterococcus)      all  temp7 vs normal  448     0.005 -0.027  0.036         1.036
+4   ocean, county + Surfrider (enterococcus)      dry  temp7 vs normal  331    -0.009 -0.043  0.023         0.937
+7      creek Linda Mar Bridge (enterococcus)      all  temp7 vs normal  119     0.013 -0.036  0.071         1.097
+10     creek Linda Mar Bridge (enterococcus)      dry  temp7 vs normal   91    -0.005 -0.056  0.053         0.964
+13        creek Adobe Sanchez (enterococcus)      all  temp7 vs normal  118     0.045  0.005  0.089         1.365
+16        creek Adobe Sanchez (enterococcus)      dry  temp7 vs normal   91     0.034 -0.007  0.078         1.266
+19       creek Peralta Bridge (enterococcus)      all  temp7 vs normal  121     0.049  0.009  0.093         1.398
+22       creek Peralta Bridge (enterococcus)      dry  temp7 vs normal   93     0.035 -0.003  0.078         1.276
+25          creek Creek Mouth (enterococcus)      all  temp7 vs normal  120     0.038 -0.005  0.088         1.300
+28          creek Creek Mouth (enterococcus)      dry  temp7 vs normal   93     0.033 -0.010  0.088         1.254
+31          creek Linda Mar Bridge (E. coli)      all  temp7 vs normal   88    -0.013 -0.086  0.067         0.917
+34          creek Linda Mar Bridge (E. coli)      dry  temp7 vs normal   68    -0.027 -0.112  0.064         0.829
+37             creek Adobe Sanchez (E. coli)      all  temp7 vs normal   94     0.061 -0.006  0.125         1.524
+40             creek Adobe Sanchez (E. coli)      dry  temp7 vs normal   72     0.069  0.002  0.132         1.611
+43            creek Peralta Bridge (E. coli)      all  temp7 vs normal   94     0.062  0.009  0.120         1.531
+46            creek Peralta Bridge (E. coli)      dry  temp7 vs normal   72     0.057  0.003  0.108         1.481
+49               creek Creek Mouth (E. coli)      all  temp7 vs normal   93     0.039 -0.020  0.112         1.312
+52               creek Creek Mouth (E. coli)      dry  temp7 vs normal   71     0.011 -0.051  0.090         1.080

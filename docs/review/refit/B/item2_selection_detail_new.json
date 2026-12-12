@@ -1,0 +1,150 @@
+{
+ "boot_minus_two_input_90": {
+  "M": [
+   -0.05619166376879268,
+   0.0013318696632942542
+  ],
+  "B": [
+   -0.08313303540089256,
+   -0.01629789201801232
+  ]
+ },
+ "folds": {
+  "M": {
+   "2022": [
+    "L_gr_prev1",
+    "doy_sin",
+    "L_p0",
+    "tide9_ebb"
+   ],
+   "2023": [
+    "L_gr_prev1",
+    "doy_sin",
+    "tide9_ebb",
+    "L_p0",
+    "gr_log_flow"
+   ],
+   "2024": [
+    "L_gr_prev1",
+    "doy_sin",
+    "L_s3",
+    "gr_api_slow",
+    "tide9_ebb"
+   ],
+   "2025": [
+    "L_gr_prev1",
+    "doy_sin",
+    "L_s2",
+    "gr_api_slow",
+    "gr_log_event"
+   ],
+   "2026": [
+    "L_gr_prev1",
+    "doy_sin",
+    "L_p0",
+    "since2.5",
+    "gr_log_ground"
+   ]
+  },
+  "B": {
+   "2022": [
+    "doy_sin",
+    "L_p0",
+    "L_gr_prev1",
+    "wv_period24"
+   ],
+   "2023": [
+    "doy_sin",
+    "L_gr_prev1",
+    "tide_dayrange",
+    "L_s2",
+    "solar1",
+    "since1.0"
+   ],
+   "2024": [
+    "doy_sin",
+    "L_s2",
+    "tide9_ebb",
+    "solar1",
+    "L_gr_prev3",
+    "gr_days_since_rain",
+    "L_gr_prev14"
+   ],
+   "2025": [
+    "doy_sin",
+    "L_s2",
+    "L_gr_prev1"
+   ],
+   "2026": [
+    "doy_sin",
+    "L_gr_prev1",
+    "L_s2",
+    "tide9_h",
+    "gr_api_fast",
+    "tide9_ebb"
+   ]
+  }
+ },
+ "all_data": {
+  "M": [
+   [
+    "L_gr_prev1",
+    0.3795699543616269
+   ],
+   [
+    "doy_sin",
+    -0.6279272983128638
+   ],
+   [
+    "L_p0",
+    0.3577066333431653
+   ],
+   [
+    "tide9_ebb",
+    0.16540123810990584
+   ]
+  ],
+  "B": [
+   [
+    "doy_sin",
+    -0.6671743900349402
+   ],
+   [
+    "L_s2",
+    0.405276006778914
+   ],
+   [
+    "tide9_h",
+    -0.2141293832873473
+   ],
+   [
+    "L_gr_prev1",
+    0.3288799817733526
+   ]
+  ]
+ },
+ "n": 448,
+ "rebuilt": [
+  "p0",
+  "p1",
+  "p2",
+  "s3",
+  "prev14",
+  "prev30",
+  "days_since_rain",
+  "days_since_storm",
+  "api_fast",
+  "api_slow",
+  "wy_cum",
+  "log_event",
+  "wy_pct",
+  "log_flow",
+  "since1.0",
+  "since2.5",
+  "since5.0",
+  "since10.0",
+  "s2",
+  "s7",
+  "log_ground"
+ ]
+}

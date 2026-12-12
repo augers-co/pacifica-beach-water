@@ -1,0 +1,427 @@
+DEVIATIONS / CHOICES (things the paper does not pin down, or that the data forced):
+ D1 'Season' = calendar year. Last season = 2026 (partial: data end Oct 2026); last two = 2025+2026. In scope A the season is Apr-Oct of that year.
+ D2 Missing values: a candidate column with >20% missing inside the scope-window subset is dropped (coal_* bacteria, which are 80% empty);
+    remaining gaps are filled with the CALIBRATION-set median (same fill applied to validation rows). Paper does not say.
+ D3 Log transform: raw rain totals (r6 r24 r72 r168 rmax72 prev14 prev30 wy_cum p0 p1 p2 s3 gr_prev1/3/7/14/30), zeros -> 0.005, log10; renamed L_<name>.
+    No raw flow columns exist (flow columns are already log10 or indices); api_*, log_*, donor_*, pf_*, spill_gal*, since*, days_since_*, wy_pct left as is.
+ D4 'Recent bacteria' = self_*, creek_*, surf_*, coal_*, beachec_* (as instructed) PLUS reg_* (other county stations' bacteria z-scores) and lag_roll
+    (this beach's own posted tests 4-10 weeks back): both are bacteria results, so they are held out of the no-bacteria runs.
+ D5 Stepwise: forward step adds the lowest-p candidate (partial F) if p<0.05; backward step removes the highest-p member if p>0.10; repeat to convergence.
+    VIF rule: while any VIF>5, remove, among the variables with VIF>5, the one that entered last; no re-selection afterwards.
+ D6 Tuning: PM (MLR) or threshold (BLR/2-input) chosen on calibration rows to maximise sensitivity subject to specificity > 0.85 (strict). Among equal
+    sensitivities the highest specificity (smallest k) is taken; the cut is placed midway between neighbouring scores. 'Current method' is a fixed binary rule: nothing to tune.
+ D7 BLR: |r|>0.75 filter (absolute value); forward selection stops when the 5-fold stratified CV AUC (mean of fold AUCs, fixed fold seed) improves by <0.001
+    or 15 variables are reached (my stopping rule). Logistic fit has a tiny ridge (1e-2 on standardised inputs) for numerical stability only.
+    If a calibration set has <10 exceedances or <10 compliant days the BLR/2-input fit is skipped-as-intercept-only (flagged).
+ D8 JK splits are simple random row splits (not stratified). Fixed seed = 0 shown as its own row; 'mean20' = mean over seeds 0..19 (seed 0 included).
+ D9 'Current method' = the previous test in the FULL 573-row record (before any scope filter), post if >104. First test of the record is taken as compliant.
+    Its AUC (not in the paper) uses the previous log10 result as score.
+ D10 Relaxed criterion = sensitivity >= current method's sensitivity AND specificity > 0.85, on calibration and validation (my reading of 'at least matches').
+     Strict = sens>0.30 AND sens >= current+0.10 AND spec>0.85 on both. The current method is compared on the same rows as the model.
+ D11 Scope A0 (rain exclusion = any rain, s3>0.25 mm) run as an extra variant. 'Rain day' exclusion uses s3 (p0+p1+p2 gauge/ERA daily rain mm).
+ D12 Two-input model uses ln(1+s3) with the raw s3 (not the 0.005 log), and log_ground.
+ D13 Metrics on validation sets that contain no exceedance / no compliant day are NaN and count as fail.
+NEW IN THIS RUN (check 6 of the post-review plan; everything above is kept):
+ N1 Eased rule (Searcy 2018 pp.635-637 as read in the plan): tuning on build rows = highest sensitivity subject to build specificity >= the current method's build
+    specificity (>=, not strict; ties -> highest specificity, cut midway, as D6); cut then fixed for kept-back rows. Pass = sens>0.30 and sens>=cur+0.10 and spec>=cur spec,
+    each on build rows AND kept-back rows, current method on the same rows. NaN metrics -> fail (D13). Tolerance 1e-12 on the >= comparisons.
+ N2 The original (spec>0.85 tuning, strict pass) rule is recomputed from the same fitted scores for the unchanged-rule recomputation. The 'relaxed' D10 variant is still printed.
+ N3 Scope A0 (extra variant in the earlier run) is NOT run: the plan lists only scopes A and B. Worker count 2 (was 9).
+ N4 Same fitted models serve both rules (fitting does not depend on the tuning rule), so selected variables are identical across the two rules.
+
+Full record: 573 tests, 2015-01-05 to 2026-10-19, exceedance rate 0.480; 109 candidate columns before missingness filter.
+Column groups:
+   rain: L_r6, L_r24, L_r72, L_r168, L_rmax72, hrs_since_rain, L_prev14, L_prev30, days_since_rain, days_since_storm, api_fast, api_slow, L_wy_cum, log_event, wy_pct, L_gr_prev1, L_gr_prev3, L_gr_prev7, L_gr_prev14, L_gr_prev30, gr_days_since_rain, gr_days_since_storm, gr_log_event, gr_api_fast, gr_api_slow, gr_wy_pct, L_p0, L_p1, L_p2, L_s3, since1.0, since2.5, since5.0, since10.0
+   flow/ground: log_flow, log_ground, donor_sg, donor_pil, donor_rise, gr_log_flow, gr_log_ground
+   season/calendar: doy_sin, doy_cos, trend, hour, dow, weekend, month
+   temperature: temp7, temp3, tmax1, sea_temp24, sea_temp_7d
+   sun/sky: solar3, solar1, sky72, sky_am
+   tide: tide_h, tide_dh, tide_ebb, tide_range, hrs_since_high, hrs_since_low, last_low_h
+   sewage (spill, plant flow): spill_gal7, spill_gal30, days_since_spill, pf_1, pf_7, pf_excess1, pf_excess7, pf_excess30, pfl_excess30, pfl_30
+   recent bacteria: self_last, self_age, self_roll4, self_max4, beachec_last, beachec_age, beachec_roll4, beachec_max4, creek_last, creek_age, creek_roll4, creek_max4, surf_last, surf_age, surf_roll4, surf_max4, coal_ent_last, coal_ent_age, coal_ent_roll4, coal_ent_max4, coal_ec_last, coal_ec_age, coal_ec_roll4, coal_ec_max4, reg_prev, reg_prev_creek, reg_prev2, reg_same, lag_roll
+   wave: wv_h6, wv_h24, wv_hmax72, wv_period24, wv_south24, wv_power24
+Check: value==exceed*? mismatches between exceed and value>104: 0; min value 10.0, values at 10 (probable detection floor): 112; max 24196.0
+======================================================================================================================================================
+SCOPE A  WINDOW i:  n tests = 314, exceedances = 132, rate = 0.420, years 2015-2026
+  per-year n/rate: 2015:29/0.07, 2016:26/0.27, 2017:22/0.36, 2018:26/0.38, 2019:27/0.30, 2020:22/0.14, 2021:27/0.37, 2022:27/0.67, 2023:28/0.64, 2024:28/0.68, 2025:26/0.58, 2026:26/0.54
+  candidate columns kept 100; dropped (>20% missing or constant): weekend, coal_ent_last, coal_ent_age, coal_ent_roll4, coal_ent_max4, coal_ec_last, coal_ec_age, coal_ec_roll4, coal_ec_max4
+  C-1      : cal n=288 (exceed 118), val n=26 (exceed 14)   [JK seed-0 sizes shown]
+  C-2      : cal n=262 (exceed 103), val n=52 (exceed 29)   [JK seed-0 sizes shown]
+  JK-75/25 : cal n=236 (exceed 94), val n=78 (exceed 38)   [JK seed-0 sizes shown]
+  JK-70/30 : cal n=220 (exceed 86), val n=94 (exceed 46)   [JK seed-0 sizes shown]
+  JK-60/40 : cal n=188 (exceed 76), val n=126 (exceed 56)   [JK seed-0 sizes shown]
+model    partition        nv  PM/thr | calSens calSpec | valSens valSpec valAUC | strict  relax | variables
+------------------------------------------------------------------------------------------------------------------------------------------------------
+CUR      C-1               0       - |    0.56    0.63 |    0.50    0.42   0.34 |      -      - | (none)
+CUR      C-2               0       - |    0.55    0.65 |    0.55    0.35   0.43 |      -      - | (none)
+CUR      JK-75/25 seed0    0       - |    0.56    0.60 |    0.53    0.68   0.62 |      n      n | (none)
+CUR      JK-75/25 mean20  0.0         |    0.56    0.62 |    0.53    0.61   0.61 |   0/20   0/20 | most picked: 
+CUR      JK-70/30 seed0    0       - |    0.55    0.59 |    0.57    0.69   0.68 |      n      n | (none)
+CUR      JK-70/30 mean20  0.0         |    0.56    0.62 |    0.53    0.61   0.61 |   0/20   0/20 | most picked: 
+CUR      JK-60/40 seed0    0       - |    0.54    0.55 |    0.57    0.71   0.69 |      n      n | (none)
+CUR      JK-60/40 mean20  0.0         |    0.56    0.62 |    0.54    0.62   0.62 |   0/20   0/20 | most picked: 
+
+TWO      C-1               2    0.47 |    0.18    0.86 |    0.00    1.00   0.83 |      n      n | ln(1+s3), log_ground
+TWO      C-2               2    0.47 |    0.16    0.87 |    0.07    0.96   0.62 |      n      n | ln(1+s3), log_ground
+TWO      JK-75/25 seed0    2    0.49 |    0.17    0.85 |    0.26    0.80   0.55 |      n      n | ln(1+s3), log_ground
+TWO      JK-75/25 mean20  2.0         |    0.20    0.86 |    0.15    0.85   0.56 |   0/20   0/20 | most picked: ln(1+s3)(20), log_ground(20)
+TWO      JK-70/30 seed0    2    0.49 |    0.22    0.85 |    0.24    0.69   0.50 |      n      n | ln(1+s3), log_ground
+TWO      JK-70/30 mean20  2.0         |    0.20    0.86 |    0.16    0.85   0.56 |   0/20   0/20 | most picked: ln(1+s3)(20), log_ground(20)
+TWO      JK-60/40 seed0    2    0.50 |    0.18    0.86 |    0.16    0.81   0.56 |      n      n | ln(1+s3), log_ground
+TWO      JK-60/40 mean20  2.0         |    0.19    0.87 |    0.15    0.85   0.57 |   0/20   0/20 | most picked: ln(1+s3)(20), log_ground(20)
+
+MLR      C-1               3    0.97 |    0.43    0.85 |    0.93    0.33   0.71 |      n      n | trend, days_since_spill, solar1
+MLR      C-2               7    1.10 |    0.48    0.87 |    1.00    0.00   0.60 |      n      n | trend, days_since_spill, sea_temp_7d, L_prev30, pf_excess7, hour, hrs_since_rain
+MLR      JK-75/25 seed0    3    0.99 |    0.43    0.87 |    0.32    0.88   0.76 |      n      n | trend, solar1, gr_wy_pct
+MLR      JK-75/25 mean20  4.8         |    0.46    0.86 |    0.37    0.83   0.71 |   0/20   0/20 | most picked: trend(20), days_since_spill(13), solar1(12), L_prev30(9)
+MLR      JK-70/30 seed0    6    1.06 |    0.51    0.86 |    0.28    0.92   0.73 |      n      n | trend, doy_sin, L_prev30, hrs_since_rain, hour, since1.0
+MLR      JK-70/30 mean20  5.0         |    0.47    0.86 |    0.39    0.82   0.70 |   0/20   0/20 | most picked: trend(20), days_since_spill(14), L_prev30(9), hrs_since_rain(8)
+MLR      JK-60/40 seed0    7    1.09 |    0.53    0.87 |    0.29    0.90   0.72 |      n      n | trend, sea_temp_7d, days_since_spill, pf_excess1, donor_pil, L_gr_prev1, sky72
+MLR      JK-60/40 mean20  4.8         |    0.47    0.86 |    0.38    0.82   0.70 |   0/20   0/20 | most picked: trend(20), days_since_spill(12), solar1(8), L_prev30(7)
+
+BLR      C-1               6    0.57 |    0.47    0.86 |    0.93    0.08   0.56 |      n      n | trend, hour, solar1, tide_h, L_r24, L_gr_prev7
+BLR      C-2               3    0.52 |    0.51    0.86 |    0.97    0.00   0.49 |      n      n | trend, hour, pf_excess1
+BLR      JK-75/25 seed0    5    0.53 |    0.51    0.85 |    0.32    0.93   0.73 |      n      n | trend, hour, solar1, days_since_spill, temp3
+BLR      JK-75/25 mean20  7.3         |    0.51    0.86 |    0.41    0.79   0.67 |   0/20   0/20 | most picked: trend(20), hour(14), solar1(10), pf_excess1(10)
+BLR      JK-70/30 seed0    7    0.52 |    0.57    0.86 |    0.30    0.92   0.71 |      n      n | trend, doy_sin, hour, tide_h, L_p0, days_since_spill, donor_pil
+BLR      JK-70/30 mean20  6.8         |    0.50    0.86 |    0.39    0.81   0.68 |   0/20   0/20 | most picked: trend(20), days_since_spill(13), hour(10), wv_south24(9)
+BLR      JK-60/40 seed0    6    0.56 |    0.51    0.90 |    0.29    0.94   0.72 |      n      n | trend, doy_sin, gr_log_event, tide_h, hrs_since_high, hrs_since_rain
+BLR      JK-60/40 mean20  6.8         |    0.52    0.86 |    0.38    0.78   0.66 |   0/20   0/20 | most picked: trend(20), hour(11), spill_gal30(8), doy_sin(7)
+
+MLR+bac  C-1               8    1.19 |    0.58    0.85 |    1.00    0.00   0.45 |      n      n | beachec_roll4, trend, creek_roll4, surf_max4, surf_age, reg_prev_creek, solar1, tide_h
+MLR+bac  C-2               6    1.04 |    0.51    0.87 |    1.00    0.00   0.45 |      n      n | beachec_roll4, trend, creek_roll4, surf_roll4, reg_prev_creek, surf_age
+MLR+bac  JK-75/25 seed0    6    0.99 |    0.48    0.87 |    0.37    0.88   0.82 |      n      n | trend, beachec_roll4, hour, sea_temp_7d, L_gr_prev3, wv_south24
+MLR+bac  JK-75/25 mean20  5.8         |    0.46    0.86 |    0.39    0.82   0.70 |   0/20   0/20 | most picked: trend(20), creek_roll4(14), beachec_roll4(10), surf_age(10)
+MLR+bac  JK-70/30 seed0    5    1.01 |    0.49    0.87 |    0.35    0.92   0.79 |      n      n | trend, beachec_roll4, sea_temp_7d, L_gr_prev3, hour
+MLR+bac  JK-70/30 mean20  5.7         |    0.49    0.86 |    0.39    0.82   0.69 |   0/20   0/20 | most picked: trend(20), creek_roll4(12), surf_age(9), self_roll4(8)
+MLR+bac  JK-60/40 seed0    4    0.98 |    0.46    0.86 |    0.32    0.96   0.78 |      n      n | trend, beachec_roll4, sea_temp_7d, hour
+MLR+bac  JK-60/40 mean20  5.7         |    0.49    0.87 |    0.42    0.80   0.69 |   0/20   0/20 | most picked: trend(20), creek_roll4(9), self_roll4(8), beachec_roll4(7)
+
+BLR+bac  C-1               9    0.53 |    0.58    0.85 |    0.86    0.00   0.50 |      n      n | trend, hour, beachec_roll4, reg_prev_creek, solar1, reg_prev, tide_h, surf_max4, wv_south24
+BLR+bac  C-2               6    0.56 |    0.57    0.86 |    0.90    0.04   0.52 |      n      n | trend, hour, pf_excess1, beachec_roll4, reg_prev_creek, reg_prev
+BLR+bac  JK-75/25 seed0   11    0.55 |    0.54    0.87 |    0.29    0.93   0.76 |      n      n | trend, hour, reg_prev_creek, creek_roll4, solar1, hrs_since_rain, creek_age, sky_am, lag_roll, L_p0, L_prev14
+BLR+bac  JK-75/25 mean20  8.7         |    0.54    0.86 |    0.43    0.78   0.67 |   0/20   0/20 | most picked: trend(19), creek_roll4(12), tide_h(12), hour(11)
+BLR+bac  JK-70/30 seed0    7    0.53 |    0.52    0.87 |    0.30    0.90   0.72 |      n      n | trend, doy_sin, hour, tide_h, beachec_roll4, L_p0, reg_prev2
+BLR+bac  JK-70/30 mean20  8.3         |    0.55    0.86 |    0.42    0.78   0.67 |   0/20   0/20 | most picked: trend(19), hour(13), creek_roll4(10), reg_prev_creek(7)
+BLR+bac  JK-60/40 seed0   12    0.51 |    0.66    0.86 |    0.45    0.79   0.64 |      n      n | trend, doy_sin, surf_max4, gr_log_event, beachec_age, tide_h, surf_age, hrs_since_high, creek_roll4, reg_prev, tide_range, solar1
+BLR+bac  JK-60/40 mean20  9.7         |    0.58    0.86 |    0.44    0.76   0.66 |   0/20   0/20 | most picked: trend(19), hour(12), creek_roll4(10), gr_log_event(8)
+
+  R2 of MLR on calibration data: C-1 0.22, C-2 0.33; all runs median 0.25, range 0.18-0.38
+  R2 of MLR+bac on calibration data: C-1 0.30, C-2 0.33; all runs median 0.30, range 0.19-0.47
+  CUR/TWO rows are the same in the +bac block (they do not use bacteria other than the previous test for CUR).
+  two-input logistic, C-1 calibration (standardised inputs ln(1+s3), log_ground): intercept -0.37, +0.10, -0.23
+
+======================================================================================================================================================
+SCOPE A  WINDOW ii:  n tests = 135, exceedances = 84, rate = 0.622, years 2022-2026
+  per-year n/rate: 2022:27/0.67, 2023:28/0.64, 2024:28/0.68, 2025:26/0.58, 2026:26/0.54
+  candidate columns kept 100; dropped (>20% missing or constant): weekend, coal_ent_last, coal_ent_age, coal_ent_roll4, coal_ent_max4, coal_ec_last, coal_ec_age, coal_ec_roll4, coal_ec_max4
+  C-1      : cal n=109 (exceed 70), val n=26 (exceed 14)   [JK seed-0 sizes shown]
+  C-2      : cal n=83 (exceed 55), val n=52 (exceed 29)   [JK seed-0 sizes shown]
+  JK-75/25 : cal n=101 (exceed 62), val n=34 (exceed 22)   [JK seed-0 sizes shown]
+  JK-70/30 : cal n=94 (exceed 57), val n=41 (exceed 27)   [JK seed-0 sizes shown]
+  JK-60/40 : cal n=81 (exceed 49), val n=54 (exceed 35)   [JK seed-0 sizes shown]
+model    partition        nv  PM/thr | calSens calSpec | valSens valSpec valAUC | strict  relax | variables
+------------------------------------------------------------------------------------------------------------------------------------------------------
+CUR      C-1               0       - |    0.74    0.41 |    0.50    0.42   0.34 |      -      - | (none)
+CUR      C-2               0       - |    0.78    0.46 |    0.55    0.35   0.43 |      -      - | (none)
+CUR      JK-75/25 seed0    0       - |    0.76    0.41 |    0.55    0.42   0.46 |      n      n | (none)
+CUR      JK-75/25 mean20  0.0         |    0.71    0.43 |    0.68    0.36   0.52 |   0/20   0/20 | most picked: 
+CUR      JK-70/30 seed0    0       - |    0.75    0.43 |    0.59    0.36   0.48 |      n      n | (none)
+CUR      JK-70/30 mean20  0.0         |    0.71    0.43 |    0.68    0.37   0.53 |   0/20   0/20 | most picked: 
+CUR      JK-60/40 seed0    0       - |    0.76    0.41 |    0.63    0.42   0.54 |      n      n | (none)
+CUR      JK-60/40 mean20  0.0         |    0.72    0.44 |    0.67    0.37   0.53 |   0/20   0/20 | most picked: 
+
+TWO      C-1               2    0.76 |    0.37    0.87 |    0.14    0.92   0.73 |      n      n | ln(1+s3), log_ground
+TWO      C-2               2    0.78 |    0.49    0.86 |    0.41    0.74   0.60 |      n      n | ln(1+s3), log_ground
+TWO      JK-75/25 seed0    2    0.75 |    0.37    0.87 |    0.36    0.75   0.68 |      n      n | ln(1+s3), log_ground
+TWO      JK-75/25 mean20  2.0         |    0.37    0.87 |    0.37    0.80   0.67 |   0/20   0/20 | most picked: ln(1+s3)(20), log_ground(20)
+TWO      JK-70/30 seed0    2    0.72 |    0.40    0.86 |    0.44    0.71   0.66 |      n      n | ln(1+s3), log_ground
+TWO      JK-70/30 mean20  2.0         |    0.39    0.87 |    0.36    0.80   0.67 |   0/20   0/20 | most picked: ln(1+s3)(20), log_ground(20)
+TWO      JK-60/40 seed0    2    0.73 |    0.37    0.91 |    0.34    0.79   0.69 |      n      n | ln(1+s3), log_ground
+TWO      JK-60/40 mean20  2.0         |    0.39    0.88 |    0.37    0.78   0.67 |   0/20   0/20 | most picked: ln(1+s3)(20), log_ground(20)
+
+MLR      C-1               1    0.66 |    0.37    0.87 |    0.29    0.92   0.77 |      n      n | solar1
+MLR      C-2               3    0.62 |    0.58    0.86 |    0.38    0.70   0.57 |      n      n | gr_days_since_storm, sky72, gr_log_event
+MLR      JK-75/25 seed0    2    0.67 |    0.44    0.87 |    0.23    0.92   0.68 |      n      n | solar1, tide_h
+MLR      JK-75/25 mean20  3.1         |    0.46    0.87 |    0.36    0.73   0.55 |   0/20   0/20 | most picked: since2.5(7), solar1(6), L_p0(5), gr_log_event(5)
+MLR      JK-70/30 seed0    2    0.65 |    0.35    0.86 |    0.26    0.93   0.67 |      n      n | solar1, tide_h
+MLR      JK-70/30 mean20  2.0         |    0.47    0.87 |    0.36    0.71   0.54 |   0/20   0/20 | most picked: since2.5(6), solar1(5), sea_temp_7d(4), gr_days_since_storm(4)
+MLR      JK-60/40 seed0    2    0.75 |    0.45    0.88 |    0.51    0.74   0.62 |      n      n | since2.5, gr_log_event
+MLR      JK-60/40 mean20  2.5         |    0.47    0.88 |    0.40    0.70   0.57 |   0/20   0/20 | most picked: since2.5(6), gr_log_event(5), sea_temp_7d(5), solar1(4)
+
+BLR      C-1               8    0.70 |    0.66    0.90 |    0.21    0.83   0.54 |      n      n | sea_temp_7d, L_r168, gr_log_event, since2.5, tide_h, pf_7, L_gr_prev14, sky_am
+BLR      C-2               5    0.75 |    0.58    0.86 |    0.48    0.57   0.58 |      n      n | sea_temp_7d, L_gr_prev14, L_gr_prev7, L_r6, L_p2
+BLR      JK-75/25 seed0   11    0.74 |    0.53    0.87 |    0.55    0.67   0.61 |      n      n | log_ground, sky_am, hrs_since_rain, L_p0, since2.5, dow, temp3, donor_rise, L_gr_prev1, L_gr_prev3, last_low_h
+BLR      JK-75/25 mean20  6.4         |    0.56    0.87 |    0.43    0.63   0.52 |   0/20   0/20 | most picked: L_p0(12), dow(11), gr_log_event(9), sky_am(7)
+BLR      JK-70/30 seed0    6    0.68 |    0.58    0.86 |    0.52    0.64   0.60 |      n      n | since5.0, L_r6, trend, sea_temp_7d, L_wy_cum, spill_gal30
+BLR      JK-70/30 mean20  5.5         |    0.60    0.88 |    0.46    0.61   0.57 |   0/20   0/20 | most picked: L_p0(11), sea_temp_7d(10), dow(8), gr_log_event(7)
+BLR      JK-60/40 seed0    9    0.73 |    0.69    0.88 |    0.63    0.37   0.52 |      n      n | log_ground, L_r6, gr_log_event, L_gr_prev1, hrs_since_low, hrs_since_high, L_gr_prev7, L_r168, doy_cos
+BLR      JK-60/40 mean20  5.9         |    0.64    0.88 |    0.50    0.58   0.55 |   0/20   0/20 | most picked: dow(9), L_p0(8), gr_log_event(7), since2.5(7)
+
+MLR+bac  C-1               3    0.60 |    0.41    0.87 |    0.07    1.00   0.60 |      n      n | creek_roll4, surf_max4, solar1
+MLR+bac  C-2               3    0.58 |    0.51    0.86 |    0.28    0.70   0.46 |      n      n | creek_roll4, surf_roll4, sky72
+MLR+bac  JK-75/25 seed0   10    0.70 |    0.60    0.90 |    0.45    0.58   0.56 |      n      n | solar1, tide_h, self_age, gr_log_event, since2.5, creek_last, surf_max4, beachec_last, L_p1, sky72
+MLR+bac  JK-75/25 mean20  4.4         |    0.45    0.87 |    0.36    0.68   0.56 |   0/20   0/20 | most picked: creek_roll4(17), self_age(9), since2.5(7), surf_max4(7)
+MLR+bac  JK-70/30 seed0    8    0.80 |    0.65    0.86 |    0.48    0.64   0.57 |      n      n | solar1, tide_h, self_age, L_r6, since5.0, gr_log_event, surf_max4, L_r24
+MLR+bac  JK-70/30 mean20  3.9         |    0.47    0.87 |    0.35    0.72   0.56 |   0/20   0/20 | most picked: creek_roll4(12), self_age(8), solar1(5), since2.5(5)
+MLR+bac  JK-60/40 seed0    3    0.72 |    0.41    0.88 |    0.49    0.79   0.62 |      n      n | since2.5, gr_log_event, self_age
+MLR+bac  JK-60/40 mean20  4.0         |    0.45    0.88 |    0.39    0.72   0.57 |   0/20   0/20 | most picked: self_age(10), creek_roll4(9), since2.5(6), gr_log_event(5)
+
+BLR+bac  C-1               8    0.68 |    0.69    0.87 |    0.07    0.75   0.52 |      n      n | sea_temp_7d, beachec_max4, gr_log_event, since2.5, surf_last, L_p1, solar1, tide_range
+BLR+bac  C-2               7    0.63 |    0.87    0.89 |    0.59    0.39   0.42 |      n      n | sea_temp_7d, reg_prev_creek, surf_roll4, log_event, creek_last, gr_log_event, surf_age
+BLR+bac  JK-75/25 seed0    8    0.73 |    0.45    0.87 |    0.50    0.83   0.68 |      n      n | log_ground, sky_am, beachec_last, surf_max4, creek_roll4, tide_h, sky72, spill_gal30
+BLR+bac  JK-75/25 mean20  6.4         |    0.56    0.87 |    0.44    0.61   0.52 |   0/20   0/20 | most picked: L_p0(9), dow(9), creek_roll4(7), L_r6(6)
+BLR+bac  JK-70/30 seed0    5    0.73 |    0.53    0.86 |    0.63    0.64   0.59 |      n      n | since5.0, beachec_max4, L_r6, surf_max4, L_prev14
+BLR+bac  JK-70/30 mean20  6.4         |    0.56    0.87 |    0.43    0.61   0.54 |   0/20   0/20 | most picked: L_p0(10), creek_roll4(8), dow(6), L_r6(5)
+BLR+bac  JK-60/40 seed0   13    0.53 |    0.92    0.88 |    0.80    0.21   0.55 |      n      n | log_ground, L_r6, gr_log_event, L_gr_prev1, hrs_since_low, hrs_since_high, L_gr_prev7, reg_same, L_p0, wy_pct, doy_cos, self_roll4, self_last
+BLR+bac  JK-60/40 mean20  7.0         |    0.63    0.88 |    0.48    0.59   0.55 |   0/20   0/20 | most picked: L_p0(8), dow(8), L_r6(7), creek_roll4(7)
+
+  R2 of MLR on calibration data: C-1 0.06, C-2 0.22; all runs median 0.15, range 0.05-0.48
+  R2 of MLR+bac on calibration data: C-1 0.17, C-2 0.31; all runs median 0.23, range 0.07-0.60
+  CUR/TWO rows are the same in the +bac block (they do not use bacteria other than the previous test for CUR).
+  two-input logistic, C-1 calibration (standardised inputs ln(1+s3), log_ground): intercept +0.65, +0.10, -0.68
+
+======================================================================================================================================================
+SCOPE B  WINDOW i:  n tests = 573, exceedances = 275, rate = 0.480, years 2015-2026
+  per-year n/rate: 2015:52/0.23, 2016:50/0.36, 2017:42/0.45, 2018:46/0.61, 2019:50/0.40, 2020:40/0.23, 2021:50/0.38, 2022:52/0.62, 2023:50/0.70, 2024:51/0.69, 2025:49/0.57, 2026:41/0.49
+  candidate columns kept 100; dropped (>20% missing or constant): weekend, coal_ent_last, coal_ent_age, coal_ent_roll4, coal_ent_max4, coal_ec_last, coal_ec_age, coal_ec_roll4, coal_ec_max4
+  C-1      : cal n=532 (exceed 255), val n=41 (exceed 20)   [JK seed-0 sizes shown]
+  C-2      : cal n=483 (exceed 227), val n=90 (exceed 48)   [JK seed-0 sizes shown]
+  JK-75/25 : cal n=430 (exceed 203), val n=143 (exceed 72)   [JK seed-0 sizes shown]
+  JK-70/30 : cal n=401 (exceed 188), val n=172 (exceed 87)   [JK seed-0 sizes shown]
+  JK-60/40 : cal n=344 (exceed 160), val n=229 (exceed 115)   [JK seed-0 sizes shown]
+model    partition        nv  PM/thr | calSens calSpec | valSens valSpec valAUC | strict  relax | variables
+------------------------------------------------------------------------------------------------------------------------------------------------------
+CUR      C-1               0       - |    0.55    0.59 |    0.50    0.48   0.39 |      -      - | (none)
+CUR      C-2               0       - |    0.54    0.60 |    0.56    0.48   0.51 |      -      - | (none)
+CUR      JK-75/25 seed0    0       - |    0.56    0.58 |    0.51    0.59   0.57 |      n      n | (none)
+CUR      JK-75/25 mean20  0.0         |    0.55    0.57 |    0.54    0.60   0.60 |   0/20   0/20 | most picked: 
+CUR      JK-70/30 seed0    0       - |    0.54    0.56 |    0.55    0.62   0.61 |      n      n | (none)
+CUR      JK-70/30 mean20  0.0         |    0.55    0.57 |    0.54    0.60   0.60 |   0/20   0/20 | most picked: 
+CUR      JK-60/40 seed0    0       - |    0.56    0.58 |    0.53    0.59   0.58 |      n      n | (none)
+CUR      JK-60/40 mean20  0.0         |    0.55    0.57 |    0.54    0.59   0.59 |   0/20   0/20 | most picked: 
+
+TWO      C-1               2    0.54 |    0.40    0.85 |    0.15    0.95   0.77 |      n      n | ln(1+s3), log_ground
+TWO      C-2               2    0.53 |    0.40    0.86 |    0.25    0.93   0.68 |      n      n | ln(1+s3), log_ground
+TWO      JK-75/25 seed0    2    0.54 |    0.38    0.85 |    0.39    0.80   0.65 |      n      n | ln(1+s3), log_ground
+TWO      JK-75/25 mean20  2.0         |    0.37    0.86 |    0.38    0.85   0.67 |   0/20   0/20 | most picked: ln(1+s3)(20), log_ground(20)
+TWO      JK-70/30 seed0    2    0.56 |    0.37    0.87 |    0.38    0.82   0.66 |      n      n | ln(1+s3), log_ground
+TWO      JK-70/30 mean20  2.0         |    0.37    0.86 |    0.37    0.84   0.66 |   0/20   0/20 | most picked: ln(1+s3)(20), log_ground(20)
+TWO      JK-60/40 seed0    2    0.55 |    0.38    0.85 |    0.40    0.82   0.65 |      n      n | ln(1+s3), log_ground
+TWO      JK-60/40 mean20  2.0         |    0.37    0.86 |    0.37    0.85   0.67 |   0/20   0/20 | most picked: ln(1+s3)(20), log_ground(20)
+
+MLR      C-1              16    0.79 |    0.50    0.86 |    0.85    0.38   0.74 |      n      n | L_gr_prev1, trend, L_r6, doy_sin, since2.5, days_since_spill, pf_excess7, L_r72, wy_pct, since10.0, tide_h, sky_am, tide_ebb, temp3, solar1, tide_range
+MLR      C-2              12    0.92 |    0.57    0.86 |    0.94    0.21   0.71 |      n      n | L_gr_prev1, trend, L_r6, solar3, pf_excess7, days_since_spill, L_r72, tide_h, temp3, since2.5, gr_days_since_storm, gr_log_event
+MLR      JK-75/25 seed0    7    0.79 |    0.47    0.85 |    0.43    0.85   0.71 |      n      n | L_gr_prev1, trend, solar3, pf_excess7, days_since_spill, L_r72, tide_h
+MLR      JK-75/25 mean20  9.4         |    0.49    0.86 |    0.48    0.84   0.74 |   0/20   0/20 | most picked: L_gr_prev1(20), trend(20), days_since_spill(20), pf_excess7(16)
+MLR      JK-70/30 seed0    8    0.75 |    0.48    0.86 |    0.44    0.87   0.73 |      n      n | L_gr_prev1, trend, solar3, pf_excess7, donor_pil, days_since_spill, L_rmax72, tmax1
+MLR      JK-70/30 mean20  9.5         |    0.49    0.86 |    0.48    0.83   0.73 |   0/20   0/20 | most picked: trend(20), days_since_spill(20), L_gr_prev1(19), pf_excess7(15)
+MLR      JK-60/40 seed0    8    0.82 |    0.47    0.85 |    0.46    0.80   0.72 |      n      n | L_gr_prev1, trend, solar1, pf_excess7, L_r6, days_since_spill, L_prev14, tide_h
+MLR      JK-60/40 mean20  9.2         |    0.49    0.86 |    0.49    0.81   0.73 |   0/20   0/20 | most picked: days_since_spill(20), L_gr_prev1(19), trend(19), pf_excess7(14)
+
+BLR      C-1              15    0.59 |    0.58    0.85 |    0.80    0.24   0.70 |      n      n | trend, L_gr_prev1, month, days_since_spill, L_r72, L_gr_prev7, pfl_excess30, tide_h, hour, gr_log_event, tmax1, gr_api_fast, solar1, spill_gal30, wy_pct
+BLR      C-2              11    0.60 |    0.59    0.86 |    0.96    0.10   0.68 |      n      n | L_r72, trend, pfl_excess30, days_since_spill, L_gr_prev1, hour, gr_api_fast, gr_log_event, tmax1, spill_gal30, wv_south24
+BLR      JK-75/25 seed0   13    0.59 |    0.62    0.85 |    0.47    0.83   0.70 |      n      n | solar1, trend, L_gr_prev3, pfl_excess30, days_since_spill, tmax1, tide_h, sky_am, gr_api_fast, gr_log_event, gr_days_since_storm, L_gr_prev1, hour
+BLR      JK-75/25 mean20  9.9         |    0.53    0.85 |    0.49    0.80   0.71 |   0/20   0/20 | most picked: trend(20), days_since_spill(19), L_gr_prev1(18), gr_log_event(11)
+BLR      JK-70/30 seed0   15    0.59 |    0.54    0.87 |    0.46    0.84   0.70 |      n      n | solar1, trend, tide_h, doy_sin, L_p2, days_since_spill, L_gr_prev1, gr_wy_pct, gr_days_since_storm, sky_am, L_wy_cum, hour, wv_period24, wv_south24, wv_hmax72
+BLR      JK-70/30 mean20  9.7         |    0.53    0.86 |    0.49    0.80   0.70 |   0/20   0/20 | most picked: trend(20), days_since_spill(16), L_gr_prev1(15), tide_h(13)
+BLR      JK-60/40 seed0   11    0.60 |    0.51    0.86 |    0.48    0.76   0.68 |      n      n | solar1, trend, tide_h, gr_days_since_storm, L_r6, wv_period24, wv_south24, days_since_spill, sky_am, pfl_excess30, spill_gal7
+BLR      JK-60/40 mean20  9.4         |    0.51    0.86 |    0.48    0.80   0.71 |   0/20   0/20 | most picked: trend(20), days_since_spill(16), L_gr_prev1(15), solar1(12)
+
+MLR+bac  C-1              14    0.81 |    0.54    0.86 |    0.75    0.38   0.63 |      n      n | L_gr_prev1, self_roll4, reg_same, pf_excess7, L_r72, trend, days_since_spill, sky_am, surf_roll4, solar1, tide_h, surf_age, wv_h24, gr_log_event
+MLR+bac  C-2              16    0.79 |    0.53    0.85 |    0.94    0.21   0.73 |      n      n | L_gr_prev1, self_roll4, reg_same, trend, creek_roll4, pf_7, L_r72, days_since_spill, sky_am, surf_age, L_r6, hour, tide_h, solar1, surf_roll4, wv_h24
+MLR+bac  JK-75/25 seed0   13    0.84 |    0.51    0.85 |    0.44    0.80   0.69 |      n      n | L_gr_prev1, self_roll4, reg_same, pf_excess7, sky_am, surf_age, lag_roll, L_r72, surf_roll4, doy_sin, since2.5, tide_h, solar1
+MLR+bac  JK-75/25 mean20 12.6         |    0.50    0.86 |    0.48    0.82   0.74 |   0/20   0/20 | most picked: L_gr_prev1(20), reg_same(20), trend(17), sky_am(15)
+MLR+bac  JK-70/30 seed0   11    0.74 |    0.48    0.86 |    0.47    0.87   0.74 |      n      n | L_gr_prev1, self_roll4, reg_same, pf_excess7, solar3, trend, surf_roll4, days_since_spill, tide_h, sky_am, L_gr_prev14
+MLR+bac  JK-70/30 mean20 12.7         |    0.52    0.86 |    0.49    0.81   0.74 |   0/20   0/20 | most picked: reg_same(20), L_gr_prev1(19), trend(19), days_since_spill(17)
+MLR+bac  JK-60/40 seed0   10    0.79 |    0.52    0.85 |    0.42    0.86   0.71 |      n      n | L_gr_prev1, self_roll4, reg_same, sky_am, surf_age, lag_roll, reg_prev, doy_sin, tide_h, since1.0
+MLR+bac  JK-60/40 mean20 11.2         |    0.52    0.86 |    0.49    0.80   0.73 |   0/20   0/20 | most picked: reg_same(20), trend(18), L_gr_prev1(17), surf_age(13)
+
+BLR+bac  C-1              11    0.62 |    0.51    0.85 |    0.55    0.62   0.61 |      n      n | self_roll4, L_gr_prev1, trend, gr_days_since_storm, gr_log_event, tide_h, L_r72, gr_api_fast, hour, tmax1, tide_dh
+BLR+bac  C-2              11    0.60 |    0.56    0.86 |    0.94    0.14   0.72 |      n      n | self_roll4, L_gr_prev1, reg_prev, hour, trend, reg_prev_creek, tide_h, sky_am, reg_same, days_since_spill, pfl_excess30
+BLR+bac  JK-75/25 seed0   14    0.62 |    0.56    0.85 |    0.44    0.86   0.67 |      n      n | self_roll4, L_gr_prev1, gr_days_since_storm, surf_age, reg_prev, L_gr_prev3, trend, days_since_spill, pfl_excess30, surf_last, reg_same, sky_am, creek_age, tide_h
+BLR+bac  JK-75/25 mean20 10.8         |    0.53    0.85 |    0.48    0.80   0.71 |   0/20   0/20 | most picked: L_gr_prev1(18), trend(15), tide_h(15), gr_days_since_storm(11)
+BLR+bac  JK-70/30 seed0   13    0.59 |    0.59    0.85 |    0.44    0.85   0.72 |      n      n | solar1, trend, reg_same, self_roll4, reg_prev, tide_h, gr_days_since_storm, L_gr_prev3, days_since_spill, sky_am, tide_range, gr_log_event, creek_last
+BLR+bac  JK-70/30 mean20 10.5         |    0.54    0.85 |    0.50    0.80   0.71 |   0/20   0/20 | most picked: trend(17), L_gr_prev1(14), tide_h(13), days_since_spill(10)
+BLR+bac  JK-60/40 seed0   15    0.58 |    0.58    0.85 |    0.50    0.77   0.74 |      n      n | beachec_roll4, L_gr_prev1, pfl_excess30, lag_roll, surf_last, L_p2, days_since_spill, tide_h, trend, gr_days_since_storm, sky_am, last_low_h, L_r6, spill_gal7, dow
+BLR+bac  JK-60/40 mean20 10.2         |    0.54    0.86 |    0.48    0.79   0.71 |   0/20   0/20 | most picked: L_gr_prev1(18), trend(13), days_since_spill(10), tide_h(10)
+
+  R2 of MLR on calibration data: C-1 0.42, C-2 0.44; all runs median 0.38, range 0.30-0.47
+  R2 of MLR+bac on calibration data: C-1 0.46, C-2 0.49; all runs median 0.45, range 0.38-0.52
+  CUR/TWO rows are the same in the +bac block (they do not use bacteria other than the previous test for CUR).
+  two-input logistic, C-1 calibration (standardised inputs ln(1+s3), log_ground): intercept -0.06, +0.78, -0.34
+
+======================================================================================================================================================
+SCOPE B  WINDOW ii:  n tests = 243, exceedances = 150, rate = 0.617, years 2022-2026
+  per-year n/rate: 2022:52/0.62, 2023:50/0.70, 2024:51/0.69, 2025:49/0.57, 2026:41/0.49
+  candidate columns kept 100; dropped (>20% missing or constant): weekend, coal_ent_last, coal_ent_age, coal_ent_roll4, coal_ent_max4, coal_ec_last, coal_ec_age, coal_ec_roll4, coal_ec_max4
+  C-1      : cal n=202 (exceed 130), val n=41 (exceed 20)   [JK seed-0 sizes shown]
+  C-2      : cal n=153 (exceed 102), val n=90 (exceed 48)   [JK seed-0 sizes shown]
+  JK-75/25 : cal n=182 (exceed 113), val n=61 (exceed 37)   [JK seed-0 sizes shown]
+  JK-70/30 : cal n=170 (exceed 107), val n=73 (exceed 43)   [JK seed-0 sizes shown]
+  JK-60/40 : cal n=146 (exceed 92), val n=97 (exceed 58)   [JK seed-0 sizes shown]
+model    partition        nv  PM/thr | calSens calSpec | valSens valSpec valAUC | strict  relax | variables
+------------------------------------------------------------------------------------------------------------------------------------------------------
+CUR      C-1               0       - |    0.68    0.44 |    0.50    0.48   0.39 |      -      - | (none)
+CUR      C-2               0       - |    0.71    0.43 |    0.56    0.48   0.51 |      -      - | (none)
+CUR      JK-75/25 seed0    0       - |    0.69    0.45 |    0.57    0.46   0.50 |      n      n | (none)
+CUR      JK-75/25 mean20  0.0         |    0.66    0.46 |    0.65    0.43   0.54 |   0/20   0/20 | most picked: 
+CUR      JK-70/30 seed0    0       - |    0.68    0.46 |    0.60    0.43   0.50 |      n      n | (none)
+CUR      JK-70/30 mean20  0.0         |    0.66    0.46 |    0.65    0.44   0.54 |   0/20   0/20 | most picked: 
+CUR      JK-60/40 seed0    0       - |    0.70    0.46 |    0.60    0.44   0.51 |      n      n | (none)
+CUR      JK-60/40 mean20  0.0         |    0.67    0.46 |    0.65    0.44   0.54 |   0/20   0/20 | most picked: 
+
+TWO      C-1               2    0.77 |    0.43    0.86 |    0.25    0.90   0.76 |      n      n | ln(1+s3), log_ground
+TWO      C-2               2    0.78 |    0.50    0.86 |    0.42    0.81   0.69 |      n      n | ln(1+s3), log_ground
+TWO      JK-75/25 seed0    2    0.74 |    0.48    0.86 |    0.51    0.75   0.70 |      n      n | ln(1+s3), log_ground
+TWO      JK-75/25 mean20  2.0         |    0.45    0.86 |    0.41    0.84   0.72 |   0/20   0/20 | most picked: ln(1+s3)(20), log_ground(20)
+TWO      JK-70/30 seed0    2    0.73 |    0.50    0.86 |    0.56    0.70   0.69 |      n      n | ln(1+s3), log_ground
+TWO      JK-70/30 mean20  2.0         |    0.46    0.86 |    0.43    0.81   0.72 |   0/20   0/20 | most picked: ln(1+s3)(20), log_ground(20)
+TWO      JK-60/40 seed0    2    0.74 |    0.51    0.85 |    0.52    0.77   0.71 |      n      n | ln(1+s3), log_ground
+TWO      JK-60/40 mean20  2.0         |    0.47    0.87 |    0.44    0.81   0.72 |   0/20   0/20 | most picked: ln(1+s3)(20), log_ground(20)
+
+MLR      C-1               3    0.47 |    0.37    0.86 |    0.30    0.95   0.77 |      n      n | L_gr_prev1, donor_sg, L_s3
+MLR      C-2               4    0.42 |    0.42    0.88 |    0.40    0.83   0.69 |      n      n | L_gr_prev1, donor_sg, L_s3, sea_temp_7d
+MLR      JK-75/25 seed0    4    0.58 |    0.44    0.86 |    0.49    0.75   0.66 |      n      n | L_gr_prev1, month, L_s3, tide_ebb
+MLR      JK-75/25 mean20  4.0         |    0.43    0.86 |    0.43    0.80   0.69 |   0/20   0/20 | most picked: L_gr_prev1(19), L_s3(18), donor_sg(14), doy_sin(10)
+MLR      JK-70/30 seed0    6    0.59 |    0.48    0.86 |    0.58    0.70   0.72 |      n      n | L_gr_prev1, month, L_s3, tide_ebb, tide_h, doy_sin
+MLR      JK-70/30 mean20  4.0         |    0.45    0.86 |    0.46    0.79   0.70 |   0/20   0/20 | most picked: L_gr_prev1(16), L_s3(15), donor_sg(12), doy_sin(11)
+MLR      JK-60/40 seed0    6    0.56 |    0.54    0.85 |    0.52    0.74   0.71 |      n      n | L_gr_prev1, doy_sin, L_s3, tide_h, tide_ebb, L_r6
+MLR      JK-60/40 mean20  4.3         |    0.47    0.87 |    0.45    0.79   0.69 |   0/20   0/20 | most picked: L_gr_prev1(15), L_s3(12), doy_sin(9), donor_sg(7)
+
+BLR      C-1               5    0.76 |    0.42    0.88 |    0.35    0.95   0.76 |      n      n | pfl_30, L_gr_prev1, sea_temp_7d, L_p2, spill_gal7
+BLR      C-2               4    0.75 |    0.60    0.86 |    0.58    0.64   0.69 |      n      n | gr_log_ground, L_r24, L_p2, spill_gal7
+BLR      JK-75/25 seed0    4    0.66 |    0.50    0.86 |    0.41    0.62   0.64 |      n      n | pfl_30, L_p2, L_gr_prev1, spill_gal7
+BLR      JK-75/25 mean20  6.0         |    0.50    0.86 |    0.41    0.73   0.63 |   0/20   0/20 | most picked: L_gr_prev1(13), pfl_30(10), spill_gal7(9), days_since_spill(7)
+BLR      JK-70/30 seed0    5    0.71 |    0.50    0.86 |    0.49    0.57   0.54 |      n      n | month, L_gr_prev3, gr_log_event, tide_h, spill_gal7
+BLR      JK-70/30 mean20  5.7         |    0.52    0.86 |    0.45    0.71   0.62 |   0/20   0/20 | most picked: L_gr_prev1(11), spill_gal7(6), doy_sin(6), pf_excess30(6)
+BLR      JK-60/40 seed0   10    0.75 |    0.58    0.85 |    0.40    0.67   0.59 |      n      n | pfl_30, L_p2, L_gr_prev3, month, hrs_since_low, spill_gal7, gr_log_event, days_since_rain, days_since_spill, L_gr_prev14
+BLR      JK-60/40 mean20  6.8         |    0.54    0.86 |    0.47    0.71   0.64 |   0/20   0/20 | most picked: L_p2(11), L_gr_prev3(9), pfl_30(8), L_gr_prev1(7)
+
+MLR+bac  C-1               5    0.48 |    0.44    0.89 |    0.25    0.90   0.75 |      n      n | L_gr_prev1, donor_sg, L_s3, creek_roll4, surf_roll4
+MLR+bac  C-2               5    0.46 |    0.53    0.86 |    0.38    0.79   0.69 |      n      n | L_gr_prev1, donor_sg, creek_roll4, sky72, L_r24
+MLR+bac  JK-75/25 seed0    7    0.59 |    0.50    0.86 |    0.43    0.67   0.66 |      n      n | L_gr_prev1, creek_roll4, month, L_s3, surf_roll4, hrs_since_high, wv_h6
+MLR+bac  JK-75/25 mean20  4.8         |    0.47    0.86 |    0.45    0.78   0.68 |   0/20   0/20 | most picked: L_gr_prev1(19), L_s3(18), doy_sin(10), donor_sg(10)
+MLR+bac  JK-70/30 seed0    5    0.48 |    0.36    0.89 |    0.47    0.80   0.70 |      n      n | L_gr_prev1, creek_roll4, month, L_s3, surf_roll4
+MLR+bac  JK-70/30 mean20  4.8         |    0.47    0.86 |    0.47    0.79   0.70 |   0/20   0/20 | most picked: L_gr_prev1(16), L_s3(14), creek_roll4(9), doy_sin(9)
+MLR+bac  JK-60/40 seed0    8    0.57 |    0.61    0.85 |    0.55    0.82   0.70 |      n      n | L_gr_prev1, doy_sin, L_s3, tide_h, creek_roll4, surf_roll4, L_r6, tide_dh
+MLR+bac  JK-60/40 mean20  5.0         |    0.49    0.86 |    0.47    0.78   0.69 |   0/20   0/20 | most picked: L_gr_prev1(15), L_s3(11), doy_sin(9), creek_roll4(7)
+
+BLR+bac  C-1               4    0.72 |    0.46    0.86 |    0.50    0.95   0.75 |      n      n | pfl_30, reg_same, L_gr_prev1, self_last
+BLR+bac  C-2               9    0.76 |    0.59    0.88 |    0.62    0.67   0.68 |      n      n | reg_same, gr_log_ground, L_r24, self_age, spill_gal7, last_low_h, log_event, L_r6, self_last
+BLR+bac  JK-75/25 seed0    7    0.69 |    0.59    0.86 |    0.35    0.67   0.51 |      n      n | beachec_roll4, reg_same, L_p2, month, gr_days_since_rain, spill_gal7, lag_roll
+BLR+bac  JK-75/25 mean20  7.3         |    0.53    0.86 |    0.42    0.72   0.61 |   0/20   0/20 | most picked: L_gr_prev1(11), pfl_30(9), beachec_roll4(8), reg_same(8)
+BLR+bac  JK-70/30 seed0    5    0.71 |    0.50    0.86 |    0.49    0.57   0.54 |      n      n | month, L_gr_prev3, gr_log_event, tide_h, spill_gal7
+BLR+bac  JK-70/30 mean20  6.5         |    0.55    0.86 |    0.46    0.69   0.61 |   0/20   0/20 | most picked: L_gr_prev1(9), spill_gal7(7), creek_roll4(7), reg_same(7)
+BLR+bac  JK-60/40 seed0    8    0.69 |    0.65    0.85 |    0.43    0.69   0.58 |      n      n | creek_roll4, reg_same, month, L_gr_prev7, gr_days_since_rain, pf_1, reg_prev2, spill_gal7
+BLR+bac  JK-60/40 mean20  6.8         |    0.54    0.86 |    0.45    0.74   0.64 |   0/20   0/20 | most picked: reg_same(8), creek_roll4(6), spill_gal7(6), pfl_30(6)
+
+  R2 of MLR on calibration data: C-1 0.29, C-2 0.34; all runs median 0.32, range 0.17-0.47
+  R2 of MLR+bac on calibration data: C-1 0.34, C-2 0.37; all runs median 0.36, range 0.17-0.51
+  CUR/TWO rows are the same in the +bac block (they do not use bacteria other than the previous test for CUR).
+  two-input logistic, C-1 calibration (standardised inputs ln(1+s3), log_ground): intercept +0.72, +0.83, -0.80
+
+
+======================================================================================================================================================
+PASS SUMMARY (strict / relaxed).  C-1 and C-2 = Y/n; JK = passes out of 20 seeds)
+
+  A-i:
+    TWO      C-1 n/n | C-2 n/n | JK-75/25 0/0 of 20 | JK-70/30 0/0 of 20 | JK-60/40 0/0 of 20
+    MLR      C-1 n/n | C-2 n/n | JK-75/25 0/0 of 20 | JK-70/30 0/0 of 20 | JK-60/40 0/0 of 20
+    BLR      C-1 n/n | C-2 n/n | JK-75/25 0/0 of 20 | JK-70/30 0/0 of 20 | JK-60/40 0/0 of 20
+    MLR+bac  C-1 n/n | C-2 n/n | JK-75/25 0/0 of 20 | JK-70/30 0/0 of 20 | JK-60/40 0/0 of 20
+    BLR+bac  C-1 n/n | C-2 n/n | JK-75/25 0/0 of 20 | JK-70/30 0/0 of 20 | JK-60/40 0/0 of 20
+
+  A-ii:
+    TWO      C-1 n/n | C-2 n/n | JK-75/25 0/0 of 20 | JK-70/30 0/0 of 20 | JK-60/40 0/0 of 20
+    MLR      C-1 n/n | C-2 n/n | JK-75/25 0/0 of 20 | JK-70/30 0/0 of 20 | JK-60/40 0/0 of 20
+    BLR      C-1 n/n | C-2 n/n | JK-75/25 0/0 of 20 | JK-70/30 0/0 of 20 | JK-60/40 0/0 of 20
+    MLR+bac  C-1 n/n | C-2 n/n | JK-75/25 0/0 of 20 | JK-70/30 0/0 of 20 | JK-60/40 0/0 of 20
+    BLR+bac  C-1 n/n | C-2 n/n | JK-75/25 0/0 of 20 | JK-70/30 0/0 of 20 | JK-60/40 0/0 of 20
+
+  B-i:
+    TWO      C-1 n/n | C-2 n/n | JK-75/25 0/0 of 20 | JK-70/30 0/0 of 20 | JK-60/40 0/0 of 20
+    MLR      C-1 n/n | C-2 n/n | JK-75/25 0/0 of 20 | JK-70/30 0/0 of 20 | JK-60/40 0/0 of 20
+    BLR      C-1 n/n | C-2 n/n | JK-75/25 0/0 of 20 | JK-70/30 0/0 of 20 | JK-60/40 0/0 of 20
+    MLR+bac  C-1 n/n | C-2 n/n | JK-75/25 0/0 of 20 | JK-70/30 0/0 of 20 | JK-60/40 0/0 of 20
+    BLR+bac  C-1 n/n | C-2 n/n | JK-75/25 0/0 of 20 | JK-70/30 0/0 of 20 | JK-60/40 0/0 of 20
+
+  B-ii:
+    TWO      C-1 n/n | C-2 n/n | JK-75/25 0/0 of 20 | JK-70/30 0/0 of 20 | JK-60/40 0/0 of 20
+    MLR      C-1 n/n | C-2 n/n | JK-75/25 0/0 of 20 | JK-70/30 0/0 of 20 | JK-60/40 0/0 of 20
+    BLR      C-1 n/n | C-2 n/n | JK-75/25 0/0 of 20 | JK-70/30 0/0 of 20 | JK-60/40 0/0 of 20
+    MLR+bac  C-1 n/n | C-2 n/n | JK-75/25 0/0 of 20 | JK-70/30 0/0 of 20 | JK-60/40 0/0 of 20
+    BLR+bac  C-1 n/n | C-2 n/n | JK-75/25 0/0 of 20 | JK-70/30 0/0 of 20 | JK-60/40 0/0 of 20
+
+MLR R2 (calibration), all runs in the 4 required scope-windows:
+   MLR: median 0.30, range 0.05-0.48, n=248 (paper: median 0.26, range 0.15-0.51)
+      A-i: median 0.25, range 0.18-0.38
+      A-ii: median 0.15, range 0.05-0.48
+      B-i: median 0.38, range 0.30-0.47
+      B-ii: median 0.32, range 0.17-0.47
+   MLR+bac: median 0.34, range 0.07-0.60, n=248 (paper: median 0.26, range 0.15-0.51)
+      A-i: median 0.30, range 0.19-0.47
+      A-ii: median 0.23, range 0.07-0.60
+      B-i: median 0.45, range 0.38-0.52
+      B-ii: median 0.36, range 0.17-0.51
+
+======================================================================================================================================================
+EASED RULE: pass summary (C-1, C-2: Y/n; JK: passes of 20)
+
+  scope A, 2015 onward
+    TWO      C-1 n | C-2 n | JK-75/25 0/20 | JK-70/30 0/20 | JK-60/40 0/20
+    MLR      C-1 n | C-2 n | JK-75/25 9/20 | JK-70/30 10/20 | JK-60/40 3/20
+    BLR      C-1 n | C-2 n | JK-75/25 3/20 | JK-70/30 6/20 | JK-60/40 2/20
+    MLR+bac  C-1 n | C-2 n | JK-75/25 7/20 | JK-70/30 6/20 | JK-60/40 4/20
+    BLR+bac  C-1 n | C-2 n | JK-75/25 5/20 | JK-70/30 5/20 | JK-60/40 1/20
+
+  scope A, 2022 onward
+    TWO      C-1 n | C-2 n | JK-75/25 2/20 | JK-70/30 2/20 | JK-60/40 0/20
+    MLR      C-1 n | C-2 n | JK-75/25 1/20 | JK-70/30 1/20 | JK-60/40 0/20
+    BLR      C-1 n | C-2 n | JK-75/25 6/20 | JK-70/30 5/20 | JK-60/40 0/20
+    MLR+bac  C-1 n | C-2 n | JK-75/25 7/20 | JK-70/30 3/20 | JK-60/40 1/20
+    BLR+bac  C-1 n | C-2 n | JK-75/25 6/20 | JK-70/30 5/20 | JK-60/40 1/20
+
+  scope B, 2015 onward
+    TWO      C-1 n | C-2 n | JK-75/25 1/20 | JK-70/30 3/20 | JK-60/40 0/20
+    MLR      C-1 n | C-2 n | JK-75/25 5/20 | JK-70/30 6/20 | JK-60/40 5/20
+    BLR      C-1 n | C-2 n | JK-75/25 5/20 | JK-70/30 2/20 | JK-60/40 6/20
+    MLR+bac  C-1 n | C-2 n | JK-75/25 6/20 | JK-70/30 3/20 | JK-60/40 3/20
+    BLR+bac  C-1 n | C-2 n | JK-75/25 4/20 | JK-70/30 5/20 | JK-60/40 3/20
+
+  scope B, 2022 onward
+    TWO      C-1 Y | C-2 n | JK-75/25 10/20 | JK-70/30 8/20 | JK-60/40 5/20
+    MLR      C-1 Y | C-2 n | JK-75/25 9/20 | JK-70/30 8/20 | JK-60/40 7/20
+    BLR      C-1 n | C-2 n | JK-75/25 6/20 | JK-70/30 4/20 | JK-60/40 4/20
+    MLR+bac  C-1 Y | C-2 n | JK-75/25 9/20 | JK-70/30 10/20 | JK-60/40 6/20
+    BLR+bac  C-1 n | C-2 n | JK-75/25 3/20 | JK-70/30 1/20 | JK-60/40 4/20
+
+UNCHANGED RULE recomputation (strict: tuned spec>0.85; pass sens>0.30, >=cur+0.10, spec>0.85), headline TWO / B / 2022 onward:
+   C-1: val sens/spec 0.250/0.905; strict pass False
+   C-2: val sens/spec 0.417/0.810; strict pass False
+   JK-75/25: seed0 val sens/spec 0.514/0.750; mean20 val sens/spec 0.413/0.835; strict passes 0/20
+   JK-70/30: seed0 val sens/spec 0.558/0.700; mean20 val sens/spec 0.434/0.814; strict passes 0/20
+   JK-60/40: seed0 val sens/spec 0.517/0.769; mean20 val sens/spec 0.441/0.810; strict passes 0/20
+
+======================================================================================================================================================
+VARIABLE SELECTION FREQUENCY
+
+[MLR] across 248 fitted models (4 required scope-windows x (C-1, C-2, 3 JK x 20 seeds)):
+   top variables (share of models selecting): trend 55%; L_gr_prev1 46%; days_since_spill 42%; solar1 25%; L_s3 24%; doy_sin 23%; pf_excess7 20%; L_prev30 18%; gr_days_since_storm 18%; L_r6 17%; tide_h 17%; donor_sg 17%; since2.5 15%; solar3 13%; gr_log_event 11%; hrs_since_rain 10%; sky_am 10%; L_r72 8%
+   by group (share of models with >=1 variable of the group): rain 85%; season/calendar 73%; sewage (spill, plant flow) 46%; sun/sky 44%; tide 30%; flow/ground 25%; temperature 15%; wave 6%
+   variables per model: mean 5.2, median 4, min 1, max 16
+
+[BLR] across 248 fitted models (4 required scope-windows x (C-1, C-2, 3 JK x 20 seeds)):
+   top variables (share of models selecting): trend 58%; L_gr_prev1 40%; days_since_spill 38%; gr_log_event 33%; tide_h 29%; hour 27%; L_p2 23%; solar1 22%; sky_am 22%; doy_sin 21%; dow 21%; L_p0 20%; gr_days_since_storm 19%; spill_gal30 17%; L_r6 16%; spill_gal7 16%; wv_south24 16%; sea_temp_7d 15%
+   by group (share of models with >=1 variable of the group): rain 96%; season/calendar 81%; sewage (spill, plant flow) 69%; tide 50%; sun/sky 44%; temperature 24%; wave 24%; flow/ground 23%
+   variables per model: mean 7.2, median 7, min 2, max 15
+
+[MLR+bac] across 248 fitted models (4 required scope-windows x (C-1, C-2, 3 JK x 20 seeds)):
+   top variables (share of models selecting): trend 51%; creek_roll4 48%; L_gr_prev1 44%; surf_roll4 30%; self_roll4 27%; surf_age 26%; reg_same 26%; L_s3 26%; tide_h 21%; beachec_roll4 21%; solar1 21%; days_since_spill 19%; sky_am 19%; doy_sin 17%; pf_excess7 15%; donor_sg 15%; surf_max4 14%; since2.5 14%
+   by group (share of models with >=1 variable of the group): recent bacteria 84%; rain 77%; season/calendar 69%; sun/sky 39%; tide 33%; sewage (spill, plant flow) 27%; flow/ground 17%; wave 13%; temperature 8%
+   variables per model: mean 6.7, median 6, min 1, max 18
+
+[BLR+bac] across 248 fitted models (4 required scope-windows x (C-1, C-2, 3 JK x 20 seeds)):
+   top variables (share of models selecting): trend 48%; L_gr_prev1 40%; tide_h 35%; creek_roll4 35%; hour 26%; gr_days_since_storm 24%; gr_log_event 23%; reg_same 23%; beachec_roll4 17%; L_p0 17%; self_roll4 17%; days_since_spill 17%; solar1 17%; reg_prev 17%; sky_am 17%; dow 16%; lag_roll 16%; reg_prev_creek 15%
+   by group (share of models with >=1 variable of the group): rain 92%; recent bacteria 91%; season/calendar 76%; sewage (spill, plant flow) 51%; tide 49%; sun/sky 36%; wave 31%; temperature 20%; flow/ground 14%
+   variables per model: mean 8.2, median 8, min 1, max 15

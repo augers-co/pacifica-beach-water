@@ -1,0 +1,12 @@
+comparison,subset,tests,failed,failed_days_warned,share_of_failures_warned,passed_days_wrongly_warned,share_of_passes_wrongly_warned,share_failed_when_warned,share_failed_when_not_warned,far_over_days_warned,ranking_score_auc
+Forecast: high or very high (held out by year),tests with a county test in the 14 days before,240,147,81,0.551,22,0.237,0.786,0.482,46 of 60,0.727
+Forecast: usual or above (held out by year),tests with a county test in the 14 days before,240,147,121,0.823,46,0.495,0.725,0.356,54 of 60,0.727
+Last week's county test failed,tests with a county test in the 14 days before,240,147,97,0.66,51,0.548,0.655,0.543,37 of 60,0.555
+72-hour rule: 0.1 inch (2.5 mm) or more in the 3 days,tests with a county test in the 14 days before,240,147,41,0.279,9,0.097,0.82,0.558,28 of 60,0.609
+72-hour rule: 0.5 inch (12.7 mm) or more in the 3 days,tests with a county test in the 14 days before,240,147,19,0.129,3,0.032,0.864,0.587,14 of 60,0.609
+Always warn (most tests fail),tests with a county test in the 14 days before,240,147,147,1.0,93,1.0,0.612,,60 of 60,0.5
+Forecast: high or very high (held out by year),all 243 tests,243,150,83,0.553,22,0.237,0.79,0.486,47 of 61,0.726
+Forecast: usual or above (held out by year),all 243 tests,243,150,123,0.82,46,0.495,0.728,0.365,55 of 61,0.726
+72-hour rule: 0.1 inch (2.5 mm) or more in the 3 days,all 243 tests,243,150,43,0.287,9,0.097,0.827,0.56,29 of 61,0.614
+72-hour rule: 0.5 inch (12.7 mm) or more in the 3 days,all 243 tests,243,150,21,0.14,3,0.032,0.875,0.589,15 of 61,0.614
+Always warn (most tests fail),all 243 tests,243,150,150,1.0,93,1.0,0.617,,61 of 61,0.5

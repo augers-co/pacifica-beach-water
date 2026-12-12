@@ -1,0 +1,7 @@
+recent result,age,tests,county failed,failed when recent result was over,failed when it was under,forecast's average chance,forecast alone,forecast + recent result,difference
+Surfrider creek mouth,1-3 days,101,59%,62% of 61,55% of 40,62%,0.719,0.646,-0.072
+Surfrider creek mouth,4-7 days,101,66%,70% of 70,58% of 31,62%,0.714,0.709,-0.005
+Surfrider creek mouth,8-14 days,32,59%,60% of 25,57% of 7,61%,0.644,0.587,-0.057
+"County #5, previous test",1-3 days,2,,,,,,,
+"County #5, previous test",4-7 days,199,60%,65% of 120,52% of 79,62%,0.728,0.725,-0.003
+"County #5, previous test",8-14 days,39,67%,65% of 26,69% of 13,63%,0.675,0.648,-0.027

@@ -1,0 +1,25 @@
+dry definition,era,group,large means,large tests,large failed,other tests,other failed
+no rain in 3 days,2015-21,county,6.5 ft or more,27,0.26,200,0.31
+no rain in 3 days,2015-21,county,8 ft or more,9,0.33,218,0.3
+no rain in 3 days,2015-21,surfrider,6.5 ft or more,17,0.59,131,0.7
+no rain in 3 days,2015-21,surfrider,8 ft or more,10,0.7,138,0.69
+no rain in 3 days,2022-26,county,6.5 ft or more,24,0.42,139,0.58
+no rain in 3 days,2022-26,county,8 ft or more,4,0.0,159,0.57
+no rain in 3 days,2022-26,surfrider,6.5 ft or more,17,0.53,124,0.64
+no rain in 3 days,2022-26,surfrider,8 ft or more,2,0.0,139,0.63
+no rain in 7 days,2015-21,county,6.5 ft or more,20,0.25,171,0.3
+no rain in 7 days,2015-21,county,8 ft or more,6,0.33,185,0.29
+no rain in 7 days,2015-21,surfrider,6.5 ft or more,6,0.67,111,0.69
+no rain in 7 days,2015-21,surfrider,8 ft or more,4,0.75,113,0.69
+no rain in 7 days,2022-26,county,6.5 ft or more,17,0.47,106,0.62
+no rain in 7 days,2022-26,county,8 ft or more,2,0.0,121,0.61
+no rain in 7 days,2022-26,surfrider,6.5 ft or more,9,0.56,93,0.65
+no rain in 7 days,2022-26,surfrider,8 ft or more,2,0.0,100,0.65
+no rain in 14 days,2015-21,county,6.5 ft or more,9,0.11,143,0.3
+no rain in 14 days,2015-21,county,8 ft or more,2,0.0,150,0.29
+no rain in 14 days,2015-21,surfrider,6.5 ft or more,3,0.67,94,0.69
+no rain in 14 days,2015-21,surfrider,8 ft or more,1,1.0,96,0.69
+no rain in 14 days,2022-26,county,6.5 ft or more,6,0.5,80,0.59
+no rain in 14 days,2022-26,county,8 ft or more,0,,86,0.58
+no rain in 14 days,2022-26,surfrider,6.5 ft or more,6,0.5,65,0.63
+no rain in 14 days,2022-26,surfrider,8 ft or more,1,0.0,70,0.63

@@ -1,0 +1,13 @@
+,Adobe Sanchez,Peralta Bridge,Creek Mouth
+rain on the day,0.39,0.55,0.51
+"rain, 3 days",0.46,0.66,0.56
+"rain, 7 days before",0.24,0.58,0.42
+"rain, 14 days before",0.6,0.75,0.69
+"rain, 30 days before",0.76,0.74,0.71
+ground index,0.79,0.66,0.64
+flow index,0.62,0.71,0.67
+"temperature, 7 days",-0.55,-0.74,-0.57
+temperature vs normal,0.1,0.42,0.33
+order in time,0.81,0.69,0.83
+"enterococcus, same place (7 dates)",-0.07,-0.07,0.29
+"E. coli, same place (7 dates)",-0.29,-0.05,-0.5

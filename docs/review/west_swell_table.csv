@@ -1,0 +1,5 @@
+grp,tests,failed,far_over,expected,wave_m,rain3
+in window: largest third,99,0.62,0.31,0.64,2.35,7.48
+in window: middle third,99,0.56,0.17,0.58,1.66,2.82
+in window: smallest third,100,0.67,0.29,0.63,1.14,2.73
+mostly outside the window,109,0.67,0.27,0.7,1.24,3.35

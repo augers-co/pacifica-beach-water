@@ -1,0 +1,16 @@
+weather,place,n,mornings,rank_corr,lo90,hi90
+dry (under 1 mm in 3 days),all places together,278,72,0.47,0.37,0.57
+dry (under 1 mm in 3 days),Adobe Sanchez,70,70,0.31,0.09,0.5
+dry (under 1 mm in 3 days),Creek Mouth,70,70,0.4,0.21,0.57
+dry (under 1 mm in 3 days),Linda Mar Bridge,67,67,0.67,0.52,0.79
+dry (under 1 mm in 3 days),Peralta Bridge,71,71,0.34,0.14,0.5
+some rain (1 mm or more),all places together,82,22,0.78,0.62,0.88
+some rain (1 mm or more),Adobe Sanchez,20,20,0.68,0.34,0.94
+some rain (1 mm or more),Creek Mouth,21,21,0.82,0.56,0.95
+some rain (1 mm or more),Linda Mar Bridge,19,19,0.8,0.53,0.92
+some rain (1 mm or more),Peralta Bridge,22,22,0.65,0.31,0.84
+heavier rain (10 mm or more),all places together,38,10,0.84,0.6,0.92
+heavier rain (10 mm or more),Adobe Sanchez,9,9,0.86,0.54,1.0
+heavier rain (10 mm or more),Creek Mouth,10,10,0.9,0.66,1.0
+heavier rain (10 mm or more),Linda Mar Bridge,9,9,0.77,0.34,1.0
+heavier rain (10 mm or more),Peralta Bridge,10,10,0.64,0.06,0.92

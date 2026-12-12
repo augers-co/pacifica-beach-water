@@ -1,0 +1,131 @@
+{
+ "boot_minus_two_input_90": {
+  "M": [
+   -0.06620221521857432,
+   -0.006836987180874411
+  ],
+  "B": [
+   -0.09696577388736097,
+   -0.02644159014686783
+  ]
+ },
+ "folds": {
+  "M": {
+   "2022": [
+    "L_gr_prev1",
+    "doy_sin",
+    "L_p0",
+    "tide9_ebb"
+   ],
+   "2023": [
+    "L_gr_prev1",
+    "tide9_ebb",
+    "L_s2",
+    "api_slow",
+    "gr_api_fast"
+   ],
+   "2024": [
+    "L_gr_prev1",
+    "doy_sin",
+    "L_s3",
+    "gr_api_slow",
+    "tide9_ebb"
+   ],
+   "2025": [
+    "L_gr_prev1",
+    "doy_sin",
+    "L_s2",
+    "gr_api_slow",
+    "gr_log_event"
+   ],
+   "2026": [
+    "L_gr_prev1",
+    "doy_sin",
+    "L_p0",
+    "since2.5",
+    "gr_log_ground"
+   ]
+  },
+  "B": {
+   "2022": [
+    "doy_sin",
+    "L_p0",
+    "L_gr_prev1",
+    "wv_period24",
+    "tide9_ebb"
+   ],
+   "2023": [
+    "doy_sin",
+    "L_gr_prev1",
+    "tide_dayrange",
+    "L_s2",
+    "solar1",
+    "L_gr_prev14",
+    "sea_temp_7d",
+    "wv_period24"
+   ],
+   "2024": [
+    "doy_sin",
+    "L_s2",
+    "tide9_ebb",
+    "solar1",
+    "L_gr_prev3",
+    "gr_days_since_rain",
+    "L_gr_prev14"
+   ],
+   "2025": [
+    "doy_sin",
+    "L_s2",
+    "L_gr_prev1"
+   ],
+   "2026": [
+    "doy_sin",
+    "L_gr_prev1",
+    "L_s2",
+    "tide9_h",
+    "gr_api_fast",
+    "tide9_ebb"
+   ]
+  }
+ },
+ "all_data": {
+  "M": [
+   [
+    "L_gr_prev1",
+    0.37625004618425856
+   ],
+   [
+    "doy_sin",
+    -0.6208120543848603
+   ],
+   [
+    "L_p0",
+    0.3517369029543021
+   ],
+   [
+    "tide9_ebb",
+    0.16214847706454855
+   ]
+  ],
+  "B": [
+   [
+    "doy_sin",
+    -0.6671743900349402
+   ],
+   [
+    "L_s2",
+    0.405276006778914
+   ],
+   [
+    "tide9_h",
+    -0.2141293832873473
+   ],
+   [
+    "L_gr_prev1",
+    0.3288799817733526
+   ]
+  ]
+ },
+ "n": 448,
+ "rebuilt": []
+}

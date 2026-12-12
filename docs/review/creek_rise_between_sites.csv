@@ -1,0 +1,7 @@
+from,to,mornings,n,downstream higher,lower,equal,typical ratio,lo,hi
+Linda Mar Bridge,Sanchez Adobe,dry mornings,89,61%,38%,1%,1.02,0.84,1.24
+Linda Mar Bridge,Sanchez Adobe,all mornings,115,63%,37%,1%,1.09,0.91,1.31
+Sanchez Adobe,Peralta Bridge,dry mornings,90,73%,26%,1%,1.62,1.42,1.83
+Sanchez Adobe,Peralta Bridge,all mornings,115,70%,28%,2%,1.6,1.42,1.83
+Peralta Bridge,Creek mouth,dry mornings,92,41%,57%,2%,0.85,0.73,0.99
+Peralta Bridge,Creek mouth,all mornings,119,45%,50%,5%,0.93,0.82,1.05

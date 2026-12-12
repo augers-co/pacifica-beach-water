@@ -1,0 +1,45 @@
+old 448 {'county': 243, 'surfrider': 205} candidates 50 dropped [] | rebuilt from current record: []
+loyo done 1 s
+    model      scheme    all  county  surfrider  far_over  brier
+two-input hidden year 0.7078  0.7333     0.6802    0.7571 0.2013
+ stepwise hidden year 0.6710  0.6844     0.6575    0.7155 0.2170
+ logistic hidden year 0.6463  0.6832     0.6037    0.7006 0.2196
+two-input     forward 0.6832  0.7115     0.6535    0.7500 0.2107
+ stepwise     forward 0.6893  0.7324     0.6383    0.7585 0.2103
+ logistic     forward 0.6830  0.7246     0.6430    0.7381 0.2117
+M minus two-input, 90% range -0.066 -0.007
+  M hide 2022 : L_gr_prev1, doy_sin, L_p0, tide9_ebb
+  M hide 2023 : L_gr_prev1, tide9_ebb, L_s2, api_slow, gr_api_fast
+  M hide 2024 : L_gr_prev1, doy_sin, L_s3, gr_api_slow, tide9_ebb
+  M hide 2025 : L_gr_prev1, doy_sin, L_s2, gr_api_slow, gr_log_event
+  M hide 2026 : L_gr_prev1, doy_sin, L_p0, since2.5, gr_log_ground
+B minus two-input, 90% range -0.097 -0.026
+  B hide 2022 : doy_sin, L_p0, L_gr_prev1, wv_period24, tide9_ebb
+  B hide 2023 : doy_sin, L_gr_prev1, tide_dayrange, L_s2, solar1, L_gr_prev14, sea_temp_7d, wv_period24
+  B hide 2024 : doy_sin, L_s2, tide9_ebb, solar1, L_gr_prev3, gr_days_since_rain, L_gr_prev14
+  B hide 2025 : doy_sin, L_s2, L_gr_prev1
+  B hide 2026 : doy_sin, L_gr_prev1, L_s2, tide9_h, gr_api_fast, tide9_ebb
+M all data: L_gr_prev1 +0.38, doy_sin -0.62, L_p0 +0.35, tide9_ebb +0.16
+B all data: doy_sin -0.67, L_s2 +0.41, tide9_h -0.21, L_gr_prev1 +0.33
+         candidate              group  stepwise_rounds_of_5  stepwise_all_data  logistic_rounds_of_5  logistic_all_data
+              L_p0               rain                     2               True                     1              False
+              L_s2               rain                     2              False                     4               True
+              L_s3               rain                     1              False                     0              False
+          since2.5               rain                     1              False                     0              False
+        L_gr_prev1               rain                     5               True                     4               True
+        L_gr_prev3               rain                     0              False                     1              False
+       L_gr_prev14               rain                     0              False                     2              False
+gr_days_since_rain               rain                     0              False                     1              False
+      gr_log_event               rain                     1              False                     0              False
+          api_slow rain-derived index                     1              False                     0              False
+     gr_log_ground rain-derived index                     1              False                     0              False
+       gr_api_fast rain-derived index                     1              False                     1              False
+       gr_api_slow rain-derived index                     2              False                     0              False
+            solar1           sunshine                     0              False                     2              False
+       sea_temp_7d    sea temperature                     0              False                     1              False
+       wv_period24              waves                     0              False                     2              False
+           tide9_h tide (fixed 09:00)                     0              False                     1               True
+         tide9_ebb tide (fixed 09:00)                     3               True                     3              False
+     tide_dayrange tide (fixed 09:00)                     0              False                     1              False
+           doy_sin             season                     4               True                     5               True
+total 2 s
