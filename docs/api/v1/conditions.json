@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-12T08:12:45Z",
+  "generated_at": "2026-12-12T10:18:21Z",
   "rule_version": "0.1",
   "as_of": "2026-12-12",
   "source": "Open-Meteo forecast API (best match, model not named in response); Open-Meteo marine API; ERA5 archive for past days",
@@ -426,7 +426,7 @@
           },
           {
             "date": "2026-12-11",
-            "inches": null
+            "inches": 0.02
           },
           {
             "date": "2026-12-12",
