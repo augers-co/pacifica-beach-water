@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-04T23:24:34Z",
+  "generated_at": "2026-12-12T08:19:56Z",
   "rule_version": "0.1",
   "note": "County results reach the state's public database weeks after the sample, so these are not current conditions. For current postings see the county's beach page.",
   "county_beach_advisories": "https://www.smchealth.org/beaches",
@@ -15,9 +15,9 @@
       "unit": "MPN per 100 mL",
       "standard_mpn": 104,
       "compared_to_standard": "under",
-      "days_old": 46,
+      "days_old": 54,
       "source_url": "https://data.ca.gov/dataset/surface-water-fecal-indicator-bacteria-results",
-      "as_of": "2026-12-04",
+      "as_of": "2026-12-12",
       "recent": [
         {
           "date": "2026-08-31",
@@ -71,9 +71,9 @@
       "unit": "MPN per 100 mL",
       "standard_mpn": 320,
       "compared_to_standard": "under",
-      "days_old": 46,
+      "days_old": 54,
       "source_url": "https://data.ca.gov/dataset/surface-water-fecal-indicator-bacteria-results",
-      "as_of": "2026-12-04"
+      "as_of": "2026-12-12"
     },
     {
       "series": "creek_e_coli",
@@ -85,9 +85,9 @@
       "unit": "MPN per 100 mL",
       "standard_mpn": 320,
       "compared_to_standard": "under",
-      "days_old": 46,
+      "days_old": 54,
       "source_url": "https://data.ca.gov/dataset/surface-water-fecal-indicator-bacteria-results",
-      "as_of": "2026-12-04"
+      "as_of": "2026-12-12"
     },
     {
       "series": "creek_enterococcus",
@@ -99,9 +99,9 @@
       "unit": "MPN per 100 mL",
       "standard_mpn": 110,
       "compared_to_standard": "over",
-      "days_old": 186,
+      "days_old": 194,
       "source_url": "https://data.ca.gov/dataset/surface-water-fecal-indicator-bacteria-results",
-      "as_of": "2026-12-04"
+      "as_of": "2026-12-12"
     },
     {
       "series": "surfrider_creek_mouth_enterococcus",
@@ -113,9 +113,9 @@
       "unit": "MPN per 100 mL",
       "standard_mpn": 110,
       "compared_to_standard": "over",
-      "days_old": 7,
+      "days_old": 15,
       "source_url": "https://bwtf.surfrider.org/",
-      "as_of": "2026-12-04"
+      "as_of": "2026-12-12"
     }
   ],
   "caveats": [
