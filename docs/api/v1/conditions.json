@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-14T04:31:38Z",
+  "generated_at": "2026-12-14T06:25:15Z",
   "rule_version": "0.1",
   "as_of": "2026-12-13",
   "source": "Open-Meteo forecast API (best match, model not named in response); Open-Meteo marine API; ERA5 archive for past days",
@@ -177,8 +177,8 @@
       "flow_idx": 18.358,
       "ground_idx": 116.544,
       "rain_shadow": 0.77,
-      "air_temp_mean_c": 11.7,
-      "water_temp_est_c": 10.1
+      "air_temp_mean_c": 11.6,
+      "water_temp_est_c": 10.0
     },
     {
       "date": "2026-12-17",
@@ -197,7 +197,7 @@
       "flow_idx": 14.87,
       "ground_idx": 113.09,
       "rain_shadow": 0.41,
-      "air_temp_mean_c": 12.0,
+      "air_temp_mean_c": 12.4,
       "water_temp_est_c": 10.6
     },
     {
@@ -207,7 +207,7 @@
       "flow_idx": 13.383,
       "ground_idx": 111.184,
       "rain_shadow": 0.3,
-      "air_temp_mean_c": 13.2,
+      "air_temp_mean_c": 13.3,
       "water_temp_est_c": 11.1
     }
   ],
