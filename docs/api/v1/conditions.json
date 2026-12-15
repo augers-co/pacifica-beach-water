@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-14T08:45:41Z",
+  "generated_at": "2026-12-15T04:43:49Z",
   "rule_version": "0.1",
   "as_of": "2026-12-14",
   "source": "Open-Meteo forecast API (best match, model not named in response); Open-Meteo marine API; ERA5 archive for past days",
@@ -137,7 +137,7 @@
       "flow_idx": 25.183,
       "ground_idx": 120.456,
       "rain_shadow": 1.98,
-      "air_temp_mean_c": 9.4,
+      "air_temp_mean_c": 9.3,
       "water_temp_est_c": 9.1
     },
     {
@@ -147,7 +147,7 @@
       "flow_idx": 22.665,
       "ground_idx": 119.36,
       "rain_shadow": 1.45,
-      "air_temp_mean_c": 12.6,
+      "air_temp_mean_c": 12.5,
       "water_temp_est_c": 9.4
     },
     {
@@ -167,7 +167,7 @@
       "flow_idx": 18.358,
       "ground_idx": 116.544,
       "rain_shadow": 0.77,
-      "air_temp_mean_c": 11.6,
+      "air_temp_mean_c": 12.0,
       "water_temp_est_c": 9.9
     },
     {
@@ -177,7 +177,7 @@
       "flow_idx": 16.523,
       "ground_idx": 114.884,
       "rain_shadow": 0.56,
-      "air_temp_mean_c": 11.8,
+      "air_temp_mean_c": 11.6,
       "water_temp_est_c": 10.2
     },
     {
@@ -187,7 +187,7 @@
       "flow_idx": 14.87,
       "ground_idx": 113.09,
       "rain_shadow": 0.41,
-      "air_temp_mean_c": 12.4,
+      "air_temp_mean_c": 12.5,
       "water_temp_est_c": 10.4
     },
     {
@@ -198,17 +198,17 @@
       "ground_idx": 111.184,
       "rain_shadow": 0.3,
       "air_temp_mean_c": 13.3,
-      "water_temp_est_c": 10.9
+      "water_temp_est_c": 11.0
     },
     {
       "date": "2026-12-20",
-      "rain_mm": 0.0,
+      "rain_mm": 3.3,
       "rain_src": "forecast",
-      "flow_idx": 12.045,
+      "flow_idx": 13.695,
       "ground_idx": 109.187,
-      "rain_shadow": 0.22,
-      "air_temp_mean_c": 13.3,
-      "water_temp_est_c": 11.5
+      "rain_shadow": 3.52,
+      "air_temp_mean_c": 13.4,
+      "water_temp_est_c": 11.6
     }
   ],
   "rain_30d": {
@@ -364,7 +364,7 @@
           },
           {
             "date": "2026-12-13",
-            "inches": null
+            "inches": 0.0
           },
           {
             "date": "2026-12-14",
@@ -426,7 +426,7 @@
           },
           {
             "date": "2026-12-13",
-            "inches": null
+            "inches": 0.0
           },
           {
             "date": "2026-12-14",
