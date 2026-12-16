@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-16T02:05:43Z",
-  "rule_version": "0.1",
-  "note": "Each county test that had a forecast logged for it. A result marked provisional comes from the county's weekly results file and is replaced by the state's copy when that arrives. The stated shares come from the 2022-2026 record; with few tests, the shares here will swing a lot.",
+  "generated_at": "2026-12-16T02:42:52Z",
+  "rule_version": "0.2",
+  "note": "Each county test that had a forecast logged for it. A result marked provisional comes from the county's weekly results file and is replaced by the state's copy when that arrives. Each forecast keeps the chance and level name it was issued with; the summary groups versions by level, since their cut-offs are the same. The stated shares come from the 2022-2026 record; with few tests, the shares here will swing a lot.",
   "tests": [
     {
       "date": "2026-11-23",
@@ -13,17 +13,20 @@
         "lead0": {
           "level": "high",
           "level_key": "high",
-          "chance": 0.718
+          "chance": 0.718,
+          "rule_version": "0.1"
         },
         "lead1": {
           "level": "high",
           "level_key": "high",
-          "chance": 0.716
+          "chance": 0.716,
+          "rule_version": "0.1"
         },
         "lead3": {
           "level": "usual",
           "level_key": "usual",
-          "chance": 0.683
+          "chance": 0.683,
+          "rule_version": "0.1"
         }
       },
       "rain_assumed_mm": 5.2,
@@ -43,17 +46,20 @@
         "lead0": {
           "level": "high",
           "level_key": "high",
-          "chance": 0.796
+          "chance": 0.796,
+          "rule_version": "0.1"
         },
         "lead1": {
           "level": "very high",
           "level_key": "very_high",
-          "chance": 0.904
+          "chance": 0.904,
+          "rule_version": "0.1"
         },
         "lead3": {
           "level": "high",
           "level_key": "high",
-          "chance": 0.791
+          "chance": 0.791,
+          "rule_version": "0.1"
         }
       },
       "rain_assumed_mm": 13.5,
@@ -73,17 +79,20 @@
         "lead0": {
           "level": "lower than usual",
           "level_key": "lower",
-          "chance": 0.312
+          "chance": 0.312,
+          "rule_version": "0.1"
         },
         "lead1": {
           "level": "lower than usual",
           "level_key": "lower",
-          "chance": 0.312
+          "chance": 0.312,
+          "rule_version": "0.1"
         },
         "lead3": {
           "level": "lower than usual",
           "level_key": "lower",
-          "chance": 0.312
+          "chance": 0.312,
+          "rule_version": "0.1"
         }
       },
       "rain_assumed_mm": 0.0,
@@ -98,129 +107,129 @@
   "summary": [
     {
       "lead_days": 0,
-      "level": "lower than usual",
+      "level": "about 4 in 10",
       "level_key": "lower",
       "tests": 1,
       "over": 1,
       "over_share": 1.0,
-      "stated_fail_share": 0.365,
-      "stated_tests": 74
+      "stated_fail_share": 0.424,
+      "stated_tests": 118
     },
     {
       "lead_days": 0,
-      "level": "usual",
+      "level": "about 6 in 10",
       "level_key": "usual",
       "tests": 0,
       "over": 0,
       "over_share": null,
-      "stated_fail_share": 0.625,
-      "stated_tests": 64
+      "stated_fail_share": 0.59,
+      "stated_tests": 122
     },
     {
       "lead_days": 0,
-      "level": "high",
+      "level": "about 8 in 10",
       "level_key": "high",
       "tests": 2,
       "over": 2,
       "over_share": 1.0,
-      "stated_fail_share": 0.757,
-      "stated_tests": 74
+      "stated_fail_share": 0.778,
+      "stated_tests": 153
     },
     {
       "lead_days": 0,
-      "level": "very high",
+      "level": "about 9 in 10",
       "level_key": "very_high",
       "tests": 0,
       "over": 0,
       "over_share": null,
-      "stated_fail_share": 0.871,
-      "stated_tests": 31
+      "stated_fail_share": 0.873,
+      "stated_tests": 55
     },
     {
       "lead_days": 1,
-      "level": "lower than usual",
+      "level": "about 4 in 10",
       "level_key": "lower",
       "tests": 1,
       "over": 1,
       "over_share": 1.0,
-      "stated_fail_share": 0.365,
-      "stated_tests": 74
+      "stated_fail_share": 0.424,
+      "stated_tests": 118
     },
     {
       "lead_days": 1,
-      "level": "usual",
+      "level": "about 6 in 10",
       "level_key": "usual",
       "tests": 0,
       "over": 0,
       "over_share": null,
-      "stated_fail_share": 0.625,
-      "stated_tests": 64
+      "stated_fail_share": 0.59,
+      "stated_tests": 122
     },
     {
       "lead_days": 1,
-      "level": "high",
+      "level": "about 8 in 10",
       "level_key": "high",
       "tests": 1,
       "over": 1,
       "over_share": 1.0,
-      "stated_fail_share": 0.757,
-      "stated_tests": 74
+      "stated_fail_share": 0.778,
+      "stated_tests": 153
     },
     {
       "lead_days": 1,
-      "level": "very high",
+      "level": "about 9 in 10",
       "level_key": "very_high",
       "tests": 1,
       "over": 1,
       "over_share": 1.0,
-      "stated_fail_share": 0.871,
-      "stated_tests": 31
+      "stated_fail_share": 0.873,
+      "stated_tests": 55
     },
     {
       "lead_days": 3,
-      "level": "lower than usual",
+      "level": "about 4 in 10",
       "level_key": "lower",
       "tests": 1,
       "over": 1,
       "over_share": 1.0,
-      "stated_fail_share": 0.365,
-      "stated_tests": 74
+      "stated_fail_share": 0.424,
+      "stated_tests": 118
     },
     {
       "lead_days": 3,
-      "level": "usual",
+      "level": "about 6 in 10",
       "level_key": "usual",
       "tests": 1,
       "over": 1,
       "over_share": 1.0,
-      "stated_fail_share": 0.625,
-      "stated_tests": 64
+      "stated_fail_share": 0.59,
+      "stated_tests": 122
     },
     {
       "lead_days": 3,
-      "level": "high",
+      "level": "about 8 in 10",
       "level_key": "high",
       "tests": 1,
       "over": 1,
       "over_share": 1.0,
-      "stated_fail_share": 0.757,
-      "stated_tests": 74
+      "stated_fail_share": 0.778,
+      "stated_tests": 153
     },
     {
       "lead_days": 3,
-      "level": "very high",
+      "level": "about 9 in 10",
       "level_key": "very_high",
       "tests": 0,
       "over": 0,
       "over_share": null,
-      "stated_fail_share": 0.871,
-      "stated_tests": 31
+      "stated_fail_share": 0.873,
+      "stated_tests": 55
     }
   ],
   "caveats": [
     "This forecast is experimental.",
     "It is not an official advisory.",
     "None of the levels means the water is safe.",
-    "It estimates the chance that a county test fails; it does not predict illness."
+    "It estimates the chance that a test at the creek mouth fails; it does not predict illness."
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-16T02:05:43Z",
-  "rule_version": "0.1",
+  "generated_at": "2026-12-16T02:42:52Z",
+  "rule_version": "0.2",
   "note": "County results come first from the county's own weekly results files, about two days after the sample, and are marked provisional; the state's public database has them weeks later, and its number is used once it does. These are past results, not current conditions. For current postings see the county's beach page.",
   "county_beach_advisories": "https://www.smchealth.org/beaches",
   "results": [
@@ -159,7 +159,7 @@
       "date": "2026-12-11",
       "result_mpn": 1236,
       "unit": "MPN per 100 mL",
-      "standard_mpn": 110,
+      "standard_mpn": 104,
       "compared_to_standard": "over",
       "days_old": 4,
       "source_url": "https://bwtf.surfrider.org/",
@@ -172,6 +172,6 @@
     "This forecast is experimental.",
     "It is not an official advisory.",
     "None of the levels means the water is safe.",
-    "It estimates the chance that a county test fails; it does not predict illness."
+    "It estimates the chance that a test at the creek mouth fails; it does not predict illness."
   ]
 }
