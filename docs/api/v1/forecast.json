@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-15T08:57:37Z",
+  "generated_at": "2026-12-16T02:30:19Z",
   "rule_version": "0.1",
   "issue_date": "2026-12-15",
   "issued_at_utc": "2026-12-15T08:57:36Z",
@@ -9,12 +9,12 @@
     "This forecast is experimental.",
     "It is not an official advisory.",
     "None of the levels means the water is safe.",
-    "It estimates the chance that a county test fails; it does not predict illness."
+    "It estimates the chance that a test at the creek mouth fails; it does not predict illness."
   ],
   "push_reference": {
     "rain3_mm": 0.0,
-    "ground_idx": 32.325,
-    "tests": 243
+    "ground_idx": 32.369,
+    "tests": 448
   },
   "days": [
     {
@@ -61,18 +61,18 @@
           "size": "none"
         },
         "ground": {
-          "points": -18.3,
+          "points": -18.2,
           "direction": "down",
           "size": "clear"
         }
       },
       "ground_normal": {
-        "normal_idx": 51.244,
-        "pct_of_normal": 230.4,
+        "normal_idx": 53.547,
+        "pct_of_normal": 220.5,
         "compared_to_normal": "above",
-        "years": 28,
+        "years": 29,
         "normal_from": "1998-10-01",
-        "normal_to": "2026-12-12"
+        "normal_to": "2026-12-16"
       }
     },
     {
@@ -125,12 +125,12 @@
         }
       },
       "ground_normal": {
-        "normal_idx": 52.591,
-        "pct_of_normal": 221.6,
+        "normal_idx": 54.796,
+        "pct_of_normal": 212.7,
         "compared_to_normal": "above",
-        "years": 28,
+        "years": 29,
         "normal_from": "1998-10-01",
-        "normal_to": "2026-12-12"
+        "normal_to": "2026-12-16"
       }
     },
     {
@@ -188,7 +188,7 @@
         "compared_to_normal": "above",
         "years": 28,
         "normal_from": "1998-10-01",
-        "normal_to": "2026-12-12"
+        "normal_to": "2026-12-16"
       }
     },
     {
@@ -246,7 +246,7 @@
         "compared_to_normal": "above",
         "years": 28,
         "normal_from": "1998-10-01",
-        "normal_to": "2026-12-12"
+        "normal_to": "2026-12-16"
       }
     },
     {
@@ -304,7 +304,7 @@
         "compared_to_normal": "above",
         "years": 28,
         "normal_from": "1998-10-01",
-        "normal_to": "2026-12-12"
+        "normal_to": "2026-12-16"
       }
     },
     {
@@ -362,7 +362,7 @@
         "compared_to_normal": "above",
         "years": 28,
         "normal_from": "1998-10-01",
-        "normal_to": "2026-12-12"
+        "normal_to": "2026-12-16"
       }
     },
     {
@@ -420,7 +420,7 @@
         "compared_to_normal": "above",
         "years": 28,
         "normal_from": "1998-10-01",
-        "normal_to": "2026-12-12"
+        "normal_to": "2026-12-16"
       }
     }
   ]
