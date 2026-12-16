@@ -1,10 +1,222 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-19T19:29:07Z",
+  "generated_at": "2026-12-16T02:05:43Z",
   "rule_version": "0.1",
-  "note": "No county results have arrived yet for a forecast date.",
-  "tests": [],
-  "summary": [],
+  "note": "Each county test that had a forecast logged for it. A result marked provisional comes from the county's weekly results file and is replaced by the state's copy when that arrives. The stated shares come from the 2022-2026 record; with few tests, the shares here will swing a lot.",
+  "tests": [
+    {
+      "date": "2026-11-23",
+      "result_mpn": 364,
+      "compared_to_standard": "over",
+      "far_over": true,
+      "forecasts": {
+        "lead0": {
+          "level": "high",
+          "level_key": "high",
+          "chance": 0.718
+        },
+        "lead1": {
+          "level": "high",
+          "level_key": "high",
+          "chance": 0.716
+        },
+        "lead3": {
+          "level": "usual",
+          "level_key": "usual",
+          "chance": 0.683
+        }
+      },
+      "rain_assumed_mm": 5.2,
+      "rain_recorded_mm": 5.2,
+      "level_with_recorded_rain": "high",
+      "level_key_with_recorded_rain": "high",
+      "gauge_72h_inches": 0.46,
+      "gauge_name": "Pacifica 1.9 S",
+      "provisional": true
+    },
+    {
+      "date": "2026-11-30",
+      "result_mpn": 1050,
+      "compared_to_standard": "over",
+      "far_over": true,
+      "forecasts": {
+        "lead0": {
+          "level": "high",
+          "level_key": "high",
+          "chance": 0.796
+        },
+        "lead1": {
+          "level": "very high",
+          "level_key": "very_high",
+          "chance": 0.904
+        },
+        "lead3": {
+          "level": "high",
+          "level_key": "high",
+          "chance": 0.791
+        }
+      },
+      "rain_assumed_mm": 13.5,
+      "rain_recorded_mm": 19.8,
+      "level_with_recorded_rain": "high",
+      "level_key_with_recorded_rain": "high",
+      "gauge_72h_inches": 0.79,
+      "gauge_name": "Pacifica 0.3 W",
+      "provisional": true
+    },
+    {
+      "date": "2026-12-07",
+      "result_mpn": 173,
+      "compared_to_standard": "over",
+      "far_over": false,
+      "forecasts": {
+        "lead0": {
+          "level": "lower than usual",
+          "level_key": "lower",
+          "chance": 0.312
+        },
+        "lead1": {
+          "level": "lower than usual",
+          "level_key": "lower",
+          "chance": 0.312
+        },
+        "lead3": {
+          "level": "lower than usual",
+          "level_key": "lower",
+          "chance": 0.312
+        }
+      },
+      "rain_assumed_mm": 0.0,
+      "rain_recorded_mm": 0.0,
+      "level_with_recorded_rain": "lower than usual",
+      "level_key_with_recorded_rain": "lower",
+      "gauge_72h_inches": null,
+      "gauge_name": null,
+      "provisional": true
+    }
+  ],
+  "summary": [
+    {
+      "lead_days": 0,
+      "level": "lower than usual",
+      "level_key": "lower",
+      "tests": 1,
+      "over": 1,
+      "over_share": 1.0,
+      "stated_fail_share": 0.365,
+      "stated_tests": 74
+    },
+    {
+      "lead_days": 0,
+      "level": "usual",
+      "level_key": "usual",
+      "tests": 0,
+      "over": 0,
+      "over_share": null,
+      "stated_fail_share": 0.625,
+      "stated_tests": 64
+    },
+    {
+      "lead_days": 0,
+      "level": "high",
+      "level_key": "high",
+      "tests": 2,
+      "over": 2,
+      "over_share": 1.0,
+      "stated_fail_share": 0.757,
+      "stated_tests": 74
+    },
+    {
+      "lead_days": 0,
+      "level": "very high",
+      "level_key": "very_high",
+      "tests": 0,
+      "over": 0,
+      "over_share": null,
+      "stated_fail_share": 0.871,
+      "stated_tests": 31
+    },
+    {
+      "lead_days": 1,
+      "level": "lower than usual",
+      "level_key": "lower",
+      "tests": 1,
+      "over": 1,
+      "over_share": 1.0,
+      "stated_fail_share": 0.365,
+      "stated_tests": 74
+    },
+    {
+      "lead_days": 1,
+      "level": "usual",
+      "level_key": "usual",
+      "tests": 0,
+      "over": 0,
+      "over_share": null,
+      "stated_fail_share": 0.625,
+      "stated_tests": 64
+    },
+    {
+      "lead_days": 1,
+      "level": "high",
+      "level_key": "high",
+      "tests": 1,
+      "over": 1,
+      "over_share": 1.0,
+      "stated_fail_share": 0.757,
+      "stated_tests": 74
+    },
+    {
+      "lead_days": 1,
+      "level": "very high",
+      "level_key": "very_high",
+      "tests": 1,
+      "over": 1,
+      "over_share": 1.0,
+      "stated_fail_share": 0.871,
+      "stated_tests": 31
+    },
+    {
+      "lead_days": 3,
+      "level": "lower than usual",
+      "level_key": "lower",
+      "tests": 1,
+      "over": 1,
+      "over_share": 1.0,
+      "stated_fail_share": 0.365,
+      "stated_tests": 74
+    },
+    {
+      "lead_days": 3,
+      "level": "usual",
+      "level_key": "usual",
+      "tests": 1,
+      "over": 1,
+      "over_share": 1.0,
+      "stated_fail_share": 0.625,
+      "stated_tests": 64
+    },
+    {
+      "lead_days": 3,
+      "level": "high",
+      "level_key": "high",
+      "tests": 1,
+      "over": 1,
+      "over_share": 1.0,
+      "stated_fail_share": 0.757,
+      "stated_tests": 74
+    },
+    {
+      "lead_days": 3,
+      "level": "very high",
+      "level_key": "very_high",
+      "tests": 0,
+      "over": 0,
+      "over_share": null,
+      "stated_fail_share": 0.871,
+      "stated_tests": 31
+    }
+  ],
   "caveats": [
     "This forecast is experimental.",
     "It is not an official advisory.",
