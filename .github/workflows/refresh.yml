@@ -67,6 +67,17 @@ jobs:
       # ---- Open-data export. These steps run AFTER the page update above has
       # been committed and pushed, so a failure here cannot undo or block it;
       # it only turns this run red so someone looks.
+      # The county's own weekly results tables (PDFs in its public Google Drive
+      # folder), posted about two days after each Monday's sampling, weeks
+      # before the state's copy. About 40 small files (3 MB) are downloaded each
+      # run. A failure here must not stop the scoring from the state's copy, so
+      # the step carries on and the last step of this job turns the run red.
+      - name: Read the county's weekly results tables
+        id: county
+        if: steps.gate.outputs.present == 'true'
+        continue-on-error: true
+        run: python pipeline/fetch_county_weekly.py --check
+
       - name: Score the forecast log and export the open data
         if: steps.gate.outputs.present == 'true'
         run: |
@@ -100,3 +111,11 @@ jobs:
               --notes "The full open database, rebuilt every week. What is in it and how to use it: open-data/README.md in the repository."
           fi
           gh release upload open-data open-data/build/pacifica-open.sqlite --clobber
+
+      - name: Say so if the county's tables could not be read
+        if: steps.gate.outputs.present == 'true' && steps.county.outcome == 'failure'
+        run: |
+          echo "The county's weekly results tables could not be read (see the step"
+          echo "'Read the county's weekly results tables'). This week's scores and"
+          echo "results come from the state's copy only."
+          exit 1
