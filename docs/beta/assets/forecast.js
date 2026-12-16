@@ -232,7 +232,7 @@
       var sr = SERIES[r.series];
       $("ref-num").textContent = commas(r.result_mpn);
       $("ref-times").textContent = r.result_mpn > LIMIT ? Math.round(r.result_mpn / LIMIT) + " times the limit of " + LIMIT : "";
-      $("ref-sub").textContent = sr.place + ", " + sr.by + ", " + longDate(r.date) + ": " +
+      $("ref-sub").textContent = sr.place + ", " + sr.by + ", " + longDate(r.date) + (r.provisional ? " (provisional)" : "") + ": " +
         agoText(r.date, today) + ". Shown as a reference while a test is under a week old.";
       show("t-ref", true);
     }
@@ -434,7 +434,7 @@
   function resultRow(r) {
     var s = SERIES[r.series], row = el("div", "res"), left = el("div", "colx");
     left.appendChild(el("div", "fb7", s.place));
-    left.appendChild(el("div", "t14m", s.by + " · " + longDate(r.date)));
+    left.appendChild(el("div", "t14m", s.by + " · " + longDate(r.date) + (r.provisional ? " · provisional" : "")));
     var right = el("div", "resright");
     right.appendChild(el("div", "resnum", commas(r.result_mpn)));
     var over = r.compared_to_standard === "over";
@@ -459,8 +459,11 @@
         grid.appendChild(c);
       });
       grid.style.gridTemplateColumns = "repeat(" + lm.recent.length + ", minmax(0, 1fr))";
+      var firstProv = lm.recent.filter(function (t) { return t.provisional; })[0];
       $("last8-cap").textContent = shortDate(lm.recent[0].date) + " to " + shortDate(lm.recent[lm.recent.length - 1].date) +
-        ", the latest in the state's public database. Red failed the health standard of " + LIMIT + ".";
+        ", the latest county tests. " + (firstProv ? "Results from " + shortDate(firstProv.date) +
+        " on come from the county's weekly tables and are provisional until the state's database has them. " : "") +
+        "Red failed the health standard of " + LIMIT + ".";
       show("last8", true);
     }
   }
@@ -503,24 +506,18 @@
   function renderTrack(tr) {
     var tests = (tr.tests || []).filter(function (t) { return t.forecasts && t.forecasts.lead0; });
     if (!tests.length) return; // nothing scored yet: the board's empty state is the card as it stands
-    var right = 0;
-    tests.forEach(function (t) { if ((t.forecasts.lead0.chance >= 0.5) === (t.compared_to_standard === "over")) right++; });
-    $("tr-head").textContent = right + " of " + tests.length + " calls right";
-    show("tr-head", true); show("tr-link", true);
-    var sec = $("record"); sec.textContent = "";
-    sec.appendChild(el("h2", null, "Every forecast, and what the test found"));
-    var list = el("div", "col12");
-    tests.forEach(function (t) {
-      var row = el("div", "res"), left = el("div", "colx");
-      left.appendChild(el("div", "fb7", longDate(t.date)));
-      var lvn = LV[t.forecasts.lead0.level_key];
-      left.appendChild(el("div", "t14m", lvn ? lvn.word : String(t.forecasts.lead0.level)));
-      var rt = el("div", "resright"), over = t.compared_to_standard === "over";
-      rt.appendChild(el("div", "resnum", commas(t.result_mpn)));
-      rt.appendChild(el("div", "pf " + (over ? "fail" : "pass"), over ? "Fail" : "Pass"));
-      row.appendChild(left); row.appendChild(rt); list.appendChild(row);
+    // plain counts by level: the forecast gives a chance, not a yes-or-no call, so nothing is scored "right"
+    $("tr-head").textContent = tests.length + (tests.length === 1 ? " test so far" : " tests so far");
+    show("tr-head", true);
+    var lines = [];
+    ["very_high", "high", "usual", "lower"].forEach(function (k) {
+      var g = tests.filter(function (t) { return t.forecasts.lead0.level_key === k; });
+      if (!g.length) return;
+      var failed = g.filter(function (t) { return t.compared_to_standard === "over"; }).length;
+      lines.push("Forecast " + LV[k].word.toLowerCase() + ": " + g.length + (g.length === 1 ? " test, " : " tests, ") + failed + " failed.");
     });
-    sec.appendChild(list); sec.hidden = false;
+    $("tr-counts").textContent = lines.join(" ");
+    show("tr-counts", true);
   }
 
   // survey figures, as on the Learn page: if the file fails, the figures in the HTML stay

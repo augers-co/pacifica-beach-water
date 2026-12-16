@@ -34,6 +34,12 @@
   const num = v => typeof v === "number" && isFinite(v);
   const mk = (tag, cls, text) => { const e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; };
   function chip(key, name){ const c = LVL[key] || ["#f5f6f7", INK], e = mk("span", "lvl", name); e.style.background = c[0]; e.style.color = c[1]; return e; }
+  // arriving at #track: the page grows while the record loads, so hold the section in place until it settles or the reader moves
+  if(location.hash === "#track"){
+    const ro = new ResizeObserver(() => $("track").scrollIntoView({block:"start"})), stop = () => ro.disconnect();
+    ro.observe(document.body); setTimeout(stop, 6000);
+    ["touchstart", "wheel", "pointerdown", "keydown"].forEach(k => addEventListener(k, stop, {once:true, passive:true}));
+  }
   fetch("../../api/v1/track_record.json").then(r => r.ok ? r.json() : null).then(tr => {
     const today = pacificToday();
     const tests = (tr && Array.isArray(tr.tests) ? tr.tests : []).filter(t => {
@@ -46,7 +52,8 @@
     tests.forEach(t => {
       const d = new Date(utc(t.date)), f = t.forecasts.lead0, card = mk("div", "card line tight");
       const res = t.far_over ? "far over" : t.result_mpn > 104 ? "failed" : "under 104";
-      card.appendChild(mk("div", "cardtitle", `${DOW[d.getUTCDay()]} ${MON[d.getUTCMonth()]} ${d.getUTCDate()} \u00b7 county test: ${Math.round(t.result_mpn).toLocaleString("en-US")} per 100 mL, ${res}`));
+      card.appendChild(mk("div", "cardtitle", `${DOW[d.getUTCDay()]} ${MON[d.getUTCMonth()]} ${d.getUTCDate()} \u00b7 county test: ${Math.round(t.result_mpn).toLocaleString("en-US")} per 100 mL, ${res}${t.provisional ? " (provisional)" : ""}`));
+      if(t.provisional) $("tr-prov").hidden = false;
       const l1 = mk("div"); l1.appendChild(document.createTextNode("Forecast that morning: "));
       l1.appendChild(chip(f.level_key, WORD[f.level_key] || String(f.level)));
       l1.appendChild(document.createTextNode(` (${Math.round(f.chance * 100)}% chance of failing)`)); card.appendChild(l1);
@@ -186,7 +193,7 @@
       const fr = (mapHidden ? document.querySelector(".daterow") : $("ex-mapframe")).getBoundingClientRect();
       const room = innerHeight - Math.max(fr.bottom, 0) - 8;          // keep the map in view above the panel when there is room
       detail.style.setProperty("--sheetH", Math.round(room >= 260 ? room : innerHeight * 0.56) + "px");
-      if(!detail.classList.contains("open")){ detail.classList.add("open"); $("ex-dclose").focus({preventScroll:true}); }
+      if(!detail.classList.contains("open")){ detail.classList.add("used", "open"); $("ex-dclose").focus({preventScroll:true}); }
     }
     $("ex-dclose").onclick = () => { detail.classList.remove("open"); B.setPinned(false); };
 

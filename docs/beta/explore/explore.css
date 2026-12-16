@@ -203,7 +203,9 @@ section{display:flex; flex-direction:column; gap:12px;}
 .ex-phone .lanechips button{flex:0 0 auto;}
 .ex-phone .detail{position:fixed; left:0; right:0; bottom:0; top:auto; z-index:80; margin:0; display:block; border:none; border-radius:16px 16px 0 0;
   box-shadow:0 -8px 28px rgba(0,0,0,.22); padding:0 0 16px; min-height:0; max-height:var(--sheetH,56vh); overflow-y:auto; overscroll-behavior:contain;
-  transform:translateY(105%); visibility:hidden; transition:transform .22s ease, visibility 0s linear .22s;}
+  transform:translateY(105%); visibility:hidden;}
+/* the closing slide only once it has been opened, so the panel does not flash as the page loads */
+.ex-phone .detail.used{transition:transform .22s ease, visibility 0s linear .22s;}
 .ex-phone .detail.open{transform:none; visibility:visible; transition:transform .22s ease;}
 .ex-phone .detail .sheethead{display:flex; position:sticky; top:0; background:#fff; z-index:1;}
 .ex-phone .detail .dnav{margin:10px 0 6px 20px;}

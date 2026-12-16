@@ -4,7 +4,7 @@
 
 Creek and beach water quality at Linda Mar (Pacifica State Beach) in Pacifica, CA — San Pedro Creek, its outflow, and the surf zone it reaches.
 
-Built in support of the **Linda Mar Water Quality Coalition**, a grassroots alliance of Surfrider San Mateo County's Blue Water Task Force, Salted Roots, the San Pedro Creek Watershed Coalition, Cultivar Foundation, and the Pedro Point Surf Club. The Coalition runs weekly bacteria testing along San Pedro Creek (85% of creek samples over the past two years exceeded state fecal-bacteria standards, with DNA source-tracking pointing at human contamination from suspected sewer leaks) and is documenting community health impacts via the [Linda Mar Health Impacts Survey](https://survey.alchemer.com/s3/8923478/Linda-Mar-Health-Impacts-Survey) — earaches, eye/sinus infections, rashes, GI illness after water contact — to inform public agencies and elected officials.
+An independent project, inspired by the work of the **Linda Mar Water Quality Coalition** and not affiliated with it. The Coalition is a grassroots alliance of Surfrider San Mateo County's Blue Water Task Force, Salted Roots, the San Pedro Creek Watershed Coalition, Cultivar Foundation, and the Pedro Point Surf Club. It runs weekly bacteria testing along San Pedro Creek (85% of creek samples over the past two years exceeded state fecal-bacteria standards, with DNA source-tracking pointing at human contamination from suspected sewer leaks) and is documenting community health impacts via the [Linda Mar Health Impacts Survey](https://survey.alchemer.com/s3/8923478/Linda-Mar-Health-Impacts-Survey) — earaches, eye/sinus infections, rashes, GI illness after water contact — to inform public agencies and elected officials.
 
 ## Why
 
