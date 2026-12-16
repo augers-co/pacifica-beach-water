@@ -286,6 +286,11 @@ def build_page():
     for what, words in (("title", h1_md), ("draft line", draft_line)):
         if words not in about:
             print(f"NOTE: the paper's {what} is not on the About page; update it there: {words}", file=sys.stderr)
+    # The disclaimer must read the same on every page.
+    foot = re.search(r"<footer.*?</footer>", SHELL_BOTTOM, re.S).group(0)
+    for name in ("index.html", "data/index.html", "about/index.html"):
+        if foot not in (ROOT / "docs" / name).read_text(encoding="utf-8"):
+            print(f"NOTE: the disclaimer in docs/{name} differs from the one on the paper's page", file=sys.stderr)
 
 
 def print_pdf():

@@ -1,5 +1,8 @@
 /* Linda Mar forecast: the three pages (Forecast, Data, About). Loaded after base.css. */
 main{padding:8px 16px 24px;width:100%;max-width:680px;margin:0 auto;flex:1 0 auto}
+/* the disclaimer, in the same words on every page */
+.sitefoot{width:100%;max-width:680px;margin:0 auto;padding:0 20px 28px;font-size:13px;line-height:1.5;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+.sheet .sitefoot{display:none}
 /* ---- cards and text ---- */
 .stack{display:flex;flex-direction:column;gap:16px;min-width:0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
@@ -102,6 +105,8 @@ input.sl::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:v
 /* ---- full screen ---- */
 @media (min-width:960px){
   main{padding:24px 32px 40px;max-width:1280px}
+  .sitefoot{max-width:1280px;padding:0 32px 36px} .sitefoot>div{max-width:110ch}
+  .about .sitefoot{padding-left:292px} .data .sitefoot{max-width:1600px}
   .two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;align-items:start}
   .stack{gap:20px}
   .wide-only{display:block} .wide-in{display:inline} .phone-only{display:none!important}
