@@ -19,7 +19,7 @@ each file as `caveats`):
 - It estimates the chance that a county test fails; it does not predict illness.
 
 For official postings, link to the county's beach page:
-https://www.smchealth.org/beaches
+https://smchealth.org/division/divisions/environmental-health-services/permits-business-services/water-protection-and-land-use/beach-creek-monitoring-program/
 
 ## The promise
 
@@ -67,6 +67,7 @@ runs, so a missed day can leave `stale: false` in an old file.
 | `days[].push.rain3`, `days[].push.ground` | How much each of the rule's two inputs moves that day's `chance`, compared with the same day if that one input were at its median in the 448 tests the rule was fitted on (the other input unchanged). `points`: the difference in percentage points (positive means the input raises the chance). `direction`: `up`, `down` or `none`. `size`: `none` (under 2 points), `a_little` (2 to under 10) or `clear` (10 or more). This describes the rule's arithmetic only; it does not say what causes a failed test. |
 | `days[].ground_normal` | That day's `ground_idx` beside its normal for the date, or `null`. `normal_idx`: the average ground index on the same day of the water year (October 1 is day 1, counted as in `pipeline/features.py`) across every year in `open-data/daily_rain_and_ground.csv` from `normal_from` to `normal_to` (the first months of 1998 are left out because the index starts from zero there). `years`: how many years went into the average. `pct_of_normal`: `ground_idx` as a per cent of `normal_idx`. `compared_to_normal`: `below` (under 70%), `near` (70% to 130%) or `above` (over 130%); the same cut-offs the project uses for dry and wet winters (`docs/inferences.md`, section 11). |
 | `push_reference` | The medians used by `push`: `rain3_mm` and `ground_idx` among the `tests` the rule was fitted on (`open-data/rule_v0_1_worked.csv`). |
+| `issued_so_far[]` | Added 16 Dec 2026. Every same-day forecast in the log, oldest first, starting on 19 November 2026: `date`, `level_key`, `level` and `chance` as issued, and the `rule_version` that issued it. |
 
 ### `conditions.json` (daily)
 
@@ -93,6 +94,7 @@ the log (`forecast.json`).
 | `rain_30d.from`, `rain_30d.to`, `rain_30d.total_mm` | Rain on `as_of` and the 29 days before, mm. |
 | `rain_30d.forecast_mm` | The part of `total_mm` that is forecast rather than measured. |
 | `rain_30d.storms[]` | The storms in that window. A rain event is a run of days with 1 mm or more each, and it counts as a storm when at least one of its days inside the window had 5 mm or more (the two thresholds in `pipeline/features.py`). `start`, `end` (an event may start before the window; `end` is at most `as_of`), `total_mm`, `wettest_day_mm`, `includes_forecast`. |
+| `year` | Added 16 Dec 2026. Daily rain (`rain_mm`) and ground index (`ground_idx`) for the 365 days before `today` and the 6 after it, as two lists in date order running from `from` to `to`. The days after `today` are forecast. |
 | `water_temp_trend` | `rising`, `falling` or `steady`: the estimate 3 days after `as_of` against the estimate on `as_of`; `steady` when they are less than 0.5 degrees C apart. |
 | `flow_trend` | `peak` (flow on `as_of` is at least that of the day before and the day after), `rising` (the day after is higher) or `falling`. |
 | `gauge` | Measured rain from two CoCoRaHS volunteer gauges (Pacifica 0.3 W, about 2 miles north of the creek, and Pacifica 1.9 S, in the Linda Mar valley), fetched from NOAA ACIS in the same run, or `null` when that fetch fails. `stations[]` holds `sid`, `name` and `daily[]`, the last 7 dates as `date` and `inches`. A trace is 0; a missing report or a multi-day accumulation is `null`. Each report covers the 24 hours to about 7am on its date. `source` and `source_url` name the service. Each station also has `kind` (`volunteer` or `automated`), `operator` and `note`. Three automated gauges are listed after the volunteer ones: Pilarcitos Dam (`PLD`, San Francisco Public Utilities Commission, from the California Data Exchange Center), San Bruno Mountain (`41200`, OneShoreline, the San Mateo County flood district, from its public storm-tracker feed) and SFO airport (`23234`, National Weather Service, from NOAA ACIS). Their `daily[]` are calendar-day totals, and a day with no reading is `null`. |
@@ -138,6 +140,8 @@ used from then on. These are past results, not current conditions.
 | `results[].result_mpn` | The result, MPN per 100 mL (highest of the day). |
 | `results[].standard_mpn` | The single-sample standard the page uses for that series. |
 | `results[].compared_to_standard` | `over` or `under` (`under` means not over: at or below the standard). |
+| `results[].mean_30d`, `results[].mean_30d_limit` | Added 16 Dec 2026, on the county's series. The 30-day geometric mean in the county's weekly table for that sample, or `null` where the county gives none, and the limit for it (enterococcus 35, E. coli 200). The limit is `null` for the creek: the county's 30-day limits are for beaches. |
+| `results[].posted` | Added 16 Dec 2026, on the county's series. True where the county highlighted this bacteria's value in its weekly table, its mark for a site posted that week; `null` where no weekly table covers the sample. |
 | `results[].days_old` | Days from the sample date to the day the file was written. |
 
 The Surfrider series is only the latest enterococcus result at Surfrider's
@@ -147,6 +151,18 @@ judged by the ocean limit of 104, as in the paper (Section 2.1). Until 15 Decemb
 redistributed here: for the data, go to https://bwtf.surfrider.org/. Nothing
 from the Linda Mar Water Quality Coalition's own results is in these files; see
 https://www.lindamarwaterquality.org/test-results.
+
+### `county_weekly.json` (weekly, added 16 Dec 2026)
+
+Every row of the county's own weekly results tables for Linda Mar, which start
+in April 2026, for three places: `lm5` (the ocean at the creek mouth), `lm7`
+(the ocean at the pump station) and `creek` (San Pedro Creek).
+
+| Field | Meaning |
+|---|---|
+| `limits` | The limits printed in the county's tables: `ent` 104 and `ecoli` 400 for one sample, `ent_gm` 35 and `ecoli_gm` 200 for the 30-day mean. The 30-day limits do not apply to the creek. |
+| `places[].key`, `places[].name` | The place. |
+| `places[].rows[]` | One per sampling day, oldest first: `date`; `ent` and `ecoli`, MPN per 100 mL; `ent_gm` and `ecoli_gm`, the 30-day geometric means where the county gives one; `posted`, true where the county highlighted a value in that row. `null` where the table is blank. |
 
 ### `track_record.json` (weekly)
 

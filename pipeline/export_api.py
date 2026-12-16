@@ -76,7 +76,8 @@ SCHEMA = 1
 TZ_NAME = "America/Los_Angeles"
 BASE_URL = "https://augers-co.github.io/pacifica-beach-water/api/v1/"
 REPO_URL = "https://github.com/augers-co/pacifica-beach-water"
-COUNTY_ADVISORIES = "https://www.smchealth.org/beaches"
+COUNTY_ADVISORIES = ("https://smchealth.org/division/divisions/environmental-health-services/"
+                     "permits-business-services/water-protection-and-land-use/beach-creek-monitoring-program/")
 
 CAVEATS = [
     "This forecast is experimental.",
@@ -106,6 +107,7 @@ RECENT_COUNTY_TESTS = 8
 
 # Definitions used by the new fields (see docs/api/README.md).
 HISTORY_BEFORE, HISTORY_AFTER = 13, 6      # conditions.json: 13 days before today .. 6 after
+YEAR_DAYS = 365                            # conditions.json "year": this many days before today
 RAIN30_DAYS = 30                           # today and the 29 days before
 RAIN_DAY_MM, STORM_DAY_MM = 1.0, 5.0       # pipeline/features.py: an event is a run of days
                                            # with >= 1 mm; a storm day has >= 5 mm
@@ -247,6 +249,18 @@ def ground_vs_normal(day, g, normals):
             "years": m[1], "normal_from": first, "normal_to": last}
 
 
+def issued_so_far(rows):
+    """The forecast issued on the morning of each day since the log began (lead 0): what a page
+    needs to say "the forecast that morning". Each keeps the chance and version it was issued with."""
+    out = {}
+    for r in rows:
+        if r["lead_days"] == "0":
+            out.setdefault(r["target_date"], {
+                "date": r["target_date"], "level_key": lm.key_of(r["level"]), "level": r["level"],
+                "chance": round(float(r["chance"]), 3), "rule_version": r["rule_version"]})
+    return [out[d] for d in sorted(out)]
+
+
 def forecast_file(today, now):
     with open(LOG, encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
@@ -293,7 +307,8 @@ def forecast_file(today, now):
             "stale": issue != today.isoformat(),
             "caveats": CAVEATS,
             "push_reference": {"rain3_mm": round(ref[0], 2), "ground_idx": round(ref[1], 3), "tests": ref[2]},
-            "days": days}
+            "days": days,
+            "issued_so_far": issued_so_far(rows)}
 
 
 GAUGES = [("US1CASM0001", "Pacifica 0.3 W"), ("US1CASM0033", "Pacifica 1.9 S")]
@@ -500,6 +515,14 @@ def conditions_file(today, now):
                "wettest_day_mm": round(e["peak"], 2), "includes_forecast": e["fc"]}
               for e in storms if e.get("storm_in_window")]
 
+    # a year of daily rain and ground index up to the last forecast day, as plain lists
+    year_from = today - pd.Timedelta(days=YEAR_DAYS).to_pytimedelta()
+    yr = [d for d in days if year_from <= d <= last]
+    if [(d - yr[0]).days for d in yr] != list(range(len(yr))):
+        raise fl.LogError("the daily rain has a gap in the last year")
+    year = {"from": yr[0].isoformat(), "to": yr[-1].isoformat(), "today": today.isoformat(),
+            "rain_mm": [round(rain[d], 1) for d in yr], "ground_idx": [round(ground[d], 1) for d in yr]}
+
     t0 = water_t(today)
     tn = water_t(today + pd.Timedelta(days=TEMP_TREND_DAYS).to_pytimedelta())
     trend = None
@@ -521,6 +544,7 @@ def conditions_file(today, now):
                          "total_mm": round(sum(rain[d] for d in win), 2),
                          "forecast_mm": round(sum(rain[d] for d in win if src[d] == "forecast"), 2),
                          "storms": storms},
+            "year": year,
             "water_temp_trend": trend,
             "flow_trend": flow_trend,
             "gauge": gauge_block(today),
@@ -566,7 +590,11 @@ def meta_file(now):
                  "holds": "The most recent county test result for each county series the project's page shows, "
                           "the last eight county ocean tests, and the latest Surfrider result at the creek mouth."},
                 {"name": "track_record.json", "updated": "weekly",
-                 "holds": "Each county test that had a forecast logged for it, the forecasts, and a summary by level."},
+                 "holds": "Each county test that had a forecast logged for it, the forecasts, and a summary by level. "
+                          "Surfrider's tests with a logged forecast are in a list of their own."},
+                {"name": "county_weekly.json", "updated": "weekly",
+                 "holds": "The Linda Mar rows of the county's own weekly tables since April 2026: the creek mouth, "
+                          "the pump station and the creek, with 30-day averages and posting marks."},
             ],
             "links": {"repository": REPO_URL,
                       "open_data_guide": REPO_URL + "/tree/main/open-data",
@@ -591,6 +619,58 @@ def weekly_series(con, key):
         return pd.DataFrame({"date": pd.Series(dtype="datetime64[ns]"), "v": pd.Series(dtype=float)})
     df["date"] = pd.to_datetime(df.sample_date).dt.normalize()
     return df.groupby("date", as_index=False).v.max()
+
+
+# The limits printed in the county's own tables. Its E. coli limit for one sample (400) is not the
+# 320 used elsewhere in this project, which is the level in the state's freshwater objective.
+COUNTY_LIMITS = {"ent": 104, "ecoli": 400, "ent_gm": 35, "ecoli_gm": 200}
+GM_LIMIT = {"ent": COUNTY_LIMITS["ent_gm"], "ecoli": COUNTY_LIMITS["ecoli_gm"]}
+GM_COL = {"ent": "ent_gm", "ecoli": "ecoli_gm"}
+
+
+def weekly_marks(con, key):
+    """{date: (30-day average or None, posted)} for one series, from the county's weekly tables.
+    "Posted" means the county highlighted a value in that site's row: the values that put the site
+    on its posted list that week."""
+    like, col = WEEKLY[key]
+    try:
+        df = pd.read_sql(f"SELECT sample_date, {GM_COL[col]} AS gm, {col}_posted AS p, {GM_COL[col]}_posted AS gp "
+                         "FROM county_weekly WHERE site LIKE ?", con, params=[like])
+    except Exception:  # the table is absent if its fetch failed
+        return {}
+    return {str(r.sample_date)[:10]: (None if pd.isna(r.gm) else float(r.gm), bool(r.p or r.gp))
+            for r in df.itertuples()}
+
+
+def county_weekly_file(con, now):
+    """Every Linda Mar row of the county's own weekly tables: the creek mouth (#5), the pump
+    station (#7) and San Pedro Creek, with the 30-day averages and the posting marks."""
+    try:
+        df = pd.read_sql("SELECT * FROM county_weekly", con)
+    except Exception as e:
+        print(f"note: no county weekly results ({e}); county_weekly.json left as it is", file=sys.stderr)
+        return None
+
+    def num(v):
+        return None if pd.isna(v) else (int(v) if float(v).is_integer() else round(float(v), 1))
+    places = []
+    for key, name, like in (("lm5", "Ocean at the creek mouth (county station LM5)", "Linda Mar #5"),
+                            ("lm7", "Ocean at the pump station (county station LM7)", "Linda Mar #7"),
+                            ("creek", "San Pedro Creek (county creek station)", "San Pedro Creek")):
+        g = df[df.site.str.startswith(like)].sort_values("sample_date")
+        places.append({"key": key, "name": name, "rows": [
+            {"date": str(r.sample_date)[:10], "ent": num(r.ent), "ecoli": num(r.ecoli),
+             "ent_gm": num(r.ent_gm), "ecoli_gm": num(r.ecoli_gm), "posted": bool(r.posted)}
+            for r in g.itertuples() if not (pd.isna(r.ent) and pd.isna(r.ecoli))]})
+    return {**header(lm.VERSION, now),
+            "note": "From the county's own weekly results tables, which start in April 2026. Counts are MPN per "
+                    "100 mL. ent_gm and ecoli_gm are the 30-day geometric means where the county reports one. "
+                    "posted is true where the county highlighted a value in that row, its mark for a site "
+                    "posted that week. limits are those printed in the county's tables; the 30-day limits "
+                    "do not apply to creeks. Provisional until the state's database has the same day.",
+            "source_url": COUNTY_WEEKLY_SOURCE,
+            "limits": COUNTY_LIMITS,
+            "places": places, "caveats": CAVEATS}
 
 
 def latest_results_file(con, today, now):
@@ -626,6 +706,10 @@ def latest_results_file(con, today, now):
                "source_url": COUNTY_WEEKLY_SOURCE if weekly else COUNTY_SOURCE,
                "as_of": today.isoformat(),
                "source": last.src, "provisional": bool(weekly)}
+        gm, posted = weekly_marks(con, s["key"]).get(d.isoformat(), (None, None))
+        row.update({"mean_30d": None if gm is None else (int(gm) if gm.is_integer() else round(gm, 1)),
+                    "mean_30d_limit": None if s["key"].startswith("creek") else GM_LIMIT[WEEKLY[s["key"]][1]],
+                    "posted": posted})
         if s["key"] == "lm5_enterococcus":
             row["recent"] = [{"date": r.date.date().isoformat(),
                               "result_mpn": int(r.v) if float(r.v).is_integer() else round(float(r.v), 1),
@@ -686,7 +770,7 @@ def _track_extras(r, log_row, gauge):
 
 
 def track_record_file(now):
-    base = {**header(lm.VERSION, now)}
+    base = header(lm.VERSION, now)
     if not SCORED.exists():
         return {**base, "note": "No county results have arrived yet for a forecast date.",
                 "tests": [], "summary": [], "caveats": CAVEATS}
@@ -772,9 +856,12 @@ def main():
     con = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
     try:
         latest = latest_results_file(con, today, now)
+        weekly = county_weekly_file(con, now)
     finally:
         con.close()
     write("latest_results.json", latest, dry)
+    if weekly:
+        write("county_weekly.json", weekly, dry)
     write("track_record.json", track_record_file(now), dry)
     return 0
 

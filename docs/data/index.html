@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" data-docs="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Data · Linda Mar Experimental Water Quality Forecast</title>
+<meta name="description" content="Every public water test at Linda Mar since 2000, with the rain and how wet the ground was.">
+<meta name="theme-color" content="#F2F5F7">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/pages.css">
+</head>
+<body class="data own">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <div class="id"><span class="name"><a href="../">Linda Mar</a></span><span class="sub">Ocean at the mouth of San Pedro Creek, Pacifica</span></div>
+  <nav class="nav" aria-label="Sections">
+    <a href="../"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 15c3-3 6 3 9 0s6 3 9 0 M3 9c3-3 6 3 9 0s6 3 9 0"/></svg>Forecast</a>
+    <a href="../data/" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20V10 M10 20V4 M16 20v-7 M22 20H2"/></svg>Data</a>
+    <a href="../about/"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h7a3 3 0 0 1 3 3v12a3 3 0 0 0-3-3H4z M20 5h-3a3 3 0 0 0-3 3v12a3 3 0 0 1 3-3h3z"/></svg>About</a>
+  </nav>
+</header>
+<main id="main">
+<div class="pagehead"><h1>Explore the data</h1><p class="small">Every public test at Linda Mar, with the weather<span class="wide-in">. Start from a view, then switch things on and off.</span></p></div>
+<noscript><p class="msg">This page needs JavaScript to draw the chart.</p></noscript>
+<div class="scroller hs" id="views" role="group" aria-label="Views"><button type="button" class="pill" data-view="uses" aria-pressed="true">What the forecast uses</button><button type="button" class="pill" data-view="dry" aria-pressed="false">Failures without rain</button><button type="button" class="pill" data-view="creek" aria-pressed="false">Along the creek</button><button type="button" class="pill" data-view="pump" aria-pressed="false">Creek mouth and pump station</button><button type="button" class="pill" data-view="both" aria-pressed="false">Creek and ocean</button><button type="button" class="pill" data-view="eras" aria-pressed="false">Three eras</button></div>
+<div class="grid">
+<aside class="card" id="panel" aria-label="What to show"><div class="ptop"><h2>What to show</h2><button type="button" id="done">Done</button></div><p class="small wide-only">Grouped by who collected it.</p>
+<div class="picks"><div class="pick"><span>Bacteria</span><span class="two-way" id="seg-an" role="group" aria-label="Bacteria"></span></div><div class="pick"><span>Units</span><span class="two-way" id="seg-un" role="group" aria-label="Units"></span></div></div>
+<div id="groups"></div></aside>
+
+<section class="card" id="chartcard" aria-labelledby="v-name"><h2 id="v-name">What the forecast uses</h2><p class="away" id="v-text">Loading the record.</p>
+<button type="button" class="btn away" id="opensheet" aria-expanded="false" aria-controls="panel">What to show</button>
+<div class="scroller hs away" id="times" role="group" aria-label="How far back"><button type="button" class="btn" data-t="storm" aria-pressed="false"><span class="wide-in">Storm, day by day</span><span class="phone-in">Storm</span></button><button type="button" class="btn" data-t="3m" aria-pressed="false">3 months</button><button type="button" class="btn" data-t="1y" aria-pressed="false">1 year</button><button type="button" class="btn" data-t="5y" aria-pressed="false">5 years</button><button type="button" class="btn" data-t="all" aria-pressed="false"><span class="wide-in">All, since 2000</span><span class="phone-in">All</span></button><label class="vh" for="year">Jump to a year</label><select id="year"><option value="">Jump to a year</option></select></div>
+<div id="legend"></div>
+<div class="chart" id="chart" tabindex="0" role="slider" aria-label="Day on the chart. Left and right arrows move by a day, plus and minus zoom." aria-describedby="summary"><svg id="svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"></svg></div>
+<p class="vh" id="summary"></p>
+<div class="read" id="read-p"></div>
+<p class="small phone-only">Drag along the chart to move the line. Pinch to zoom.</p>
+<div id="stats"></div></section>
+
+<div class="side"><section class="card places" aria-labelledby="pl-h"><h2 id="pl-h">The places</h2>
+<div class="row-btns" id="maptabs" role="group" aria-label="Map view"><button type="button" class="btn" data-map="ocean" aria-pressed="true">Ocean sites</button><button type="button" class="btn" data-map="creek" aria-pressed="false">Creek and ocean</button></div>
+<div class="map"><img id="map-img" src="../assets/map-ocean.svg" width="320" height="220" alt="Street map of the south end of Linda Mar beach, where San Pedro Creek meets the ocean"><svg id="map-svg" viewBox="0 0 320 220" aria-hidden="true"></svg><a class="osm" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></div>
+<p class="vh" id="map-say"></p>
+<div class="key"><span><i class="dot" style="background:#2B7BB9"></i>passed that day</span><span><i class="dot" style="background:#D1541B"></i><span id="key-f">failed</span></span><span><i class="dot" style="background:#C5D2DB"></i>not sampled</span></div>
+<div id="read-w"></div>
+<div class="slide"><p class="rd" id="sl-day"></p><input type="range" id="slider" min="0" max="1" value="0" aria-label="Day shown on the map"><div><span id="sl-a"></span><span id="sl-b"></span></div></div>
+<p class="small phone-only">Drag to move through the days. The line on the chart moves with it.</p><p class="small wide-only follow">The map and this reading follow the pointer as it moves along the chart.</p>
+<ol id="places"></ol><p class="tiny" id="places-note" hidden>Share of enterococcus tests over 104 since July 2024. 104 is the limit for the ocean.</p></section></div>
+
+<section class="card" aria-labelledby="la-h"><h2 id="la-h">Latest results</h2><p class="small">The last three months of ocean tests, newest first. Scroll for older ones.</p>
+<div class="row-btns" id="who-f" role="group" aria-label="Tested by"><button type="button" class="btn" data-who="all" aria-pressed="true">All</button><button type="button" class="btn" data-who="county" aria-pressed="false">San Mateo County</button><button type="button" class="btn" data-who="surf" aria-pressed="false">Surfrider</button></div>
+<div class="tbl" tabindex="0" role="region" aria-labelledby="la-h"><table><thead><tr><th scope="col">Date</th><th scope="col">Place<span class="phone-in">, tested by</span></th><th scope="col" class="wide-cell">Tested by</th><th scope="col" class="num">Count</th><th scope="col" class="num">Result</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="small">For older results, use the chart above. The county's results and the rain record can be downloaded <a class="ext" href="https://github.com/augers-co/pacifica-beach-water/tree/main/open-data">here<span class="out" aria-hidden="true">&nbsp;↗</span><span class="vh"> (opens another site)</span></a>. Surfrider and the Coalition publish their own results, and this site links to them.</p></section>
+
+<section class="card" aria-labelledby="wh-h"><h2 id="wh-h">Where the data comes from</h2><div class="srcs">
+<div><a class="ext" href="https://smchealth.org/division/divisions/environmental-health-services/permits-business-services/water-protection-and-land-use/beach-creek-monitoring-program/">San Mateo County<span class="out" aria-hidden="true">&nbsp;↗</span><span class="vh"> (opens another site)</span></a><span class="small">Tests the ocean at the creek mouth and at the pump station, and the creek itself, each Monday. The county's page has a map of its test sites, with links to its folders of results.</span></div>
+<div><a class="ext" href="https://bwtf.surfrider.org/">Surfrider<span class="out" aria-hidden="true">&nbsp;↗</span><span class="vh"> (opens another site)</span></a><span class="small">Volunteers test the ocean at the creek mouth. Their record here starts in 2013.</span></div>
+<div><a class="ext" href="https://www.lindamarwaterquality.org/test-results">Linda Mar Water Quality Coalition<span class="out" aria-hidden="true">&nbsp;↗</span><span class="vh"> (opens another site)</span></a><span class="small">Tests four places along the creek, from Linda Mar Bridge down to the creek mouth, since July 2024.</span></div>
+<div><a class="ext" href="https://open-meteo.com/">Weather: Open-Meteo<span class="out" aria-hidden="true">&nbsp;↗</span><span class="vh"> (opens another site)</span></a><span class="small">Daily rain comes from Open-Meteo's public weather archive. The ground index is worked out from that rain.</span></div></div>
+<a class="more" href="../about/">Learn about this project</a></section>
+
+<section class="card" id="who"><h2>Who makes this possible</h2>
+<p>This site rests on tests that others collect and make public: San Mateo County, Surfrider's volunteers, and the Linda Mar Water Quality Coalition. This project did none of the sampling and does not speak for them.</p>
+<p><strong>Want to help improve the water at Linda Mar?</strong> The Coalition and its partners are working on it, and they welcome people who want to get involved.</p>
+<div class="links more"><a class="ext" href="https://www.lindamarwaterquality.org/">Linda Mar Water Quality Coalition<span class="out" aria-hidden="true">&nbsp;↗</span><span class="vh"> (opens another site)</span></a><a class="ext" href="https://smc.surfrider.org/">Surfrider San Mateo County<span class="out" aria-hidden="true">&nbsp;↗</span><span class="vh"> (opens another site)</span></a><a class="ext" href="https://smchealth.org/division/divisions/environmental-health-services/">San Mateo County Environmental Health<span class="out" aria-hidden="true">&nbsp;↗</span><span class="vh"> (opens another site)</span></a></div></section>
+</div>
+</main>
+<script src="../assets/common.js"></script>
+<script src="../assets/data-page.js"></script>
+</body>
+</html>

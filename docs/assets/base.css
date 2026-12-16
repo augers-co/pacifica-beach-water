@@ -1,0 +1,48 @@
+/* Linda Mar forecast: colours, type, header and navigation, shared by every page (Forecast, Data,
+   About and the Method page). Light mode only. Colours and sizes follow the approved mockups of
+   December 2026. */
+:root{
+  --ink:#10222E; --muted:#4D5E69; --line:#D5DDE3; --hair:#E6ECF0; --page:#F2F5F7; --card:#FFFFFF;
+  --navy:#17486F; --link:#1F5F8B; --rain:#8DB6D6; --pass:#2B7BB9; --fail:#D1541B; --none:#C5D2DB;
+  --hero-text:#D6E6F2; --hero-track:#5E8FB5; --soft:#E3EBF1;
+  --text:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --head:'Space Grotesk','Inter',system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:16px}
+body{margin:0;background:var(--page);color:var(--ink);font:400 15px/1.45 var(--text);min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3,p,ul{margin:0}
+h1,h2,.fig{font-family:var(--head)}
+strong{font-weight:600}
+a{color:var(--link)} a:hover{color:var(--ink)}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+[hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.skip{position:absolute;left:16px;top:-60px;background:#fff;padding:10px 14px;border-radius:10px;z-index:30}
+.skip:focus{top:12px}
+.out{white-space:nowrap}
+
+/* ---- header and navigation: tab bar on a phone, top-bar links on a full screen ---- */
+.top{padding:20px 20px 8px;display:flex;flex-direction:column;gap:2px}
+.top .name{display:block;font-family:var(--head);font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.top .name a{color:inherit;text-decoration:none}
+.top .sub{font-size:13px;color:var(--muted)}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.nav a{min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-decoration:none;color:var(--muted);font-size:12px;font-weight:500}
+.nav a[aria-current]{color:var(--navy);font-weight:600}
+.nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* Data and About carry their own title on a phone, as in the mockups */
+@media (max-width:959px){.own .top{padding:0}.own .top .id{display:none}.own main{padding-top:20px}}
+body{padding-bottom:calc(57px + env(safe-area-inset-bottom))}
+@media (min-width:960px){
+  body{padding-bottom:0}
+  .top{background:var(--card);border-bottom:1px solid var(--line);padding:0 32px;min-height:64px;flex-direction:row;align-items:center;gap:28px}
+  .top .name{font-size:20px} .top .id{display:flex;align-items:baseline;gap:5px;margin-right:auto;flex-wrap:wrap}
+  .nav{position:static;display:flex;gap:28px;border:0;padding:0;background:none}
+  .nav svg{display:none}
+  .nav a{display:block;min-height:0;padding:8px 2px;font-size:15px;font-weight:600;border-bottom:2px solid transparent}
+  .nav a[aria-current]{border-bottom-color:var(--navy)} .nav a:hover{color:var(--ink)}
+}

@@ -1,6 +1,6 @@
 # Pacifica Beach Water
 
-**▶ The live ledger: [What's polluting Pacifica State Beach?](https://augers-co.github.io/pacifica-beach-water/)** — every water test since 2000, day by day, alongside the conditions that raise and lower it. Every claim links to its raw source.
+**▶ The live site: [Linda Mar Experimental Water Quality Forecast](https://augers-co.github.io/pacifica-beach-water/)**. It has three pages: the daily [forecast](https://augers-co.github.io/pacifica-beach-water/), the [data](https://augers-co.github.io/pacifica-beach-water/data/) (every public water test since 2000, with the rain and how wet the ground was), and [about](https://augers-co.github.io/pacifica-beach-water/about/) (how the forecast works and how far to trust it).
 
 Creek and beach water quality at Linda Mar (Pacifica State Beach) in Pacifica, CA — San Pedro Creek, its outflow, and the surf zone it reaches.
 
@@ -14,7 +14,7 @@ Linda Mar Beach has some of the worst measured water quality in San Mateo County
 
 | Organization | What they test | Cadence | Where data lands |
 |---|---|---|---|
-| **San Mateo County Environmental Health** (with County Public Health Lab) | 43 sites countywide incl. Linda Mar #5 (at San Pedro Creek) and San Pedro Creek; total coliform, E. coli, enterococcus | Weekly (Monday sampling) | [smchealth.org/beaches](https://www.smchealth.org/beaches) — advisories map, email list, hotline (650) 599-1266 |
+| **San Mateo County Environmental Health** (with County Public Health Lab) | 43 sites countywide incl. Linda Mar #5 (at San Pedro Creek) and San Pedro Creek; total coliform, E. coli, enterococcus | Weekly (Monday sampling) | [San Mateo County beach and creek monitoring](https://smchealth.org/division/divisions/environmental-health-services/permits-business-services/water-protection-and-land-use/beach-creek-monitoring-program/) — advisories map, email list, hotline (650) 599-1266 |
 | **Surfrider San Mateo County — Blue Water Task Force** | Beach + creek bacteria at ~7 local sites, 12+ years of history | Weekly | [bwtf.surfrider.org](https://bwtf.surfrider.org/) |
 | **Linda Mar Water Quality Coalition** (Surfrider SMC, Salted Roots, San Pedro Creek Watershed Coalition, Cultivar Foundation, Pedro Point Surf Club) | Enterococcus + E. coli at 4 sites along San Pedro Creek to localize pollution sources; DNA-based source tracking since July 2025 | Weekly | Via BWTF portal, annual report, Instagram |
 | **CA State Water Board — BeachWatch / Safe to Swim** | Aggregates all recreational-water sampling statewide | Aggregator | [Safe to Swim map](https://mywaterquality.ca.gov/safe_to_swim/) |
@@ -31,7 +31,7 @@ Linda Mar Beach has some of the worst measured water quality in San Mateo County
 
 The model behind the forecast, its data and how to rebuild it are described in
 [`open-data/`](open-data/README.md), with the public data as files and as one database
-download. The full method is written up as a [paper](https://augers-co.github.io/pacifica-beach-water/beta/method/), a draft for comment, with a [PDF](docs/paper/linda-mar-forecast-method-draft-2026-12-12.pdf) in this repository. The [paper for the first version](docs/paper/linda-mar-forecast-method-v0.1.pdf) of the model is kept too. Spot a mistake or a better idea? Open an issue.
+download. The full method is written up as a [paper](https://augers-co.github.io/pacifica-beach-water/method/), a draft for comment, with a [PDF](docs/paper/linda-mar-forecast-method-draft-2026-12-12.pdf) in this repository. The [paper for the first version](docs/paper/linda-mar-forecast-method-v0.1.pdf) of the model is kept too. Spot a mistake or a better idea? Open an issue.
 Nothing there says the water is ever safe.
 
 ## Repo layout
@@ -59,10 +59,11 @@ not ocean quality per se.
 
 ## Status
 
-The public ledger is live: https://augers-co.github.io/pacifica-beach-water/ —
-a single-page evidence product (`docs/index.html`, also the canonical working
-copy) refreshed weekly by the Actions workflow when its verification gates
-pass. The findings register (`docs/findings-v*.md`) carries the dated,
+The site is live: https://augers-co.github.io/pacifica-beach-water/. The
+forecast is issued daily and the test results are refreshed weekly by the
+Actions workflows, when their verification gates pass. Until 16 December 2026
+the home page was a single-page ledger, "What's polluting Pacifica State
+Beach?"; it is in this repository's history as `docs/index.html`. The findings register (`docs/findings-v*.md`) carries the dated,
 falsifiable record. Model v1 (creek + beach) is saved in `models/`; an honest
 walk-forward showed creek forecasting adds nothing over persistence — itself
 evidence for the chronic-source thesis (findings v8 §3) — so the

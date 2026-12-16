@@ -16,7 +16,7 @@ We did none of the sampling.
 ## Two versions of the model
 
 The forecast from 16 December 2026 on is issued by **version 0.2**, the model in
-the [paper](https://augers-co.github.io/pacifica-beach-water/beta/method/):
+the [paper](https://augers-co.github.io/pacifica-beach-water/method/):
 
 `z = 2.066 + 0.628 x ln(1 + rain3_mm) - 1.239 x log10(ground_idx)`, with `ground_idx` raised to 1 if it is below 1;
 `chance = 1 / (1 + e^(-z))`

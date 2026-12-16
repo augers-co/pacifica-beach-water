@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-16T02:42:52Z",
+  "generated_at": "2026-12-16T09:29:18Z",
   "rule_version": "0.2",
   "note": "Each county test that had a forecast logged for it. A result marked provisional comes from the county's weekly results file and is replaced by the state's copy when that arrives. Each forecast keeps the chance and level name it was issued with; the summary groups versions by level, since their cut-offs are the same. The stated shares come from the 2022-2026 record; with few tests, the shares here will swing a lot.",
   "tests": [

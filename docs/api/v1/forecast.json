@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-16T08:59:43Z",
+  "generated_at": "2026-12-16T09:01:17Z",
   "rule_version": "0.2",
   "issue_date": "2026-12-16",
   "issued_at_utc": "2026-12-16T08:59:41Z",
@@ -422,6 +422,204 @@
         "normal_from": "1998-10-01",
         "normal_to": "2026-12-16"
       }
+    }
+  ],
+  "issued_so_far": [
+    {
+      "date": "2026-11-19",
+      "level_key": "very_high",
+      "level": "very high",
+      "chance": 0.973,
+      "rule_version": "0.1"
+    },
+    {
+      "date": "2026-11-20",
+      "level_key": "very_high",
+      "level": "very high",
+      "chance": 0.968,
+      "rule_version": "0.1"
+    },
+    {
+      "date": "2026-11-21",
+      "level_key": "very_high",
+      "level": "very high",
+      "chance": 0.932,
+      "rule_version": "0.1"
+    },
+    {
+      "date": "2026-11-22",
+      "level_key": "high",
+      "level": "high",
+      "chance": 0.835,
+      "rule_version": "0.1"
+    },
+    {
+      "date": "2026-11-23",
+      "level_key": "high",
+      "level": "high",
+      "chance": 0.718,
+      "rule_version": "0.1"
+    },
+    {
+      "date": "2026-11-24",
+      "level_key": "usual",
+      "level": "usual",
+      "chance": 0.662,
+      "rule_version": "0.1"
+    },
+    {
+      "date": "2026-11-25",
+      "level_key": "very_high",
+      "level": "very high",
+      "chance": 0.867,
+      "rule_version": "0.1"
+    },
+    {
+      "date": "2026-11-26",
+      "level_key": "high",
+      "level": "high",
+      "chance": 0.834,
+      "rule_version": "0.1"
+    },
+    {
+      "date": "2026-11-27",
+      "level_key": "high",
+      "level": "high",
+      "chance": 0.787,
+      "rule_version": "0.1"
+    },
+    {
+      "date": "2026-11-28",
+      "level_key": "lower",
+      "level": "lower than usual",
+      "chance": 0.341,
+      "rule_version": "0.1"
+    },
+    {
+      "date": "2026-11-29",
+      "level_key": "very_high",
+      "level": "very high",
+      "chance": 0.864,
+      "rule_version": "0.1"
+    },
+    {
+      "date": "2026-11-30",
+      "level_key": "high",
+      "level": "high",
+      "chance": 0.796,
+      "rule_version": "0.1"
+    },
+    {
+      "date": "2026-12-01",
+      "level_key": "high",
+      "level": "high",
+      "chance": 0.842,
+      "rule_version": "0.1"
+    },
+    {
+      "date": "2026-12-02",
+      "level_key": "high",
+      "level": "high",
+      "chance": 0.758,
+      "rule_version": "0.1"
+    },
+    {
+      "date": "2026-12-03",
+      "level_key": "high",
+      "level": "high",
+      "chance": 0.745,
+      "rule_version": "0.1"
+    },
+    {
+      "date": "2026-12-04",
+      "level_key": "high",
+      "level": "high",
+      "chance": 0.79,
+      "rule_version": "0.1"
+    },
+    {
+      "date": "2026-12-05",
+      "level_key": "high",
+      "level": "high",
+      "chance": 0.786,
+      "rule_version": "0.1"
+    },
+    {
+      "date": "2026-12-06",
+      "level_key": "lower",
+      "level": "lower than usual",
+      "chance": 0.345,
+      "rule_version": "0.1"
+    },
+    {
+      "date": "2026-12-07",
+      "level_key": "lower",
+      "level": "lower than usual",
+      "chance": 0.312,
+      "rule_version": "0.1"
+    },
+    {
+      "date": "2026-12-08",
+      "level_key": "lower",
+      "level": "lower than usual",
+      "chance": 0.311,
+      "rule_version": "0.1"
+    },
+    {
+      "date": "2026-12-09",
+      "level_key": "lower",
+      "level": "lower than usual",
+      "chance": 0.311,
+      "rule_version": "0.1"
+    },
+    {
+      "date": "2026-12-10",
+      "level_key": "usual",
+      "level": "usual",
+      "chance": 0.664,
+      "rule_version": "0.1"
+    },
+    {
+      "date": "2026-12-11",
+      "level_key": "lower",
+      "level": "lower than usual",
+      "chance": 0.343,
+      "rule_version": "0.1"
+    },
+    {
+      "date": "2026-12-12",
+      "level_key": "usual",
+      "level": "usual",
+      "chance": 0.501,
+      "rule_version": "0.1"
+    },
+    {
+      "date": "2026-12-13",
+      "level_key": "lower",
+      "level": "lower than usual",
+      "chance": 0.495,
+      "rule_version": "0.1"
+    },
+    {
+      "date": "2026-12-14",
+      "level_key": "lower",
+      "level": "lower than usual",
+      "chance": 0.314,
+      "rule_version": "0.1"
+    },
+    {
+      "date": "2026-12-15",
+      "level_key": "lower",
+      "level": "lower than usual",
+      "chance": 0.316,
+      "rule_version": "0.1"
+    },
+    {
+      "date": "2026-12-16",
+      "level_key": "lower",
+      "level": "about 4 in 10",
+      "chance": 0.379,
+      "rule_version": "0.2"
     }
   ]
 }

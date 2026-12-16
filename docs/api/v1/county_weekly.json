@@ -1,0 +1,847 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-16T08:39:16Z",
+  "rule_version": "0.2",
+  "note": "From the county's own weekly results tables, which start in April 2026. Counts are MPN per 100 mL. ent_gm and ecoli_gm are the 30-day geometric means where the county reports one. posted is true where the county highlighted a value in that row, its mark for a site posted that week. limits are those printed in the county's tables; the 30-day limits do not apply to creeks. Provisional until the state's database has the same day.",
+  "source_url": "https://drive.google.com/drive/folders/171NAXgey8FhasyTF34tdYJafFUIFNhK-",
+  "limits": {
+    "ent": 104,
+    "ecoli": 400,
+    "ent_gm": 35,
+    "ecoli_gm": 200
+  },
+  "places": [
+    {
+      "key": "lm5",
+      "name": "Ocean at the creek mouth (county station LM5)",
+      "rows": [
+        {
+          "date": "2026-04-01",
+          "ent": 1266,
+          "ecoli": 1281,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": true
+        },
+        {
+          "date": "2026-04-06",
+          "ent": 31,
+          "ecoli": 10,
+          "ent_gm": 91,
+          "ecoli_gm": 59,
+          "posted": true
+        },
+        {
+          "date": "2026-04-13",
+          "ent": 909,
+          "ecoli": 546,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": true
+        },
+        {
+          "date": "2026-04-27",
+          "ent": 331,
+          "ecoli": 134,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": true
+        },
+        {
+          "date": "2026-05-04",
+          "ent": 74,
+          "ecoli": 148,
+          "ent_gm": 107,
+          "ecoli_gm": 74,
+          "posted": true
+        },
+        {
+          "date": "2026-05-11",
+          "ent": 86,
+          "ecoli": 63,
+          "ent_gm": 131,
+          "ecoli_gm": null,
+          "posted": true
+        },
+        {
+          "date": "2026-05-18",
+          "ent": 41,
+          "ecoli": 10,
+          "ent_gm": 70,
+          "ecoli_gm": null,
+          "posted": true
+        },
+        {
+          "date": "2026-06-01",
+          "ent": 119,
+          "ecoli": 833,
+          "ent_gm": 101,
+          "ecoli_gm": 101,
+          "posted": true
+        },
+        {
+          "date": "2026-06-08",
+          "ent": 189,
+          "ecoli": 96,
+          "ent_gm": 69,
+          "ecoli_gm": 55,
+          "posted": true
+        },
+        {
+          "date": "2026-06-15",
+          "ent": 30,
+          "ecoli": 74,
+          "ent_gm": 56,
+          "ecoli_gm": 57,
+          "posted": true
+        },
+        {
+          "date": "2026-06-29",
+          "ent": 84,
+          "ecoli": 63,
+          "ent_gm": 55,
+          "ecoli_gm": null,
+          "posted": true
+        },
+        {
+          "date": "2026-07-06",
+          "ent": 158,
+          "ecoli": 85,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": true
+        },
+        {
+          "date": "2026-07-13",
+          "ent": 187,
+          "ecoli": 86,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": true
+        },
+        {
+          "date": "2026-07-20",
+          "ent": 171,
+          "ecoli": 213,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": true
+        },
+        {
+          "date": "2026-07-27",
+          "ent": 98,
+          "ecoli": 173,
+          "ent_gm": 133,
+          "ecoli_gm": null,
+          "posted": true
+        },
+        {
+          "date": "2026-08-03",
+          "ent": 85,
+          "ecoli": 201,
+          "ent_gm": 133,
+          "ecoli_gm": null,
+          "posted": true
+        },
+        {
+          "date": "2026-08-10",
+          "ent": 160,
+          "ecoli": 86,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": true
+        },
+        {
+          "date": "2026-08-17",
+          "ent": 457,
+          "ecoli": 226,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": true
+        },
+        {
+          "date": "2026-08-24",
+          "ent": 98,
+          "ecoli": 86,
+          "ent_gm": 143,
+          "ecoli_gm": null,
+          "posted": true
+        },
+        {
+          "date": "2026-08-31",
+          "ent": 256,
+          "ecoli": 201,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": true
+        },
+        {
+          "date": "2026-09-08",
+          "ent": 201,
+          "ecoli": 199,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": true
+        },
+        {
+          "date": "2026-09-14",
+          "ent": 31,
+          "ecoli": 41,
+          "ent_gm": 148,
+          "ecoli_gm": 126,
+          "posted": true
+        },
+        {
+          "date": "2026-09-21",
+          "ent": 110,
+          "ecoli": 86,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": true
+        },
+        {
+          "date": "2026-09-28",
+          "ent": 120,
+          "ecoli": 85,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": true
+        },
+        {
+          "date": "2026-10-05",
+          "ent": 120,
+          "ecoli": 185,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": true
+        },
+        {
+          "date": "2026-10-13",
+          "ent": 538,
+          "ecoli": 52,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": true
+        },
+        {
+          "date": "2026-10-19",
+          "ent": 20,
+          "ecoli": 10,
+          "ent_gm": 111,
+          "ecoli_gm": 59,
+          "posted": true
+        },
+        {
+          "date": "2026-10-26",
+          "ent": 75,
+          "ecoli": 20,
+          "ent_gm": 103,
+          "ecoli_gm": 44,
+          "posted": true
+        },
+        {
+          "date": "2026-11-02",
+          "ent": 309,
+          "ecoli": 309,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": true
+        },
+        {
+          "date": "2026-11-09",
+          "ent": 1250,
+          "ecoli": 216,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": true
+        },
+        {
+          "date": "2026-11-16",
+          "ent": 4106,
+          "ecoli": 1860,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": true
+        },
+        {
+          "date": "2026-11-23",
+          "ent": 364,
+          "ecoli": 471,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": true
+        },
+        {
+          "date": "2026-11-30",
+          "ent": 1050,
+          "ecoli": 857,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": true
+        },
+        {
+          "date": "2026-12-07",
+          "ent": 173,
+          "ecoli": 341,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": true
+        }
+      ]
+    },
+    {
+      "key": "lm7",
+      "name": "Ocean at the pump station (county station LM7)",
+      "rows": [
+        {
+          "date": "2026-04-01",
+          "ent": 3255,
+          "ecoli": 1137,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": true
+        },
+        {
+          "date": "2026-04-06",
+          "ent": 20,
+          "ecoli": 10,
+          "ent_gm": 42,
+          "ecoli_gm": 26,
+          "posted": true
+        },
+        {
+          "date": "2026-04-13",
+          "ent": 327,
+          "ecoli": 10,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": true
+        },
+        {
+          "date": "2026-04-27",
+          "ent": 10,
+          "ecoli": 30,
+          "ent_gm": 113,
+          "ecoli_gm": 52,
+          "posted": true
+        },
+        {
+          "date": "2026-05-04",
+          "ent": 10,
+          "ecoli": 10,
+          "ent_gm": 35,
+          "ecoli_gm": 20,
+          "posted": true
+        },
+        {
+          "date": "2026-05-11",
+          "ent": 10,
+          "ecoli": 10,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": false
+        },
+        {
+          "date": "2026-05-18",
+          "ent": 20,
+          "ecoli": 10,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": false
+        },
+        {
+          "date": "2026-06-01",
+          "ent": 160,
+          "ecoli": 41,
+          "ent_gm": 20,
+          "ecoli_gm": null,
+          "posted": true
+        },
+        {
+          "date": "2026-06-08",
+          "ent": 10,
+          "ecoli": 10,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": false
+        },
+        {
+          "date": "2026-06-15",
+          "ent": 31,
+          "ecoli": 10,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": false
+        },
+        {
+          "date": "2026-06-29",
+          "ent": 10,
+          "ecoli": 10,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": false
+        },
+        {
+          "date": "2026-07-06",
+          "ent": 10,
+          "ecoli": 10,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": false
+        },
+        {
+          "date": "2026-07-13",
+          "ent": 20,
+          "ecoli": 10,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": false
+        },
+        {
+          "date": "2026-07-20",
+          "ent": 10,
+          "ecoli": 10,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": false
+        },
+        {
+          "date": "2026-07-27",
+          "ent": 10,
+          "ecoli": 10,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": false
+        },
+        {
+          "date": "2026-08-03",
+          "ent": 10,
+          "ecoli": 10,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": false
+        },
+        {
+          "date": "2026-08-10",
+          "ent": 20,
+          "ecoli": 20,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": false
+        },
+        {
+          "date": "2026-08-17",
+          "ent": 41,
+          "ecoli": 10,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": false
+        },
+        {
+          "date": "2026-08-24",
+          "ent": 10,
+          "ecoli": 10,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": false
+        },
+        {
+          "date": "2026-08-31",
+          "ent": 10,
+          "ecoli": 10,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": false
+        },
+        {
+          "date": "2026-09-08",
+          "ent": 10,
+          "ecoli": 10,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": false
+        },
+        {
+          "date": "2026-09-14",
+          "ent": 10,
+          "ecoli": 10,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": false
+        },
+        {
+          "date": "2026-09-21",
+          "ent": 10,
+          "ecoli": 10,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": false
+        },
+        {
+          "date": "2026-09-28",
+          "ent": 10,
+          "ecoli": 10,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": false
+        },
+        {
+          "date": "2026-10-05",
+          "ent": 20,
+          "ecoli": 20,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": false
+        },
+        {
+          "date": "2026-10-13",
+          "ent": 10,
+          "ecoli": 10,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": false
+        },
+        {
+          "date": "2026-10-19",
+          "ent": 10,
+          "ecoli": 10,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": false
+        },
+        {
+          "date": "2026-10-26",
+          "ent": 10,
+          "ecoli": 63,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": false
+        },
+        {
+          "date": "2026-11-02",
+          "ent": 10,
+          "ecoli": 30,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": false
+        },
+        {
+          "date": "2026-11-16",
+          "ent": 41,
+          "ecoli": 10,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": false
+        },
+        {
+          "date": "2026-11-23",
+          "ent": 31,
+          "ecoli": 10,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": false
+        },
+        {
+          "date": "2026-11-30",
+          "ent": 1414,
+          "ecoli": 3654,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": true
+        },
+        {
+          "date": "2026-12-07",
+          "ent": 10,
+          "ecoli": 10,
+          "ent_gm": 45,
+          "ecoli_gm": null,
+          "posted": true
+        }
+      ]
+    },
+    {
+      "key": "creek",
+      "name": "San Pedro Creek (county creek station)",
+      "rows": [
+        {
+          "date": "2026-04-01",
+          "ent": null,
+          "ecoli": 1581,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": true
+        },
+        {
+          "date": "2026-04-06",
+          "ent": null,
+          "ecoli": 305,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": false
+        },
+        {
+          "date": "2026-04-13",
+          "ent": null,
+          "ecoli": 620,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": true
+        },
+        {
+          "date": "2026-04-27",
+          "ent": null,
+          "ecoli": 173,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": false
+        },
+        {
+          "date": "2026-05-04",
+          "ent": null,
+          "ecoli": 473,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": true
+        },
+        {
+          "date": "2026-05-11",
+          "ent": null,
+          "ecoli": 414,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": true
+        },
+        {
+          "date": "2026-05-18",
+          "ent": null,
+          "ecoli": 565,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": true
+        },
+        {
+          "date": "2026-06-01",
+          "ent": null,
+          "ecoli": 1354,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": true
+        },
+        {
+          "date": "2026-06-08",
+          "ent": null,
+          "ecoli": 109,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": false
+        },
+        {
+          "date": "2026-06-15",
+          "ent": null,
+          "ecoli": 414,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": true
+        },
+        {
+          "date": "2026-06-29",
+          "ent": null,
+          "ecoli": 155,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": false
+        },
+        {
+          "date": "2026-07-06",
+          "ent": null,
+          "ecoli": 98,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": false
+        },
+        {
+          "date": "2026-07-13",
+          "ent": null,
+          "ecoli": 345,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": false
+        },
+        {
+          "date": "2026-07-20",
+          "ent": null,
+          "ecoli": 833,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": true
+        },
+        {
+          "date": "2026-07-27",
+          "ent": null,
+          "ecoli": 262,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": false
+        },
+        {
+          "date": "2026-08-03",
+          "ent": null,
+          "ecoli": 399,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": false
+        },
+        {
+          "date": "2026-08-10",
+          "ent": null,
+          "ecoli": 613,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": true
+        },
+        {
+          "date": "2026-08-17",
+          "ent": null,
+          "ecoli": 253,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": false
+        },
+        {
+          "date": "2026-08-24",
+          "ent": null,
+          "ecoli": 594,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": true
+        },
+        {
+          "date": "2026-08-31",
+          "ent": null,
+          "ecoli": 238,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": false
+        },
+        {
+          "date": "2026-09-08",
+          "ent": null,
+          "ecoli": 556,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": true
+        },
+        {
+          "date": "2026-09-14",
+          "ent": null,
+          "ecoli": 226,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": false
+        },
+        {
+          "date": "2026-09-21",
+          "ent": null,
+          "ecoli": 265,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": false
+        },
+        {
+          "date": "2026-09-28",
+          "ent": null,
+          "ecoli": 226,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": false
+        },
+        {
+          "date": "2026-10-05",
+          "ent": null,
+          "ecoli": 187,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": false
+        },
+        {
+          "date": "2026-10-13",
+          "ent": null,
+          "ecoli": 327,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": false
+        },
+        {
+          "date": "2026-10-19",
+          "ent": null,
+          "ecoli": 160,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": false
+        },
+        {
+          "date": "2026-10-26",
+          "ent": null,
+          "ecoli": 882,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": true
+        },
+        {
+          "date": "2026-11-02",
+          "ent": null,
+          "ecoli": 3448,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": true
+        },
+        {
+          "date": "2026-11-09",
+          "ent": null,
+          "ecoli": 1981,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": true
+        },
+        {
+          "date": "2026-11-16",
+          "ent": null,
+          "ecoli": 2046,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": true
+        },
+        {
+          "date": "2026-11-23",
+          "ent": null,
+          "ecoli": 537,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": true
+        },
+        {
+          "date": "2026-11-30",
+          "ent": null,
+          "ecoli": 158,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": false
+        },
+        {
+          "date": "2026-12-07",
+          "ent": null,
+          "ecoli": 717,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": true
+        }
+      ]
+    }
+  ],
+  "caveats": [
+    "This forecast is experimental.",
+    "It is not an official advisory.",
+    "None of the levels means the water is safe.",
+    "It estimates the chance that a test at the creek mouth fails; it does not predict illness."
+  ]
+}

@@ -14,9 +14,10 @@ Usage (from the repo root, inside the venv):
     .venv/bin/python3 pipeline/refresh.py --write-beta-data    # only rewrite docs/beta/explore/data.json
                                                               # from the committed pipeline/ledger_data.json
 
-The same DATA object also goes to docs/beta/explore/data.json (the preview
-site's Explore page loads it as a file). It is written by --inject together
-with the HTML, byte for byte the text injected there, so the two never differ.
+The DATA object goes to docs/beta/explore/data.json, which the site's Data page
+loads as a file. --inject writes it. Until 16 December 2026 the home page
+(docs/index.html) carried the same object inside it; a page that still has a
+"const DATA = " line gets it too, and a page without one is left untouched.
 
 Publishing the artifact remains a session action, after reviewing the change
 summary this script prints.
@@ -314,7 +315,7 @@ def page_payload(out_json: Path) -> str:
 
 
 def write_beta_data(payload: str):
-    """The same DATA object for the preview site's Explore page (skipped if that page is absent)."""
+    """The same DATA object for the site's Data page (skipped if its folder is absent)."""
     if not BETA_DATA.parent.is_dir():
         print(f"   {BETA_DATA.relative_to(ROOT).parent} not present; beta data not written")
         return
@@ -326,6 +327,10 @@ def write_beta_data(payload: str):
 def inject(html_path: Path, out_json: Path):
     print(f"-- inject ({html_path})")
     s = html_path.read_text(encoding="utf-8")
+    if "const DATA = " not in s:
+        print("   the page loads its data from a file; the page itself is not changed")
+        write_beta_data(page_payload(out_json))
+        return
     i0 = s.index("const DATA = ")
     i1 = s.index("\n", i0)
     if s[i1 - 1] != ";":

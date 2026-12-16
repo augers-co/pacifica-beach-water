@@ -220,7 +220,8 @@ If you can improve one of these, the maintainers want to hear it.
   per summer — the winter's rain against that summer's typical level (since
   2026-11-18; before that it drew three bars of pooled tests, which hid how
   few summers the comparison rests on). Both read the same per-summer
-  computation (`summerRows` in `docs/index.html`).
+  computation (`summerRows` in `docs/index.html` as it was before
+  16 December 2026).
 - **How much it rests on:** twelve summers, eleven with five or more samples.
 
   | summer | winter, % of normal | group | samples | typical | over 320 |

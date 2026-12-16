@@ -53,7 +53,7 @@ added or die. (Verification dates: 2026-08-14 unless noted.)
 
 ## Aggregators / context (not model inputs)
 
-- [smchealth.org/beaches](https://www.smchealth.org/beaches) — county advisisory map, hotline (650) 599-1266
+- [San Mateo County beach and creek monitoring](https://smchealth.org/division/divisions/environmental-health-services/permits-business-services/water-protection-and-land-use/beach-creek-monitoring-program/) — county advisisory map, hotline (650) 599-1266
 - [Safe to Swim map](https://mywaterquality.ca.gov/safe_to_swim/) (state), [Heal the Bay BRC](https://beachreportcard.org/) — grades built on the same county data
 - **County freshness, probed 2026-12-07:** the data.ca.gov CEDEN copy ended at 2026-10-19 for Linda Mar (newest statewide 2026-10-28) while the county was still sampling weekly (its updates page, [smchealth.org/beach-and-creek-updates](https://smchealth.org/beach-and-creek-updates/), dated 12/2/26, cites a Nov 30 collection) — the lag is state-side publishing. No fresher source of counts found: the BeachWatch copy on data.ca.gov stops at 2026-03-02 for San Mateo; Safe to Swim reads the same CEDEN data; the county page is a human-readable posting behind Cloudflare (403 to scripts); data.smcgov.org has no bacteria datasets. Heal the Bay's app backend (`admin.beachreportcard.org/api/grades/464`, Linda Mar at San Pedro Creek; 463 = Crespi Dr.) has weekly letter grades through 2026-12-04 — grades only, no counts or sample dates, undocumented; ask Heal the Bay before using it on the page.
 - Prior art: EPA Virtual Beach, Stanford (Searcy & Boehm) CA nowcast frameworks, Heal the Bay NowCast

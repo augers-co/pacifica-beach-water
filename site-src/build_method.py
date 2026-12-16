@@ -2,7 +2,7 @@
 """Build the Method page, and optionally its PDF, from the paper's Markdown.
 
 Source : site-src/paper/linda-mar-forecast-method.md  (read only; never edited here)
-Page   : docs/beta/method/index.html, plus docs/beta/method/figures/*.png
+Page   : docs/method/index.html, plus docs/method/figures/*.png
 PDF    : docs/paper/linda-mar-forecast-method-draft-2026-12-12.pdf
 
 Usage
@@ -25,8 +25,8 @@ How the page is made
   * Each table is wrapped in a box that scrolls sideways when it is too wide.
   * Each figure becomes a link to the full-size image, with its alt text and the
     paper's own caption.
-  * The banner, site name, tabs, disclaimers and head of the page are fixed text
-    in this script (SHELL_TOP, SHELL_BOTTOM) and match the other beta pages.
+  * The header, navigation, disclaimers and head of the page are fixed text in
+    this script (SHELL_TOP, SHELL_BOTTOM) and match the other pages.
 """
 import argparse
 import html
@@ -43,12 +43,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "site-src" / "paper" / "linda-mar-forecast-method.md"
 FIG_SRC = SRC.parent / "figures"
-PAGE_DIR = ROOT / "docs" / "beta" / "method"
+PAGE_DIR = ROOT / "docs" / "method"
 PAGE = PAGE_DIR / "index.html"
 FIG_OUT = PAGE_DIR / "figures"
 PDF_NAME = "linda-mar-forecast-method-draft-2026-12-12.pdf"
 PDF = ROOT / "docs" / "paper" / PDF_NAME
-PDF_HREF = "../../paper/" + PDF_NAME
+PDF_HREF = "../paper/" + PDF_NAME
 
 # The two equations exactly as they must read in the Markdown.
 EQ1_SRC = r"z = 2.066 + 0.628 \ln(1 + R_3) - 1.239 \log_{10}(G)"
@@ -84,47 +84,37 @@ SHELL_TOP = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Linda Mar Experimental Water Quality Forecast · Method</title>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800;900&amp;family=Source+Sans+3:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>An experimental daily forecast of bacteria risk at the San Pedro Creek mouth, Linda Mar · Draft paper</title>
+<meta name="theme-color" content="#F2F5F7">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../assets/base.css">
 <link rel="stylesheet" href="../assets/method.css">
 </head>
 <body>
-<div class="shell">
-<aside class="banner" aria-label="About this project">
-  <div class="banner-text">
-    <div class="banner-kicker">Advocacy &amp; education project</div>
-    <div class="banner-title">Help clean up Linda Mar</div>
-  </div>
-  <a class="banner-btn" href="../learn/#involved">Get involved</a>
-</aside>
+<a class="skip" href="#main">Skip to the paper</a>
+<header class="top">
+  <div class="id"><span class="name"><a href="../">Linda Mar</a></span><span class="sub">Ocean at the mouth of San Pedro Creek, Pacifica</span></div>
+  <nav class="nav" aria-label="Sections">
+    <a href="../"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 15c3-3 6 3 9 0s6 3 9 0 M3 9c3-3 6 3 9 0s6 3 9 0"/></svg>Forecast</a>
+    <a href="../data/"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20V10 M10 20V4 M16 20v-7 M22 20H2"/></svg>Data</a>
+    <a href="../about/"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h7a3 3 0 0 1 3 3v12a3 3 0 0 0-3-3H4z M20 5h-3a3 3 0 0 0-3 3v12a3 3 0 0 1 3-3h3z"/></svg>About</a>
+  </nav>
+</header>
+<p class="back-about"><a href="../about/">About the forecast</a></p>
 
-<div class="page">
-  <div class="intro pad">
-    <header class="sitehead">
-      <div class="sitename">Linda Mar Experimental Water Quality Forecast</div>
-    </header>
-    <nav class="tabs-nav" aria-label="Sections">
-      <a href="../">Today</a>
-      <a href="../#week">7 days</a>
-      <a href="../learn/">Learn</a>
-      <a href="../explore/">Explore</a>
-    </nav>
-  </div>
-
-  <main class="paper pad">
+<main class="paper" id="main">
 """
 
 SHELL_BOTTOM = """
-  </main>
+</main>
 
-  <footer id="disclaimer" class="sitefoot pad">
-    <div>This forecast is an estimate from past test results and weather. It is not a measurement, an official advisory or medical advice. Official beach postings come from San Mateo County Environmental Health.</div>
-    <div>This is an independent, experimental project for education and advocacy. It is not affiliated with or endorsed by San Mateo County, the City of Pacifica, any other public agency or the Linda Mar Water Quality Coalition, and naming a group here does not mean that group endorses it. The forecast never indicates that the water is safe. It comes with no guarantee of accuracy, and the decision to enter the water is your own. Test results are shown as published by their sources, with the dates the samples were taken.</div>
-  </footer>
-</div>
-</div>
+<footer id="disclaimer" class="sitefoot">
+  <div>This forecast is an estimate from past test results and weather. It is not a measurement, an official advisory or medical advice. Official beach postings come from San Mateo County Environmental Health.</div>
+  <div>This is an independent, experimental project for education and advocacy. It is not affiliated with or endorsed by San Mateo County, the City of Pacifica, any other public agency or the Linda Mar Water Quality Coalition, and naming a group here does not mean that group endorses it. The forecast never indicates that the water is safe. It comes with no guarantee of accuracy, and the decision to enter the water is your own. Test results are shown as published by their sources, with the dates the samples were taken.</div>
+</footer>
+<script src="../assets/method-page.js"></script>
 </body>
 </html>
 """
@@ -258,7 +248,7 @@ def build_page():
 
     # Contents: h2 headings only.
     h2s = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', html_body, re.S)
-    toc = ('<nav class="toc" aria-label="Contents"><ol>'
+    toc = ('<nav class="toc" aria-label="Contents"><p class="kicker">Contents</p><ol>'
            + "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in h2s)
            + "</ol></nav>")
 
@@ -282,13 +272,20 @@ def build_page():
     dl = f'<a class="lnk dl" href="{PDF_HREF}">Download the paper (PDF)</a>'
 
     page = (SHELL_TOP
-            + f'    <header class="papertop">\n{h1}\n{byline}\n{codeline}\n{dl}\n{toc}\n    </header>\n'
+            + f'    <header class="papertop">\n{h1}\n{byline}\n{codeline}\n{dl}\n    </header>\n{toc}\n'
             + f'<article class="body">\n\n{html_body}\n{notes}\n\n</article>\n'
             + f'    <div class="dlend">{dl}</div>'
             + SHELL_BOTTOM)
     PAGE.write_text(page, encoding="utf-8")
     print(f"wrote {PAGE} ({len(page)} bytes), {len(order)} notes, {sum(uses.values())} uses, "
           f"{len(figs)} figures, {tcount[0]} tables")
+
+    # The About page links to the paper by its title and draft line, typed by hand.
+    about = (ROOT / "docs" / "about" / "index.html").read_text(encoding="utf-8")
+    draft_line = " · ".join(re.sub(r"<[^>]+>", "", by_md).split(" · ")[:2])
+    for what, words in (("title", h1_md), ("draft line", draft_line)):
+        if words not in about:
+            print(f"NOTE: the paper's {what} is not on the About page; update it there: {words}", file=sys.stderr)
 
 
 def print_pdf():
@@ -312,7 +309,7 @@ def print_pdf():
                 pg = browser.new_page()
                 errs = []
                 pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
-                pg.goto(f"http://127.0.0.1:{port}/beta/method/", wait_until="load")
+                pg.goto(f"http://127.0.0.1:{port}/method/", wait_until="load")
                 # Lazy images further down would not load in a print; force them.
                 pg.evaluate("""()=>Promise.all([...document.images].map(i=>{
                     i.loading="eager"; return i.decode();}))""")

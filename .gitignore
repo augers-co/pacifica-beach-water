@@ -1,5 +1,9 @@
 .venv/
 data/
+# The site's Data page sits in a folder called data. Only the page itself is let through.
+!docs/data/
+docs/data/*
+!docs/data/index.html
 __pycache__/
 *.pyc
 .DS_Store

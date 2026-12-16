@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-16T02:42:52Z",
+  "generated_at": "2026-12-16T08:39:16Z",
   "rule_version": "0.2",
   "note": "County results come first from the county's own weekly results files, about two days after the sample, and are marked provisional; the state's public database has them weeks later, and its number is used once it does. These are past results, not current conditions. For current postings see the county's beach page.",
-  "county_beach_advisories": "https://www.smchealth.org/beaches",
+  "county_beach_advisories": "https://smchealth.org/division/divisions/environmental-health-services/permits-business-services/water-protection-and-land-use/beach-creek-monitoring-program/",
   "results": [
     {
       "series": "lm5_enterococcus",
@@ -15,11 +15,14 @@
       "unit": "MPN per 100 mL",
       "standard_mpn": 104,
       "compared_to_standard": "over",
-      "days_old": 8,
+      "days_old": 9,
       "source_url": "https://drive.google.com/drive/folders/171NAXgey8FhasyTF34tdYJafFUIFNhK-",
-      "as_of": "2026-12-15",
+      "as_of": "2026-12-16",
       "source": "county weekly results file",
       "provisional": true,
+      "mean_30d": null,
+      "mean_30d_limit": 35,
+      "posted": true,
       "recent": [
         {
           "date": "2026-10-19",
@@ -81,11 +84,14 @@
       "unit": "MPN per 100 mL",
       "standard_mpn": 320,
       "compared_to_standard": "over",
-      "days_old": 8,
+      "days_old": 9,
       "source_url": "https://drive.google.com/drive/folders/171NAXgey8FhasyTF34tdYJafFUIFNhK-",
-      "as_of": "2026-12-15",
+      "as_of": "2026-12-16",
       "source": "county weekly results file",
-      "provisional": true
+      "provisional": true,
+      "mean_30d": null,
+      "mean_30d_limit": 200,
+      "posted": false
     },
     {
       "series": "creek_e_coli",
@@ -97,11 +103,14 @@
       "unit": "MPN per 100 mL",
       "standard_mpn": 320,
       "compared_to_standard": "over",
-      "days_old": 8,
+      "days_old": 9,
       "source_url": "https://drive.google.com/drive/folders/171NAXgey8FhasyTF34tdYJafFUIFNhK-",
-      "as_of": "2026-12-15",
+      "as_of": "2026-12-16",
       "source": "county weekly results file",
-      "provisional": true
+      "provisional": true,
+      "mean_30d": null,
+      "mean_30d_limit": null,
+      "posted": true
     },
     {
       "series": "creek_enterococcus",
@@ -113,11 +122,14 @@
       "unit": "MPN per 100 mL",
       "standard_mpn": 110,
       "compared_to_standard": "over",
-      "days_old": 197,
+      "days_old": 198,
       "source_url": "https://data.ca.gov/dataset/surface-water-fecal-indicator-bacteria-results",
-      "as_of": "2026-12-15",
+      "as_of": "2026-12-16",
       "source": "state database",
-      "provisional": false
+      "provisional": false,
+      "mean_30d": null,
+      "mean_30d_limit": null,
+      "posted": false
     },
     {
       "series": "lm7_enterococcus",
@@ -129,11 +141,14 @@
       "unit": "MPN per 100 mL",
       "standard_mpn": 104,
       "compared_to_standard": "under",
-      "days_old": 8,
+      "days_old": 9,
       "source_url": "https://drive.google.com/drive/folders/171NAXgey8FhasyTF34tdYJafFUIFNhK-",
-      "as_of": "2026-12-15",
+      "as_of": "2026-12-16",
       "source": "county weekly results file",
-      "provisional": true
+      "provisional": true,
+      "mean_30d": 45,
+      "mean_30d_limit": 35,
+      "posted": true
     },
     {
       "series": "lm7_e_coli",
@@ -145,11 +160,14 @@
       "unit": "MPN per 100 mL",
       "standard_mpn": 320,
       "compared_to_standard": "under",
-      "days_old": 8,
+      "days_old": 9,
       "source_url": "https://drive.google.com/drive/folders/171NAXgey8FhasyTF34tdYJafFUIFNhK-",
-      "as_of": "2026-12-15",
+      "as_of": "2026-12-16",
       "source": "county weekly results file",
-      "provisional": true
+      "provisional": true,
+      "mean_30d": null,
+      "mean_30d_limit": 200,
+      "posted": false
     },
     {
       "series": "surfrider_creek_mouth_enterococcus",
@@ -161,9 +179,9 @@
       "unit": "MPN per 100 mL",
       "standard_mpn": 104,
       "compared_to_standard": "over",
-      "days_old": 4,
+      "days_old": 5,
       "source_url": "https://bwtf.surfrider.org/",
-      "as_of": "2026-12-15",
+      "as_of": "2026-12-16",
       "source": "Surfrider Blue Water Task Force",
       "provisional": false
     }

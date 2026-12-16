@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-16T02:21:24Z",
+  "generated_at": "2026-12-16T08:38:18Z",
   "rule_version": "0.2",
   "files": [
     {
@@ -31,14 +31,19 @@
     {
       "name": "track_record.json",
       "updated": "weekly",
-      "holds": "Each county test that had a forecast logged for it, the forecasts, and a summary by level."
+      "holds": "Each county test that had a forecast logged for it, the forecasts, and a summary by level. Surfrider's tests with a logged forecast are in a list of their own."
+    },
+    {
+      "name": "county_weekly.json",
+      "updated": "weekly",
+      "holds": "The Linda Mar rows of the county's own weekly tables since April 2026: the creek mouth, the pump station and the creek, with 30-day averages and posting marks."
     }
   ],
   "links": {
     "repository": "https://github.com/augers-co/pacifica-beach-water",
     "open_data_guide": "https://github.com/augers-co/pacifica-beach-water/tree/main/open-data",
     "api_guide": "https://github.com/augers-co/pacifica-beach-water/tree/main/docs/api",
-    "county_beach_advisories": "https://www.smchealth.org/beaches"
+    "county_beach_advisories": "https://smchealth.org/division/divisions/environmental-health-services/permits-business-services/water-protection-and-land-use/beach-creek-monitoring-program/"
   },
   "base_address": "https://augers-co.github.io/pacifica-beach-water/api/v1/",
   "address_note": "The address of these files may move to another domain later. Keep the base address configurable rather than built into your code.",
