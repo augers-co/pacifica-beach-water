@@ -62,6 +62,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Weekly data refresh (automated, all gates passed)"
+          # The daily forecast log also pushes to this branch; pick up its commits first.
+          git pull --rebase --autostash
           git push
 
       # ---- Open-data export. These steps run AFTER the page update above has
