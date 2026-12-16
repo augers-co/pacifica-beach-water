@@ -1,0 +1,131 @@
+{
+  "version": "0.2",
+  "fitted": "2026-12-12",
+  "issues_forecasts_from": "2026-12-16",
+  "data": {
+    "station": "San Pedro Creek mouth, enterococcus: San Mateo County station LM5 and Surfrider's Blue Water Task Force site, one result a day for each group",
+    "first_test": "2022-01-03",
+    "last_test": "2026-10-19",
+    "n": 448,
+    "n_county": 243,
+    "n_surfrider": 205,
+    "n_fail": 289,
+    "n_far_over": 123,
+    "fail_over": 104.0,
+    "far_over": 312.0
+  },
+  "equation": "z = b0 + b1*ln(1+R3) + b2*log10(max(G,1)); P = 1/(1+exp(-z))",
+  "coefficients": {
+    "b0": 2.066,
+    "b1": 0.628,
+    "b2": -1.239
+  },
+  "ranges_90pct": {
+    "b0": [
+      1.58,
+      2.62
+    ],
+    "b1": [
+      0.47,
+      0.82
+    ],
+    "b2": [
+      -1.59,
+      -0.94
+    ]
+  },
+  "levels": [
+    {
+      "name": "about 4 in 10",
+      "min_p": 0.0
+    },
+    {
+      "name": "about 6 in 10",
+      "min_p": 0.5
+    },
+    {
+      "name": "about 8 in 10",
+      "min_p": 0.7
+    },
+    {
+      "name": "about 9 in 10",
+      "min_p": 0.85
+    }
+  ],
+  "fitted_inputs": {
+    "rain3_mm": {
+      "median": 0.0,
+      "max": 80.9,
+      "tests_over_75_mm": 1
+    },
+    "ground_idx": {
+      "median": 32.369,
+      "max": 286.635
+    }
+  },
+  "held_out": {
+    "each_year_from_other_four": {
+      "auc_fail": 0.7089943635611847,
+      "auc_fail_90pct": [
+        0.669277109505908,
+        0.7504934644796935
+      ],
+      "auc_far": 0.7580237648530331,
+      "brier": 0.2009145685420664,
+      "n": 448
+    },
+    "forward_2024_26": {
+      "auc_fail": 0.6843901440174732,
+      "auc_far": 0.7501385919062327,
+      "n": 252
+    },
+    "by_year": {
+      "2022": {
+        "auc_fail": 0.6865671641791045
+      },
+      "2023": {
+        "auc_fail": 0.7891621129326047
+      },
+      "2024": {
+        "auc_fail": 0.6654719235364397
+      },
+      "2025": {
+        "auc_fail": 0.65234375
+      },
+      "2026": {
+        "auc_fail": 0.7681686046511628
+      }
+    },
+    "level_table": [
+      {
+        "level": "about 4 in 10",
+        "from_p": 0.0,
+        "n": 118,
+        "pct_fail": 0.423728813559322,
+        "pct_far_over": 0.1186440677966101
+      },
+      {
+        "level": "about 6 in 10",
+        "from_p": 0.5,
+        "n": 122,
+        "pct_fail": 0.5901639344262295,
+        "pct_far_over": 0.1311475409836065
+      },
+      {
+        "level": "about 8 in 10",
+        "from_p": 0.7,
+        "n": 153,
+        "pct_fail": 0.7777777777777778,
+        "pct_far_over": 0.3594771241830065
+      },
+      {
+        "level": "about 9 in 10",
+        "from_p": 0.85,
+        "n": 55,
+        "pct_fail": 0.8727272727272727,
+        "pct_far_over": 0.6909090909090909
+      }
+    ]
+  },
+  "source": "docs/review/refit/A/pm_out (built by pipeline/pooled_model.py); rebuild it with docs/review/refit/REPLICATE.md"
+}

@@ -1,0 +1,367 @@
+#!/usr/bin/env python3
+"""Build the Method page, and optionally its PDF, from the paper's Markdown.
+
+Source : site-src/paper/linda-mar-forecast-method.md  (read only; never edited here)
+Page   : docs/beta/method/index.html, plus docs/beta/method/figures/*.png
+PDF    : docs/paper/linda-mar-forecast-method-draft-2026-12-12.pdf
+
+Usage
+    python build_method.py           build the page      (needs pypandoc)
+    python build_method.py --pdf     print the page to PDF (needs playwright
+                                     with Chromium, and pypdf)
+Both flags may be given together if one interpreter has all three packages.
+The PDF is printed from the page as it stands on disk, so build the page first.
+
+How the page is made
+  * The Markdown is converted with pandoc from the `gfm` reader, so quotes and
+    dashes stay as typed and images get no automatic captions.
+  * Footnote references are swapped for placeholders before conversion and put
+    back afterwards as numbered superscript links, numbered in order of first
+    use. A note used more than once keeps its one number and gets one back link
+    per use. The notes are listed under the paper's own "Notes" heading.
+  * The two display equations (fenced `latex` blocks) are typeset as MathML.
+    The script stops if the Markdown source of either equation changes, because
+    the MathML is written out by hand below.
+  * Each table is wrapped in a box that scrolls sideways when it is too wide.
+  * Each figure becomes a link to the full-size image, with its alt text and the
+    paper's own caption.
+  * The banner, site name, tabs, disclaimers and head of the page are fixed text
+    in this script (SHELL_TOP, SHELL_BOTTOM) and match the other beta pages.
+"""
+import argparse
+import html
+import re
+import shutil
+import struct
+import sys
+import threading
+import functools
+import http.server
+import socketserver
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SRC = ROOT / "site-src" / "paper" / "linda-mar-forecast-method.md"
+FIG_SRC = SRC.parent / "figures"
+PAGE_DIR = ROOT / "docs" / "beta" / "method"
+PAGE = PAGE_DIR / "index.html"
+FIG_OUT = PAGE_DIR / "figures"
+PDF_NAME = "linda-mar-forecast-method-draft-2026-12-12.pdf"
+PDF = ROOT / "docs" / "paper" / PDF_NAME
+PDF_HREF = "../../paper/" + PDF_NAME
+
+# The two equations exactly as they must read in the Markdown.
+EQ1_SRC = r"z = 2.066 + 0.628 \ln(1 + R_3) - 1.239 \log_{10}(G)"
+EQ2_SRC = r"P(\text{fail}) = \frac{1}{1 + e^{-z}}"
+
+EQ1_ARIA = "z = 2.066 + 0.628 ln(1 + R₃) − 1.239 log₁₀(G)"
+EQ2_ARIA = "P(fail) = 1 / (1 + e^(−z))"
+
+# Brackets are stretchy="false" so they stay at text size beside the sub- and
+# superscripts instead of growing to fit them.
+EQ1_MML = (
+    f'<math display="block" aria-label="{EQ1_ARIA}"><mrow>'
+    '<mi>z</mi><mo>=</mo><mn>2.066</mn><mo>+</mo><mn>0.628</mn>'
+    '<mspace width="0.2em"></mspace><mi>ln</mi><mspace width="0.12em"></mspace>'
+    '<mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo>'
+    '<msub><mi>R</mi><mn>3</mn></msub><mo stretchy="false">)</mo></mrow>'
+    '<mo>&#x2212;</mo><mn>1.239</mn><mspace width="0.2em"></mspace>'
+    '<msub><mi>log</mi><mn>10</mn></msub><mspace width="0.12em"></mspace>'
+    '<mrow><mo stretchy="false">(</mo><mi>G</mi><mo stretchy="false">)</mo></mrow>'
+    '</mrow></math>'
+)
+EQ2_MML = (
+    f'<math display="block" aria-label="{EQ2_ARIA}"><mrow>'
+    '<mi>P</mi><mo stretchy="false">(</mo><mtext>fail</mtext>'
+    '<mo stretchy="false">)</mo><mo>=</mo>'
+    '<mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo>'
+    '<msup><mi>e</mi><mrow><mo>&#x2212;</mo><mi>z</mi></mrow></msup></mrow></mfrac>'
+    '</mrow></math>'
+)
+
+SHELL_TOP = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Linda Mar Experimental Water Quality Forecast · Method</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800;900&amp;family=Source+Sans+3:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/method.css">
+</head>
+<body>
+<div class="shell">
+<aside class="banner" aria-label="About this project">
+  <div class="banner-text">
+    <div class="banner-kicker">Advocacy &amp; education project</div>
+    <div class="banner-title">Help clean up Linda Mar</div>
+  </div>
+  <a class="banner-btn" href="../learn/#involved">Get involved</a>
+</aside>
+
+<div class="page">
+  <div class="intro pad">
+    <header class="sitehead">
+      <div class="sitename">Linda Mar Experimental Water Quality Forecast</div>
+    </header>
+    <nav class="tabs-nav" aria-label="Sections">
+      <a href="../">Today</a>
+      <a href="../#week">7 days</a>
+      <a href="../learn/">Learn</a>
+      <a href="../explore/">Explore</a>
+    </nav>
+  </div>
+
+  <main class="paper pad">
+"""
+
+SHELL_BOTTOM = """
+  </main>
+
+  <footer id="disclaimer" class="sitefoot pad">
+    <div>This forecast is an estimate from past test results and weather. It is not a measurement, an official advisory or medical advice. Official beach postings come from San Mateo County Environmental Health.</div>
+    <div>This is an independent, experimental project for education and advocacy. It is not affiliated with or endorsed by San Mateo County, the City of Pacifica, any other public agency or the Linda Mar Water Quality Coalition, and naming a group here does not mean that group endorses it. The forecast never indicates that the water is safe. It comes with no guarantee of accuracy, and the decision to enter the water is your own. Test results are shown as published by their sources, with the dates the samples were taken.</div>
+  </footer>
+</div>
+</div>
+</body>
+</html>
+"""
+
+
+def md_to_html(pypandoc, text):
+    return pypandoc.convert_text(text, "html5", format="gfm",
+                                 extra_args=["--wrap=none"]).strip()
+
+
+def inline_html(pypandoc, text):
+    """Convert one line of Markdown to inline HTML (no wrapping paragraph)."""
+    out = md_to_html(pypandoc, text)
+    m = re.fullmatch(r"<p>(.*)</p>", out, re.S)
+    assert m, out
+    return m.group(1)
+
+
+def png_size(path):
+    with open(path, "rb") as f:
+        head = f.read(24)
+    return struct.unpack(">II", head[16:24])
+
+
+def build_page():
+    import pypandoc
+
+    text = SRC.read_text(encoding="utf-8")
+
+    # 1. Split the title lines from the body.
+    m = re.match(
+        r"# (?P<h1>[^\n]+)\n\n(?P<by>[^\n]+)\n\n(?P<code>Code and data:[^\n]+)\n\n", text)
+    assert m, "title, byline and code-and-data lines not where expected"
+    h1_md, by_md, code_md = m.group("h1"), m.group("by"), m.group("code")
+    rest = text[m.end():]
+
+    # 2. Split off the footnote definitions (they follow the Notes intro).
+    body_md, sep, defs_md = rest.partition("\n## Notes\n")
+    assert sep, "no Notes heading"
+    notes_intro, _, defs_block = defs_md.strip().partition("\n\n[^")
+    defs_block = "[^" + defs_block
+    defs = {}
+    for line in defs_block.split("\n"):
+        if not line.strip():
+            continue
+        dm = re.fullmatch(r"\[\^([^\]]+)\]: (.+)", line)
+        assert dm, f"unexpected line in notes: {line[:60]}"
+        defs[dm.group(1)] = dm.group(2)
+
+    # 3. Number references in order of first use; leave a placeholder for each.
+    order, uses = [], {}
+
+    def stash(mm):
+        key = mm.group(1)
+        assert key in defs, f"note {key} has no definition"
+        if key not in order:
+            order.append(key)
+        n = order.index(key) + 1
+        uses[key] = uses.get(key, 0) + 1
+        return f"QQFN{n}QQ{uses[key]}QQ"
+
+    body_md = re.sub(r"\[\^([^\]]+)\]", stash, body_md)
+    assert set(order) == set(defs), "a note is defined but never used, or the reverse"
+
+    # 4. Equations: check the source, then mark them for MathML.
+    eqs = re.findall(r"```latex\n(.*?)\n```", body_md, re.S)
+    assert eqs == [EQ1_SRC, EQ2_SRC], f"equation source changed: {eqs}"
+    body_md = re.sub(r"```latex\n.*?\n```", lambda mm: "QQEQ%dQQ" % (
+        1 if mm.group(0)[9:-4] == EQ1_SRC else 2), body_md, flags=re.S)
+
+    # 5. Images: placeholder paragraphs carrying alt text and file name.
+    figs = re.findall(r"^!\[([^\]]*)\]\((figures/[^)]+)\)$", body_md, re.M)
+    fig_no = iter(range(len(figs)))
+    body_md = re.sub(r"^!\[([^\]]*)\]\((figures/[^)]+)\)$",
+                     lambda mm: f"QQFIG{next(fig_no)}QQ", body_md, flags=re.M)
+
+    html_body = md_to_html(pypandoc, body_md)
+
+    # Equations.
+    html_body = html_body.replace("<p>QQEQ1QQ</p>", f'<div class="eq">{EQ1_MML}</div>')
+    html_body = html_body.replace("<p>QQEQ2QQ</p>", f'<div class="eq">{EQ2_MML}</div>')
+    assert "QQEQ" not in html_body
+
+    # Figures: link to the full-size image, alt text kept, then the caption.
+    FIG_OUT.mkdir(parents=True, exist_ok=True)
+    for i, (alt, rel) in enumerate(figs):
+        name = Path(rel).name
+        shutil.copyfile(FIG_SRC / name, FIG_OUT / name)
+        w, h = png_size(FIG_SRC / name)
+        # The caption may hold inline markup, so match up to the closing </em></p>.
+        pat = re.compile(rf"<p>QQFIG{i}QQ</p>\s*<p><em>(Figure .*?)</em></p>", re.S)
+        mm = pat.search(html_body)
+        assert mm, f"figure {name} has no caption after it"
+        fig = (f'<figure class="fig"><a class="figlink" href="figures/{name}">'
+               f'<img src="figures/{name}" alt="{html.escape(alt, quote=True)}" '
+               f'width="{w}" height="{h}" loading="lazy"></a>'
+               f'<figcaption>{mm.group(1)}</figcaption></figure>')
+        html_body = html_body[:mm.start()] + fig + html_body[mm.end():]
+    assert "QQFIG" not in html_body
+
+    # Tables: a scrolling box each, kept with the caption that follows.
+    tcount = [0]
+
+    def wrap_table(mm):
+        tcount[0] += 1
+        table, cap = mm.group(1), mm.group(2)
+        if cap:
+            cid = "tcap-%d" % tcount[0]
+            label = f'aria-labelledby="{cid}"'
+            capp = f'<p class="tcap" id="{cid}"><em>{cap}</em></p>'
+        else:
+            label = 'aria-label="Table"'
+            capp = ""
+        return (f'<div class="tbl"><div class="tablebox" tabindex="0" role="region" {label}>'
+                f'{table}</div>{capp}</div>')
+
+    html_body = re.sub(r"(<table>.*?</table>)(?:\s*<p><em>((?:Table) .*?)</em></p>)?",
+                       wrap_table, html_body, flags=re.S)
+    assert tcount[0] == 15, tcount[0]
+
+    # The callout before the Abstract keeps its own class.
+    html_body = html_body.replace("<blockquote>", '<blockquote class="callout">', 1)
+
+    # Footnote references: numbered superscript links.
+    def ref(mm):
+        n, k = mm.group(1), mm.group(2)
+        return (f'<sup class="fn"><a class="fnref" id="fnref-{n}-{k}" href="#fn-{n}" '
+                f'aria-label="Note {n}">{n}</a></sup>')
+
+    html_body = re.sub(r"QQFN(\d+)QQ(\d+)QQ", ref, html_body)
+
+    # Contents: h2 headings only.
+    h2s = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', html_body, re.S)
+    toc = ('<nav class="toc" aria-label="Contents"><ol>'
+           + "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in h2s)
+           + "</ol></nav>")
+
+    # The Notes heading and its intro sentence, then the notes.
+    intro_html = md_to_html(pypandoc, "## Notes\n\n" + notes_intro.strip())
+    nid = re.search(r'<h2 id="([^"]+)"', intro_html).group(1)
+    toc = toc.replace("</ol>", f'<li><a href="#{nid}">Notes</a></li></ol>')
+    items = []
+    for n, key in enumerate(order, 1):
+        backs = " ".join(
+            f'<a class="back" href="#fnref-{n}-{k}" aria-label="Back to where note {n} is used'
+            + (f' (use {k} of {uses[key]})' if uses[key] > 1 else "") + '">↩</a>'
+            for k in range(1, uses[key] + 1))
+        items.append(f'<li id="fn-{n}">{inline_html(pypandoc, defs[key])} {backs}</li>')
+    notes = intro_html + '\n<ol class="notes">\n' + "\n".join(items) + "\n</ol>"
+
+    # Header lines.
+    h1 = md_to_html(pypandoc, "# " + h1_md)
+    byline = f'<p class="byline">{inline_html(pypandoc, by_md)}</p>'
+    codeline = f'<p class="byline codedata">{inline_html(pypandoc, code_md)}</p>'
+    dl = f'<a class="lnk dl" href="{PDF_HREF}">Download the paper (PDF)</a>'
+
+    page = (SHELL_TOP
+            + f'    <header class="papertop">\n{h1}\n{byline}\n{codeline}\n{dl}\n{toc}\n    </header>\n'
+            + f'<article class="body">\n\n{html_body}\n{notes}\n\n</article>\n'
+            + f'    <div class="dlend">{dl}</div>'
+            + SHELL_BOTTOM)
+    PAGE.write_text(page, encoding="utf-8")
+    print(f"wrote {PAGE} ({len(page)} bytes), {len(order)} notes, {sum(uses.values())} uses, "
+          f"{len(figs)} figures, {tcount[0]} tables")
+
+
+def print_pdf():
+    from playwright.sync_api import sync_playwright
+    from pypdf import PdfReader, PdfWriter
+
+    docs = ROOT / "docs"
+
+    class Quiet(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *args):
+            pass
+
+    handler = functools.partial(Quiet, directory=str(docs))
+    with socketserver.TCPServer(("127.0.0.1", 0), handler) as srv:
+        port = srv.server_address[1]
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        tmp = PDF.with_suffix(".tmp.pdf")
+        try:
+            with sync_playwright() as p:
+                browser = p.chromium.launch()
+                pg = browser.new_page()
+                errs = []
+                pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+                pg.goto(f"http://127.0.0.1:{port}/beta/method/", wait_until="load")
+                # Lazy images further down would not load in a print; force them.
+                pg.evaluate("""()=>Promise.all([...document.images].map(i=>{
+                    i.loading="eager"; return i.decode();}))""")
+                pg.evaluate("""()=>Promise.all([document.fonts.load("800 20px Figtree"),
+                    document.fonts.load("400 16px 'Source Sans 3'"),
+                    document.fonts.load("600 16px 'Source Sans 3'")])""")
+                ok = pg.evaluate("""()=>[document.fonts.check("800 20px Figtree"),
+                                         document.fonts.check("400 16px 'Source Sans 3'")]""")
+                if not all(ok):
+                    sys.exit("web fonts did not load; not writing a PDF")
+                pg.emulate_media(media="print")
+                pg.pdf(path=str(tmp), prefer_css_page_size=True, print_background=True)
+                browser.close()
+                if errs:
+                    print("console errors:", errs)
+        finally:
+            srv.shutdown()
+    # Set title and author; leave creator and producer empty.
+    w = PdfWriter(clone_from=PdfReader(str(tmp)))
+    w.add_metadata({
+        "/Title": "An experimental daily forecast of bacteria risk at the San Pedro Creek mouth, Linda Mar",
+        "/Author": "J. Robert Wiese",
+        "/Creator": "", "/Producer": "", "/Subject": "",
+    })
+    with open(PDF, "wb") as f:
+        w.write(f)
+    tmp.unlink()
+    r = PdfReader(str(PDF))
+    print(f"wrote {PDF}: {len(r.pages)} pages, {PDF.stat().st_size} bytes")
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--pdf", action="store_true", help="print the page to PDF")
+    ap.add_argument("--no-page", action="store_true",
+                    help="skip rebuilding the page (use with --pdf)")
+    a = ap.parse_args()
+    try:
+        import pypandoc  # noqa: F401
+        have_pandoc = True
+    except ImportError:
+        have_pandoc = False
+    if a.no_page:
+        pass
+    elif have_pandoc:
+        build_page()
+    elif a.pdf:
+        print("pypandoc not available; using the page already on disk")
+    else:
+        sys.exit("pypandoc is required to build the page")
+    if a.pdf:
+        print_pdf()

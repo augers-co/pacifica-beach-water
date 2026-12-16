@@ -51,7 +51,7 @@
         <div class="cap" id="t-date"></div>
         <div class="odds">
           <div class="oddsbig" id="t-big"></div>
-          <div class="oddsline">tests fail the health standard on days like today.</div>
+          <div class="oddsline">tests fail the state limit on days like today.</div>
           <div class="farline" id="t-far"></div>
         </div>
         <div class="refbox" id="t-ref" hidden>
@@ -90,14 +90,21 @@
 
   <section id="levels" class="pad fsec" hidden>
     <h2>What the levels mean</h2>
-    <p class="t15">Each day's level comes from the forecast's estimate of the chance that the county's test at the creek mouth fails the state standard (over 104 per 100 mL). That chance is grouped into four levels.</p>
+    <p class="t15">Each day's level comes from the forecast's estimate of the chance that a test at the creek mouth would fail the state limit (over 104 per 100 mL). That chance is grouped into four levels, each named by how often tests failed on days like it.</p>
     <div class="lvtablewrap" role="region" aria-label="What the levels mean" tabindex="0">
       <table class="lvtable">
         <thead><tr><th>Level</th><th>Chance of failing</th><th>Past tests that failed</th><th>Far over</th></tr></thead>
         <tbody id="lvl-body"></tbody>
       </table>
     </div>
-    <p class="t15">"Usual" is usual for this beach: about 6 in 10 county tests have failed since 2022. "Far over" means above 312, three times the standard. The past-test figures come from 243 county tests from 2022 to 2026, each scored by a version of the model built without that year's tests. None of the levels means the water is safe.</p>
+    <p class="t15">"Far over" means above 312, three times the limit. The past-test figures come from 448 tests from 2022 to 2026, 243 by San Mateo County and 205 by Surfrider's volunteers, each scored by a version of the model built without that year's tests. Even at the lowest level, about 4 in 10 tests fail. No level means the water is safe.</p>
+  </section>
+
+  <section id="north" class="pad fsec">
+    <h2>Is it better north of the creek?</h2>
+    <p>About 200 yards north of the creek mouth, in front of the pump station, the county tests a second place. On the 96 mornings it tested both, from July 2024 to September 2026, the pump station failed on 7% and the creek mouth on 61%.</p>
+    <p class="t15">After rain the gap is smaller: the pump station failed on 25% of those mornings. On 30 November 2026 both places failed. This forecast is for the creek mouth only, and a lower share of failed tests does not mean the water is safe.</p>
+    <a class="lnk" href="learn/#s-north" style="align-self:flex-start">More on the two places</a>
   </section>
 
   <section id="behind" class="pad fsec" hidden>
@@ -109,13 +116,13 @@
         <div class="drvhead"><div class="drvtitle">Rain, 2 days and today</div><span class="badge" id="d-rain-badge" hidden></span></div>
         <div class="drvval"><span class="drvnum" id="d-rain-num"></span><span class="cap">over 2 days and today, estimated</span></div>
         <div id="d-rain-chart"></div>
-        <div class="t14m">Rain washes what is on the streets and in the pipes into the creek. Risk peaks in the first day or two.</div>
+        <div class="t14m">Tests fail more often after rain. The total covers the whole of today, so it includes rain forecast for tonight.</div>
       </div>
       <div class="drv" id="d-ground">
         <div class="drvhead"><div class="drvtitle">Ground wetness</div><span class="badge" id="d-ground-badge" hidden></span></div>
         <div class="drvval"><span class="drvnum" id="d-ground-num"></span><span class="cap" id="d-ground-sub"></span></div>
         <div id="d-ground-chart"></div>
-        <div class="t14m">Our stand-in for the water table. When it is low the weather is also warm and the creek is low. Drier ground has meant more failed tests. Estimated from rain; nothing measures it here today.</div>
+        <div class="t14m">An index calculated from past rain. It is lowest from August to October, when the weather is also warm and the creek is low. Tests fail more often when the ground is dry. It is not a reading of the water table.</div>
       </div>
       <div class="axis" id="axis-1"></div>
     </div>
@@ -137,7 +144,7 @@
         <div class="drvhead"><div class="drvtitle">Recent tests</div><span class="badge">For reference</span></div>
         <div class="drvval"><span class="drvnum" id="d-recent-num"></span><span class="cap" id="d-recent-sub"></span></div>
         <div id="d-recent-chart"></div>
-        <div class="t14m">A recent result shifts the odds for the next test by about 10 points. After two weeks it tells you almost nothing.</div>
+        <div class="t14m">In past tests, the most recent result ranked days barely better than a coin flip, so the forecast does not use it.</div>
       </div>
       <div class="axis" id="axis-2"></div>
     </div>
@@ -145,7 +152,7 @@
       <div><span style="background:#cfe0ea"></span>Estimated to date</div>
       <div><span style="background:#f5f6f7;border:1px solid #d5d9dc"></span>Forecast</div>
     </div>
-    <p class="t15">The forecast does not look at the calendar. Dry ground already tells it when the dry season has set in. Since 2022, tests from August to November have failed most often.</p>
+    <p class="t15">The forecast does not use the calendar. The ground index mostly marks the dry season. Since 2022, tests from August to November have failed most often.</p>
     <a class="lnk" href="explore/" style="align-self:flex-start">Compare these readings with every test since 2000</a>
   </section>
 
@@ -166,7 +173,7 @@
 
   <section class="pad fsec">
     <h2>Why it never says “safe”</h2>
-    <p>About 4 in 10 tests here come back under the limit. The forecast can say when that is less likely. It cannot say a day is safe: even at the lowest level 1 test in 3 fails, and a test is one sample at one moment.</p>
+    <p>Since 2022, about 1 in 3 tests here have come back under the limit. The forecast can say when that is less likely. It cannot say a day is safe: even at the lowest level about 4 in 10 tests fail, and a test is one sample at one moment.</p>
     <div class="cap">Tests that fail, by forecast level</div>
     <div class="lvbars" id="lv-bars"></div>
     <div class="cap" id="lv-cap" hidden></div>
@@ -199,7 +206,7 @@
   <nav class="pad linklist" aria-label="Learn more">
     <h2 style="margin:0 0 6px">Learn more</h2>
     <a class="navrow" href="learn/#s-tested"><span>What's being tested, and why</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#171717" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></a>
-    <a class="navrow" href="learn/#s-creek"><span>What's polluting the creek</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#171717" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></a>
+    <a class="navrow" href="learn/#s-creek"><span>Where the bacteria might come from</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#171717" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></a>
     <a class="navrow" href="learn/#s-health"><span>What it does to your health</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#171717" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></a>
     <a class="navrow" href="learn/#s-forecast"><span>How the forecast works</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#171717" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></a>
     <a class="navrow" href="learn/#s-improve"><span>Help improve it</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#171717" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></a>

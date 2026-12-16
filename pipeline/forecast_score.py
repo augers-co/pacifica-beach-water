@@ -14,7 +14,7 @@ row's result_source says so. Those results are provisional: once the state's
 copy has the day, its number is used instead.
 
 Rows: every test that has a forecast logged for it, and also every test after
-the last test the rule was fitted on (models/forecast_v0_1.json, data.last_test)
+the last test the live model was fitted on (models/, data.last_test)
 even without a logged forecast, so that each result the rule has never seen is
 scored at least with the recorded weather. forecast_logged says which.
 
@@ -38,10 +38,14 @@ and last (added 9 Dec 2026):
   forecast_logged                   1 if any forecast was logged for the day,
                                     0 for a test kept only because the rule
                                     never saw it
+  rule_version                      the version of the model used for
+                                    level_actual_weather: the one that issued the
+                                    day's forecast, or the live one if none was
+                                    logged (pipeline/live_model.py)
 
 Then prints a plain summary: the number of tests scored so far; for leads 0, 1
 and 3, how many tests fell in each level and the share that failed, beside the
-odds in models/forecast_v0_1.json (those odds come from the 2022-2026 record,
+odds in the live model's file (those odds come from the 2022-2026 record,
 held out; they are not a promise); and a ranking score (AUC) once at least 20
 tests at that lead have both outcomes. A test is "scored" once at least one
 forecast for its date is in the log. A second table covers every test after
@@ -67,13 +71,13 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # find forecast_rule even under python -I
-import forecast_rule as fr  # noqa: E402
+import forecast_rule as fr  # noqa: E402  (the county tests and the ranking score)
+import live_model as lm  # noqa: E402  (the model that issued each forecast, by version)
 
 ROOT = Path(__file__).resolve().parent.parent
 DB = ROOT / "data" / "pacifica.db"
 LOG = ROOT / "open-data" / "forecast_log.csv"
 OUT = ROOT / "open-data" / "forecast_scored.csv"
-MODEL = ROOT / "models" / "forecast_v0_1.json"
 
 LEADS = range(7)
 SUMMARY_LEADS = (0, 1, 3)
@@ -173,7 +177,7 @@ def main():
     finally:
         con.close()
     log = read_log()
-    fitted_through = json.loads(MODEL.read_text())["data"]["last_test"]
+    fitted_through = lm.model()["data"]["last_test"]
 
     rows = []
     for _, t in tests.iterrows():
@@ -187,11 +191,13 @@ def main():
         for k in LEADS:
             row[f"level_lead{k}"] = log[(d, k)]["level"] if (d, k) in log else ""
         # what actually happened, and what the rule gives with it
-        p_act = float(fr.chance(t.rain3, t.ground))
+        # the rule is the version that issued the shortest-lead forecast for the day (the live one if none was logged)
+        version = next((log[(d, k)]["rule_version"] for k in LEADS if (d, k) in log), lm.VERSION)
+        p_act = lm.chance(t.rain3, t.ground, version)
         row["rain3_actual_mm"] = f"{t.rain3:.2f}"
         row["ground_actual"] = f"{t.ground:.3f}"
         row["chance_actual_weather"] = f"{p_act:.3f}"
-        row["level_actual_weather"] = fr.level(round(p_act, 3))
+        row["level_actual_weather"] = lm.level(round(p_act, 3), version)
         for k in ERROR_LEADS:
             logged = num(log[(d, k)]["rain3_mm"]) if (d, k) in log else None
             row[f"rain3_error_mm_lead{k}"] = fmt(None if logged is None else logged - t.rain3, 2)
@@ -203,6 +209,7 @@ def main():
         row["sun_actual_mj_m2"] = fmt(actual_m, 2)
         row["result_source"] = t.source
         row["forecast_logged"] = int(has_forecast)
+        row["rule_version"] = version
         rows.append(row)
 
     n_logged = sum(r["forecast_logged"] for r in rows)
@@ -222,7 +229,7 @@ def main():
                + ["rain3_actual_mm", "ground_actual", "chance_actual_weather", "level_actual_weather"]
                + [f"rain3_error_mm_lead{k}" for k in ERROR_LEADS]
                + ["temp_mean_c_lead1", "temp_mean_actual_c", "sun_mj_m2_lead1", "sun_actual_mj_m2"]
-               + ["result_source", "forecast_logged"])
+               + ["result_source", "forecast_logged", "rule_version"])
     OUT.parent.mkdir(exist_ok=True)
     with open(OUT, "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=columns, lineterminator="\n")
@@ -230,7 +237,10 @@ def main():
         w.writerows(rows)
     print(f"Wrote {OUT.relative_to(ROOT)}")
 
-    stated = {r["level"]: r for r in json.loads(MODEL.read_text())["held_out"]["level_table"]}
+    stated, names = lm.odds(), [n for n, _ in lm.levels()]
+
+    def key(name):
+        return lm.key_of(name) if name else ""
     for k in SUMMARY_LEADS:
         sub = [r for r in rows if r[f"level_lead{k}"]]
         print(f"\nForecast {k} day(s) ahead: {len(sub)} tests")
@@ -238,9 +248,9 @@ def main():
             print("  none yet")
             continue
         print(f"  {'level':17} {'tests':>5} {'share failed':>13}   odds stated in the model file")
-        for name, _ in fr.LEVELS:
-            g = [r for r in sub if r[f"level_lead{k}"] == name]
-            s = stated.get(name, {})
+        for lk, name in zip(lm.KEYS, names):
+            g = [r for r in sub if key(r[f"level_lead{k}"]) == lk]
+            s = stated.get(lk, {})
             odds = f"{s['pct_fail']:.0%} failed (n={s['n']})" if s.get("pct_fail") is not None else "n/a"
             print(f"  {name:17} {len(g):>5} {share(g, 'failed'):>13}   {odds}")
         y = [r["failed"] for r in sub]
@@ -256,9 +266,9 @@ def main():
           f"weather: {len(unseen)} tests")
     if unseen:
         print(f"  {'level':17} {'tests':>5} {'share failed':>13}   odds stated in the model file")
-        for name, _ in fr.LEVELS:
-            g = [r for r in unseen if r["level_actual_weather"] == name]
-            s = stated.get(name, {})
+        for lk, name in zip(lm.KEYS, names):
+            g = [r for r in unseen if key(r["level_actual_weather"]) == lk]
+            s = stated.get(lk, {})
             odds = f"{s['pct_fail']:.0%} failed (n={s['n']})" if s.get("pct_fail") is not None else "n/a"
             print(f"  {name:17} {len(g):>5} {share(g, 'failed'):>13}   {odds}")
         for r in unseen:
@@ -274,7 +284,7 @@ def main():
         if not sub:
             print("    none yet")
             continue
-        changed = sum(r[f"level_lead{k}"] != r["level_actual_weather"] for r in sub)
+        changed = sum(key(r[f"level_lead{k}"]) != key(r["level_actual_weather"]) for r in sub)
         print(f"    level changed between as issued and actual weather: {changed} of {len(sub)}")
         errs = [float(r[f"rain3_error_mm_lead{k}"]) for r in sub if r.get(f"rain3_error_mm_lead{k}", "") != ""]
         if errs:
@@ -285,9 +295,9 @@ def main():
                   f"average {sum(errs) / len(errs):+.1f} (plus means more rain was forecast than fell)")
         print(f"    {'level':17} {'as issued':>22} {'actual weather':>22}")
         print(f"    {'':17} {'tests':>8} {'failed':>12} {'tests':>8} {'failed':>12}")
-        for name, _ in fr.LEVELS:
-            a = [r for r in sub if r[f"level_lead{k}"] == name]
-            b = [r for r in sub if r["level_actual_weather"] == name]
+        for lk, name in zip(lm.KEYS, names):
+            a = [r for r in sub if key(r[f"level_lead{k}"]) == lk]
+            b = [r for r in sub if key(r["level_actual_weather"]) == lk]
             print(f"    {name:17} {len(a):>8} {share(a, 'failed'):>12} {len(b):>8} {share(b, 'failed'):>12}")
     return 0
 

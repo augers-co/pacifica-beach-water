@@ -28,7 +28,7 @@ is renamed, removed or given a new meaning. Ignore fields you do not know. A
 breaking change would get a new folder (`v2/`) and `"schema": 2`.
 
 Every file also has `generated_at` (when the file was written, UTC, ISO 8601)
-and `rule_version` (the version of the forecast rule, now `"0.1"`). A file is
+and `rule_version` (the version of the forecast rule, now `"0.2"`; `"0.1"` before the forecast of 16 December 2026). A file is
 not rewritten when nothing but `generated_at` would change, so `generated_at`
 is the last time the content changed, not the last time the job ran.
 
@@ -53,18 +53,18 @@ runs, so a missed day can leave `stale: false` in an old file.
 | `days` | Seven entries, today and the next six days. |
 | `days[].date` | The day forecast (Pacific). |
 | `days[].lead_days` | Days ahead of `issue_date`, 0 to 6. |
-| `days[].level` | The level in words: `lower than usual`, `usual`, `high`, `very high`. |
-| `days[].level_key` | The same as a key: `lower`, `usual`, `high`, `very_high`. |
-| `days[].chance` | The rule's chance, 0 to 1, that a county test on that day would fail (be over 104 MPN per 100 mL). |
+| `days[].level` | The level in words, named by how often tests failed on days like it: `about 4 in 10`, `about 6 in 10`, `about 8 in 10`, `about 9 in 10`. Version 0.1 named the same four levels `lower than usual`, `usual`, `high` and `very high`; a forecast keeps the name it was issued with. |
+| `days[].level_key` | The same as a key: `lower`, `usual`, `high`, `very_high`. The keys and the cut-offs (50%, 70%, 85%) are the same in every version. |
+| `days[].chance` | The model's chance, 0 to 1, that a test at the creek mouth on that day would fail (be over 104 MPN per 100 mL). |
 | `days[].fail_share` | In the 2022-2026 record, the share of tests at this level that failed (0 to 1). |
 | `days[].far_over_share` | The same, for tests far over the standard (over 312). |
 | `days[].inputs.rain3_mm` | Rain on that day and the two days before, mm. |
 | `days[].inputs.rain3_forecast_mm` | The part of `rain3_mm` that is forecast rather than measured, mm. |
 | `days[].inputs.ground_idx` | How wet the valley's ground is, an index built from rain alone (no unit). |
 | `days[].weather` | The weather forecast logged with it; `null` where the service gave no value. `rain_day0_mm`, `rain_day1_mm`, `rain_day2_mm` (mm: that day, the day before, two days before) and `rain_day0_src` .. `rain_day2_src` (`archive`, `recent` or `forecast`); `rain_prob_max_pct` (%); `temp_mean_c`, `temp_max_c`, `temp_min_c` (degrees C); `sun_mj_m2` (sunshine, MJ per square metre); `wind_max_kmh` (km/h); `wind_dir_deg`, `wave_dir_deg` (degrees, direction it comes from); `wave_height_max_m` (m); `wave_period_max_s` (s); `sea_temp_c` (degrees C); `sea_lat`, `sea_lon` (the sea point used); `weather_source` (text). |
-| `days[].beyond_experience` | True when that day's inputs are outside what the rule was fitted on: more rain over three days, or a higher ground index, than in any of the 243 tests it was fitted on. Treat the chance with extra caution. |
+| `days[].beyond_experience` | True when that day's inputs are outside what the rule was fitted on: more rain over three days, or a higher ground index, than in any of the 448 tests it was fitted on. Treat the chance with extra caution. |
 | `days[].beyond_reason` | A short sentence saying why, or `null`. |
-| `days[].push.rain3`, `days[].push.ground` | How much each of the rule's two inputs moves that day's `chance`, compared with the same day if that one input were at its median in the 243 tests the rule was fitted on (the other input unchanged). `points`: the difference in percentage points (positive means the input raises the chance). `direction`: `up`, `down` or `none`. `size`: `none` (under 2 points), `a_little` (2 to under 10) or `clear` (10 or more). This describes the rule's arithmetic only; it does not say what causes a failed test. |
+| `days[].push.rain3`, `days[].push.ground` | How much each of the rule's two inputs moves that day's `chance`, compared with the same day if that one input were at its median in the 448 tests the rule was fitted on (the other input unchanged). `points`: the difference in percentage points (positive means the input raises the chance). `direction`: `up`, `down` or `none`. `size`: `none` (under 2 points), `a_little` (2 to under 10) or `clear` (10 or more). This describes the rule's arithmetic only; it does not say what causes a failed test. |
 | `days[].ground_normal` | That day's `ground_idx` beside its normal for the date, or `null`. `normal_idx`: the average ground index on the same day of the water year (October 1 is day 1, counted as in `pipeline/features.py`) across every year in `open-data/daily_rain_and_ground.csv` from `normal_from` to `normal_to` (the first months of 1998 are left out because the index starts from zero there). `years`: how many years went into the average. `pct_of_normal`: `ground_idx` as a per cent of `normal_idx`. `compared_to_normal`: `below` (under 70%), `near` (70% to 130%) or `above` (over 130%); the same cut-offs the project uses for dry and wet winters (`docs/inferences.md`, section 11). |
 | `push_reference` | The medians used by `push`: `rain3_mm` and `ground_idx` among the `tests` the rule was fitted on (`open-data/rule_v0_1_worked.csv`). |
 
@@ -142,8 +142,8 @@ used from then on. These are past results, not current conditions.
 
 The Surfrider series is only the latest enterococcus result at Surfrider's
 creek-mouth site ("Linda Mar Beach/San Pedro Creek"), the highest of that day,
-judged against the freshwater standard of 110 that the project's page uses for
-this site (`docs/inferences.md`, section 8). Surfrider's results are not
+judged by the ocean limit of 104, as in the paper (Section 2.1). Until 15 December
+2026 it was judged by the freshwater value of 110. Surfrider's results are not
 redistributed here: for the data, go to https://bwtf.surfrider.org/. Nothing
 from the Linda Mar Water Quality Coalition's own results is in these files; see
 https://www.lindamarwaterquality.org/test-results.
@@ -161,6 +161,7 @@ forecast did, including tests read from the county's weekly results files
 | `tests[].compared_to_standard` | `over` or `under` 104. |
 | `tests[].far_over` | True if over 312. |
 | `tests[].forecasts.lead0`, `.lead1`, `.lead3` | The `level`, `level_key` and `chance` logged that many days ahead, or `null`. |
+| `tests[].forecasts.lead*.rule_version` | The version of the model that issued that forecast. |
 | `tests[].rain_assumed_mm` | The rain, in mm, that the lead-0 forecast used: the model's estimate for the two days before plus the forecast for the day. |
 | `tests[].rain_recorded_mm` | The same three days of rain, in mm, as recorded afterwards (the model estimate), as `pipeline/forecast_score.py` computes it. |
 | `tests[].level_with_recorded_rain` | The level the same rule gives with the recorded rain, or `null`. |

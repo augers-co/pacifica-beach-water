@@ -126,7 +126,7 @@ section + .note13{margin-top:14px;} .note13 + .issued{margin-top:8px;}
 .wkday.now{background:#f5f6f7;}
 .wkday b{font-family:var(--fhead); font-size:13px; font-weight:800; color:#171717;}
 .wkblock{display:flex; flex-direction:column; gap:6px;}
-.rk{height:38px; border-radius:8px; font-family:var(--fhead); font-size:10px; font-weight:800; letter-spacing:0.02em; line-height:1.05; display:flex; align-items:center; justify-content:center; color:#171717; text-transform:uppercase; border:2px solid transparent;}
+.rk{height:38px; border-radius:8px; font-family:var(--fhead); font-size:11px; font-weight:800; line-height:1.05; display:flex; align-items:center; justify-content:center; color:#171717; white-space:nowrap; border:2px solid transparent;}
 .rk.solid{color:#171717; border-color:transparent;}
 .rk.out{background:#fff;}
 .rainc{display:flex; flex-direction:column; gap:4px;}
@@ -191,3 +191,4 @@ section + .note13{margin-top:14px;} .note13 + .issued{margin-top:8px;}
 .lvtable th:first-child, .lvtable td:first-child{padding-left:10px;} .lvtable th:last-child, .lvtable td:last-child{padding-right:10px;}
 .lvtable .numc{font-family:var(--fhead); font-weight:800;}
 .lvtable .lvl{display:inline-block; font-size:10.5px; padding:4px 8px; white-space:normal; line-height:1.15;}
+.lvtable .lvl{white-space:nowrap; text-transform:none; letter-spacing:0; padding-left:9px; padding-right:9px;}

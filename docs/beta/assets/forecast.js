@@ -11,10 +11,10 @@
 
   // Colours, meter length and label colour for each level key (from the board).
   var LV = {
-    lower:     { word: "Lower than usual", label: "#3f6478", fill: "#8fb0c2", rgb: "143, 176, 194", n: 1, ink: "#171717" },
-    usual:     { word: "Usual",            label: "#9a6a1f", fill: "#f0b46a", rgb: "240, 180, 106", n: 2, ink: "#171717" },
-    high:      { word: "High",             label: "#c2500a", fill: "#ee7d2b", rgb: "238, 125, 43",  n: 3, ink: "#171717" },
-    very_high: { word: "Very high",        label: "#c4281a", fill: "#d43a24", rgb: "212, 58, 36",   n: 4, ink: "#ffffff" }
+    lower:     { word: "About 4 in 10", short: "4 in 10", label: "#3f6478", fill: "#8fb0c2", rgb: "143, 176, 194", n: 1, ink: "#171717" },
+    usual:     { word: "About 6 in 10", short: "6 in 10", label: "#9a6a1f", fill: "#f0b46a", rgb: "240, 180, 106", n: 2, ink: "#171717" },
+    high:      { word: "About 8 in 10", short: "8 in 10", label: "#c2500a", fill: "#ee7d2b", rgb: "238, 125, 43",  n: 3, ink: "#171717" },
+    very_high: { word: "About 9 in 10", short: "9 in 10", label: "#c4281a", fill: "#d43a24", rgb: "212, 58, 36",   n: 4, ink: "#ffffff" }
   };
   // Where each results series was taken and by whom, in the board's words.
   var SERIES = {
@@ -215,16 +215,18 @@
     var card = $("tcard");
     card.style.borderColor = lv.fill;
     card.style.boxShadow = "0 0 0 4px rgba(" + lv.rgb + ", 0.16), 0 10px 32px rgba(" + lv.rgb + ", 0.28)";
-    var l = $("t-level"); l.textContent = lv.word; l.style.color = lv.label;
+    var l = $("t-level"); l.textContent = "Level " + lv.n + " of 4"; l.style.color = lv.label;
     var m = $("t-meter"); m.textContent = "";
     for (var i = 0; i < 4; i++) { var seg = el("i"); if (i < lv.n) seg.style.background = lv.fill; m.appendChild(seg); }
     show("t-beyond", d.beyond_experience === true);
     $("t-date").textContent = "Today · " + longDate(d.date) + " · forecasted bacteria risk";
-    var big = $("t-big"), o = odds(d.fail_share);
+    // the level's own name, as in the paper: "about 8 in 10 tests fail ..."
+    var big = $("t-big");
     big.textContent = "";
-    if (o.almost) big.appendChild(el("span", "almost", "almost "));
-    big.appendChild(document.createTextNode(o.text));
-    $("t-far").textContent = odds(d.far_over_share).text + " come back far over levels deemed safe for human exposure.";
+    big.appendChild(el("span", "almost", "about "));
+    big.appendChild(document.createTextNode(lv.short));
+    var far = odds(d.far_over_share).text;
+    $("t-far").textContent = (/^fewer/.test(far) ? "F" + far.slice(1) : "About " + far) + " come back far over: more than three times the limit.";
 
     // latest measured level: shown as a reference only while a test is under a week old
     var r = newestResult(res);
@@ -341,11 +343,10 @@
       var c = el("div", "wkday" + (i === 0 ? " now" : "")); c.appendChild(el("div", null, dow(d.date))); c.appendChild(el("b", null, String(dnum(d.date)))); days.appendChild(c);
 
       var lv = LV[d.level_key] || LV.usual, cell = el("div", "rk");
-      var words = lv.word.toUpperCase().split(" ");
-      words.forEach(function (wd, k) { if (k) cell.appendChild(document.createElement("br")); cell.appendChild(document.createTextNode(wd)); });
+      cell.textContent = lv.short;
       if (d.lead_days <= 3) { cell.style.background = lv.fill; cell.style.color = lv.ink; }
       else { cell.className += " out"; cell.style.borderColor = lv.fill; }
-      cell.setAttribute("title", d.beyond_experience === true ? lv.word + ". " + BEYOND : lv.word);
+      cell.setAttribute("title", lv.word + " tests fail on days like this." + (d.beyond_experience === true ? " " + BEYOND : ""));
       risk.appendChild(cell);
 
       var rc = el("div", "rainc"), mm = d.weather ? d.weather.rain_day0_mm : null, v = el("div", "rainv");
@@ -463,7 +464,7 @@
       $("last8-cap").textContent = shortDate(lm.recent[0].date) + " to " + shortDate(lm.recent[lm.recent.length - 1].date) +
         ", the latest county tests. " + (firstProv ? "Results from " + shortDate(firstProv.date) +
         " on come from the county's weekly tables and are provisional until the state's database has them. " : "") +
-        "Red failed the health standard of " + LIMIT + ".";
+        "Red failed the state limit of " + LIMIT + ".";
       show("last8", true);
     }
   }
@@ -500,7 +501,7 @@
       fill.style.width = pct + "%"; fill.style.background = k.fill;
       track.appendChild(fill); item.appendChild(head); item.appendChild(track); box.appendChild(item);
     });
-    if (total) { $("lv-cap").textContent = total + " county tests in the ocean at the creek mouth, 2022 to 2026."; show("lv-cap", true); }
+    if (total) { $("lv-cap").textContent = total + " tests at the creek mouth by San Mateo County and Surfrider's volunteers, 2022 to 2026."; show("lv-cap", true); }
   }
 
   function renderTrack(tr) {
@@ -514,7 +515,7 @@
       var g = tests.filter(function (t) { return t.forecasts.lead0.level_key === k; });
       if (!g.length) return;
       var failed = g.filter(function (t) { return t.compared_to_standard === "over"; }).length;
-      lines.push("Forecast " + LV[k].word.toLowerCase() + ": " + g.length + (g.length === 1 ? " test, " : " tests, ") + failed + " failed.");
+      lines.push("At " + LV[k].word.toLowerCase() + ": " + g.length + (g.length === 1 ? " test, " : " tests, ") + failed + " failed.");
     });
     $("tr-counts").textContent = lines.join(" ");
     show("tr-counts", true);

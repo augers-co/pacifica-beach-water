@@ -249,7 +249,7 @@ window.PBEngine = function(DATA, BASEMAP){
     if(LAY.bact&&sampleOn.has("creek")&&anOn.has("ent")) s+=`<g id="g-creeke">${dots(DATA.creek.filter(p=>p.ent!=null).map(p=>({d:p.d,v:p.ent})),"bact",110,"creek","ent")}</g>`;
     if(LAY.bact&&sampleOn.has("beach")&&anOn.has("ent")) s+=`<g id="g-beachd">${dots(DATA.beach,"bact",104,"beach","ent")}</g>`;
     if(LAY.bact&&sampleOn.has("beach")&&anOn.has("ec")) s+=`<g id="g-beache">${dots(DATA.beach.filter(p=>p.ec!=null).map(p=>({d:p.d,v:p.ec})),"bact",320,"beach","ec")}</g>`;
-    if(LAY.bact&&sampleOn.has("bwtf")&&anOn.has("ent")) s+=`<g id="g-bwtf">${dots(DATA.bwtf,"bact",110,"bwtf","ent")}</g>`;
+    if(LAY.bact&&sampleOn.has("bwtf")&&anOn.has("ent")) s+=`<g id="g-bwtf">${dots(DATA.bwtf,"bact",104,"bwtf","ent")}</g>`;
     if(LAY.bact){ const mk=(d0,lab,on2,anch)=>{ if(!on2) return; const ci=idxOf.get(d0); if(ci==null) return;
         const xx=X(ci)-6;
         s+=`<line x1="${xx}" x2="${xx}" y1="${LAY.bact.y0+4}" y2="${LAY.bact.y0+LAY.bact.h-4}" stroke="${css('--muted')}" opacity=".35" stroke-dasharray="2 3"></line>
@@ -540,7 +540,7 @@ window.PBEngine = function(DATA, BASEMAP){
         shows:GLY_D+' filled = enterococcus (standard 104) · '+GLY_R+' ring = E. coli (standard 320) · '+OVR+'. Tide at the sampling time appears in the data display below the graph.'},
       bwtf:{lat:37.596172,lon:-122.505586,name:"Creek mouth — Surfrider BWTF",
         info:"Surfrider SMC Blue Water Task Force · enterococcus · since Dec 2013 — the only creek record reaching before the county station (Sep 2015) and the Highway 1 bridge work. Same reach as SPCM, an independent program.",
-        shows:GLY_D+' filled = enterococcus (standard 110) · '+OVR+'. Off by default — turn on to extend the creek record back through 2014.'}};
+        shows:GLY_D+' filled = enterococcus (standard 104) · '+OVR+'. Off by default — turn on to extend the creek record back through 2014.'}};
     const SINFO={
       LMMS:"Coalition volunteers · weekly since Jul 2024 · E. coli + enterococcus. Most upstream site — top of the urban reach; water arriving from the parkland forks.",
       ADMS:"Coalition volunteers · weekly since Jul 2024 · E. coli + enterococcus. Mid-valley, at the historic Sanchez Adobe — upstream of the reach where the dry-weather load enters.",
@@ -592,7 +592,7 @@ window.PBEngine = function(DATA, BASEMAP){
         return lab(x,SERCOL[x])+" "+[...anOn].filter(a2=>st[x][a2]!=null).map(a2=>{
           const v=st[x][a2], ov=v>stdFor(x,a2); return `${a2==="ent"?"ent":"E.coli"} <b class="${(!idm&&ov)?'over':''}">${v}</b>${ov?'✕':''}`; }).join(" / "); });
       if(parts.length) h+=`<span>sites (coalition): ${parts.join(" · ")}</span>`; }
-    if(sampleOn.has("bwtf")){ const w=bwBy.get(r.d); if(w) h+=`<span>${lab("creek mouth (Surfrider)","--bwtf")} <b class="${(!idm&&w.v>110)?'over':''}">${w.v}</b>${w.v>110?' ✕':''} <i style="font-style:normal;color:var(--muted)">(entero)</i></span>`; }
+    if(sampleOn.has("bwtf")){ const w=bwBy.get(r.d); if(w) h+=`<span>${lab("creek mouth (Surfrider)","--bwtf")} <b class="${(!idm&&w.v>104)?'over':''}">${w.v}</b>${w.v>104?' ✕':''} <i style="font-style:normal;color:var(--muted)">(entero)</i></span>`; }
     if(sp) h+=`<span class="over">▲ spill ${sp.gal.toLocaleString()} gal — ${esc(sp.loc)}</span>`;
     h+=conds;
     const dtx=document.getElementById("dtext"); if(dtx) dtx.innerHTML=h+(/county|Surfrider|coalition|sites/i.test(h)?' <i style="font-style:normal;color:var(--muted)">· bacteria in MPN per 100 mL · \u2715 = over the health standard</i>':""); curI=i;

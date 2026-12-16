@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-19T19:29:07Z",
-  "rule_version": "0.1",
+  "generated_at": "2026-12-16T02:21:24Z",
+  "rule_version": "0.2",
   "standard": {
     "analyte": "enterococcus",
     "unit": "MPN per 100 mL",
@@ -9,49 +9,49 @@
     "far_over_above": 312.0,
     "text": "A test fails when it is over 104 MPN per 100 mL (single sample); far over means above 312."
   },
-  "levels_note": "chance_min is included in the level and chance_max is not (except 1.0). tests, fail_share and far_over_share come from the 2022-2026 record, each year predicted from a fit on the other years; they are not a promise.",
+  "levels_note": "chance_min is included in the level and chance_max is not (except 1.0). tests, fail_share and far_over_share come from the 2022-2026 record, each year predicted from a fit on the other years; they are not a promise. Forecasts issued before 16 December 2026 came from version 0.1, whose levels had the same cut-offs and other names.",
   "levels": [
     {
       "key": "lower",
-      "name": "lower than usual",
+      "name": "about 4 in 10",
       "chance_min": 0.0,
       "chance_max": 0.5,
-      "tests": 74,
-      "fail_share": 0.365,
-      "far_over_share": 0.081
+      "tests": 118,
+      "fail_share": 0.424,
+      "far_over_share": 0.119
     },
     {
       "key": "usual",
-      "name": "usual",
+      "name": "about 6 in 10",
       "chance_min": 0.5,
       "chance_max": 0.7,
-      "tests": 64,
-      "fail_share": 0.625,
-      "far_over_share": 0.125
+      "tests": 122,
+      "fail_share": 0.59,
+      "far_over_share": 0.131
     },
     {
       "key": "high",
-      "name": "high",
+      "name": "about 8 in 10",
       "chance_min": 0.7,
       "chance_max": 0.85,
-      "tests": 74,
-      "fail_share": 0.757,
-      "far_over_share": 0.351
+      "tests": 153,
+      "fail_share": 0.778,
+      "far_over_share": 0.359
     },
     {
       "key": "very_high",
-      "name": "very high",
+      "name": "about 9 in 10",
       "chance_min": 0.85,
       "chance_max": 1.0,
-      "tests": 31,
-      "fail_share": 0.871,
-      "far_over_share": 0.677
+      "tests": 55,
+      "fail_share": 0.873,
+      "far_over_share": 0.691
     }
   ],
   "caveats": [
     "This forecast is experimental.",
     "It is not an official advisory.",
     "None of the levels means the water is safe.",
-    "It estimates the chance that a county test fails; it does not predict illness."
+    "It estimates the chance that a test at the creek mouth fails; it does not predict illness."
   ]
 }

@@ -13,6 +13,33 @@ Blue Water Task Force and the Linda Mar Water Quality Coalition do their own
 sampling, and the state, NOAA, USGS and Open-Meteo supply the other records.
 We did none of the sampling.
 
+## Two versions of the model
+
+The forecast from 16 December 2026 on is issued by **version 0.2**, the model in
+the [paper](https://augers-co.github.io/pacifica-beach-water/beta/method/):
+
+`z = 2.066 + 0.628 x ln(1 + rain3_mm) - 1.239 x log10(ground_idx)`, with `ground_idx` raised to 1 if it is below 1;
+`chance = 1 / (1 + e^(-z))`
+
+It is fitted to 448 tests at the creek mouth, 243 by the county and 205 by
+Surfrider. Surfrider's results are not copied here, so
+[`docs/review/refit/REPLICATE.md`](../docs/review/refit/REPLICATE.md) says how to
+get them from Surfrider's own site and rebuild the model. Any row of
+`forecast_log.csv` marked `0.2` can be checked in a spreadsheet with the equation
+above. The model file is `models/forecast_v0_2.json`.
+
+**Version 0.1** was fitted to the county's 243 tests alone and issued the
+forecasts from 19 November to 15 December 2026. It is kept exactly as it was, and
+the worked file and the three checks below are for it. Both versions cut the four
+levels at chances of 50%, 70% and 85%; only the names changed.
+
+| Chance | Version 0.1 | Version 0.2 |
+|---|---|---|
+| under 50% | lower than usual | about 4 in 10 |
+| 50% to 70% | usual | about 6 in 10 |
+| 70% to 85% | high | about 8 in 10 |
+| 85% and over | very high | about 9 in 10 |
+
 ## What is in this folder
 
 | File | What it is |
@@ -54,7 +81,7 @@ added to, never edited.
 | `chance_held_out` | worked | The same chance, but worked out with every test from that calendar year left out when fitting the equation. This is the fairer test of whether the rule works. |
 | `issued_at_utc`, `issue_date` | log | When the forecasts were written (UTC), and that day's date in Pacific time. Seven rows are written each day, one per target date. |
 | `target_date`, `lead_days` | log | The day being forecast, and how many days ahead of `issue_date` it is (0 to 6). |
-| `rain3_mm`, `rain3_forecast_mm`, `ground_idx`, `chance`, `level`, `rule_version` | log | The rule's inputs and result, as in the worked file. `rain3_forecast_mm` is the part of `rain3_mm` that was forecast rather than measured. |
+| `rain3_mm`, `rain3_forecast_mm`, `ground_idx`, `chance`, `level`, `rule_version` | log | The model's inputs and result, and the version that gave it. A row is never changed afterwards. `rain3_forecast_mm` is the part of `rain3_mm` that was forecast rather than measured. |
 | `rain_day0_mm`, `rain_day1_mm`, `rain_day2_mm` | log | The three daily rain values (mm) that add up to `rain3_mm`: the target day, the day before, and two days before. |
 | `rain_day0_src`, `rain_day1_src`, `rain_day2_src` | log | Where each of those came from: `archive` (the rain archive), `recent` (the forecast service's estimate for a past day the archive does not have yet), or `forecast`. |
 | `rain_prob_max_pct` | log | The forecast's highest chance of rain that day, per cent. |
@@ -72,6 +99,7 @@ added to, never edited.
 | `temp_mean_c_lead1`, `temp_mean_actual_c`, `sun_mj_m2_lead1`, `sun_actual_mj_m2` | scored | The temperature and sunshine forecast logged one day ahead, beside what the archive says happened. |
 | `result_source` | scored | Added 9 Dec 2026. `state` (the state's public database) or `county weekly file`: the county's own weekly results table, posted about two days after the sample (https://drive.google.com/drive/folders/171NAXgey8FhasyTF34tdYJafFUIFNhK-). A `county weekly file` result is provisional; the state's number replaces it once the state's copy has the day. |
 | `forecast_logged` | scored | Added 9 Dec 2026. 1 if a forecast was logged for the day; 0 for a test after the frozen record that came before the log began, kept so that every result the rule never saw is scored with the actual weather. |
+| `rule_version` | scored | The version of the model used for `chance_actual_weather` and `level_actual_weather`: the one that issued the day's forecast, or the one now in use if none was logged. |
 
 A blank cell means no value was available.
 
@@ -118,6 +146,9 @@ their own sampling, and we are grateful to all of them. We did none of the sampl
 - Credit: U.S. Geological Survey.
 
 ## Check it yourself
+
+These three checks are for version 0.1. For version 0.2, the model now in use, see
+"Two versions of the model" above.
 
 ### a. No code: a spreadsheet
 

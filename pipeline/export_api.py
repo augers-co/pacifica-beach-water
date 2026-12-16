@@ -60,7 +60,8 @@ from zoneinfo import ZoneInfo
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # find forecast_rule even under python -I
-import forecast_rule as fr  # noqa: E402
+import forecast_rule as fr  # noqa: E402  (the standard and the far-over line)
+import live_model as lm  # noqa: E402  (the model that issues the forecast, by version)
 import forecast_log as fl  # noqa: E402  (the same Open-Meteo calls and index recurrence)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -68,9 +69,7 @@ DB = ROOT / "data" / "pacifica.db"
 OPEN = ROOT / "open-data"
 LOG = OPEN / "forecast_log.csv"
 SCORED = OPEN / "forecast_scored.csv"
-FROZEN = OPEN / "rule_v0_1_worked.csv"
 DAILY_CSV = OPEN / "daily_rain_and_ground.csv"
-MODEL = ROOT / "models" / "forecast_v0_1.json"
 OUT = ROOT / "docs" / "api" / "v1"
 
 SCHEMA = 1
@@ -79,16 +78,14 @@ BASE_URL = "https://augers-co.github.io/pacifica-beach-water/api/v1/"
 REPO_URL = "https://github.com/augers-co/pacifica-beach-water"
 COUNTY_ADVISORIES = "https://www.smchealth.org/beaches"
 
-LEVEL_KEYS = {"lower than usual": "lower", "usual": "usual", "high": "high", "very high": "very_high"}
 CAVEATS = [
     "This forecast is experimental.",
     "It is not an official advisory.",
     "None of the levels means the water is safe.",
-    "It estimates the chance that a county test fails; it does not predict illness.",
+    "It estimates the chance that a test at the creek mouth fails; it does not predict illness.",
 ]
-# "beyond_experience" uses two range checks against the frozen fitted record
-# (see beyond()). A third check, "rain3 over 10 mm with ground index under 50",
-# was considered and left out: 5 of the 243 fitted tests have exactly that.
+# "beyond_experience" uses two range checks against the tests the model was
+# fitted on (see beyond()).
 WEATHER_TEXT = {"rain_day0_src", "rain_day1_src", "rain_day2_src", "weather_source"}
 SCORED_LEADS = (0, 1, 3)
 SAMPLED_BY = "San Mateo County Environmental Health"
@@ -98,14 +95,13 @@ COUNTY_SOURCE = "https://data.ca.gov/dataset/surface-water-fecal-indicator-bacte
 COUNTY_WEEKLY_SOURCE = "https://drive.google.com/drive/folders/171NAXgey8FhasyTF34tdYJafFUIFNhK-"
 SOURCE_STATE, SOURCE_WEEKLY = "state database", "county weekly results file"
 
-# Surfrider's creek-mouth site. Only the latest result is published here; the
-# standard is the freshwater 110 the public page already uses for this series
-# (docs/inferences.md section 8: the brackish mouth is judged as fresh water).
+# Surfrider's creek-mouth site. Only the latest result is published here. It is
+# judged by the ocean limit of 104, as in the paper (Section 2.1).
 SURFRIDER = dict(key="surfrider_creek_mouth_enterococcus",
                  station="Beach at creek mouth (Surfrider site Linda Mar Beach/San Pedro Creek)",
                  site_name="Linda Mar Beach/San Pedro Creek",
                  sampled_by="Surfrider Foundation Blue Water Task Force, San Mateo County chapter",
-                 source_url="https://bwtf.surfrider.org/", analyte="enterococcus", standard=110)
+                 source_url="https://bwtf.surfrider.org/", analyte="enterococcus", standard=104)
 RECENT_COUNTY_TESTS = 8
 
 # Definitions used by the new fields (see docs/api/README.md).
@@ -157,12 +153,6 @@ def number(text):
     return float(text) if "." in text else int(text)
 
 
-def model_levels():
-    """{level name: held-out row} from the model file, in the rule's order."""
-    model = json.loads(MODEL.read_text())
-    return {r["level"]: r for r in model["held_out"]["level_table"]}
-
-
 def header(rule_version, now):
     return {"schema": SCHEMA, "generated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
             "rule_version": rule_version}
@@ -190,9 +180,9 @@ def write(name, data, dry_run=False):
 
 # ------------------------------------------------------------------ daily files
 def fitted_range():
-    """The largest rain3 and ground index among the tests the rule was fitted on."""
-    f = pd.read_csv(FROZEN, float_precision="round_trip")
-    return float(f.rain3_mm.max()), float(f.ground_idx.max()), len(f)
+    """The largest rain3 and ground index among the tests the model was fitted on."""
+    m = lm.model()
+    return m["fitted_inputs"]["rain3_mm"]["max"], m["fitted_inputs"]["ground_idx"]["max"], m["data"]["n"]
 
 
 def beyond(rain3, ground, rng):
@@ -208,19 +198,19 @@ def beyond(rain3, ground, rng):
 
 
 def push_reference():
-    """Median rain3 and ground index among the 243 tests the rule was fitted on."""
-    f = pd.read_csv(FROZEN, float_precision="round_trip")
-    return float(f.rain3_mm.median()), float(f.ground_idx.median()), len(f)
+    """Median rain3 and ground index among the tests the model was fitted on."""
+    m = lm.model()
+    return m["fitted_inputs"]["rain3_mm"]["median"], m["fitted_inputs"]["ground_idx"]["median"], m["data"]["n"]
 
 
-def push(rain3, ground, ref):
+def push(rain3, ground, ref, version=lm.VERSION):
     """How far each input moves the rule's chance from what it would be if that
     one input were at its median in the fitted record (the other unchanged).
     Returns {input: {points, direction, size}}; points are percentage points."""
     med_r3, med_g, _ = ref
-    p = fr.chance(rain3, ground)
+    p = lm.chance(rain3, ground, version)
     out = {}
-    for name, alt in (("rain3", fr.chance(med_r3, ground)), ("ground", fr.chance(rain3, med_g))):
+    for name, alt in (("rain3", lm.chance(med_r3, ground, version)), ("ground", lm.chance(rain3, med_g, version))):
         pts = round(100 * (p - alt), 1)
         size = "none" if abs(pts) < PUSH_NONE else ("a_little" if abs(pts) < PUSH_CLEAR else "clear")
         out[name] = {"points": pts, "direction": "none" if size == "none" else ("up" if pts > 0 else "down"),
@@ -269,7 +259,8 @@ def forecast_file(today, now):
     versions = {r["rule_version"] for r in latest}
     if len(versions) != 1:
         raise SystemExit(f"issue {issue} mixes rule versions {sorted(versions)}")
-    odds = model_levels()
+    version = versions.pop()                  # the version that issued this forecast, kept with it
+    odds = lm.odds(version)
     rng = fitted_range()
     ref = push_reference()
     normals = ground_normals()
@@ -284,19 +275,19 @@ def forecast_file(today, now):
             "date": r["target_date"],
             "lead_days": int(r["lead_days"]),
             "level": name,
-            "level_key": LEVEL_KEYS[name],
+            "level_key": lm.key_of(name),
             "chance": round(float(r["chance"]), 3),
-            "fail_share": round(odds[name]["pct_fail"], 3),
-            "far_over_share": round(odds[name]["pct_far_over"], 3),
+            "fail_share": round(odds[lm.key_of(name)]["pct_fail"], 3),
+            "far_over_share": round(odds[lm.key_of(name)]["pct_far_over"], 3),
             "inputs": {"rain3_mm": round(rain3, 2), "rain3_forecast_mm": round(float(r["rain3_forecast_mm"]), 2),
                        "ground_idx": round(ground, 3)},
             "weather": {c: (r[c] or None) if c in WEATHER_TEXT else number(r[c]) for c in weather_cols},
             "beyond_experience": out_of_range,
             "beyond_reason": reason,
-            "push": push(rain3, ground, ref),
+            "push": push(rain3, ground, ref, version),
             "ground_normal": ground_vs_normal(r["target_date"], ground, normals),
         })
-    return {**header(versions.pop(), now),
+    return {**header(version, now),
             "issue_date": issue,
             "issued_at_utc": latest[0]["issued_at_utc"],
             "stale": issue != today.isoformat(),
@@ -518,7 +509,7 @@ def conditions_file(today, now):
     f0, f_1, f1 = flow[today], flow[yday], flow[tmrw]
     flow_trend = "peak" if f0 >= f_1 and f0 >= f1 else ("rising" if f1 > f0 else "falling")
 
-    return {**header(fr.VERSION, now),
+    return {**header(lm.VERSION, now),
             "as_of": today.isoformat(),
             "source": fl.WEATHER_SOURCE + "; ERA5 archive for past days",
             "point": {"lat": fl.WX_LAT, "lon": fl.WX_LON},
@@ -537,28 +528,30 @@ def conditions_file(today, now):
 
 
 def levels_file(now):
-    odds = model_levels()
+    odds, names = lm.odds(), lm.levels()
     out = []
-    for i, (name, lo) in enumerate(fr.LEVELS):
-        hi = fr.LEVELS[i + 1][1] if i + 1 < len(fr.LEVELS) else 1.0
-        o = odds[name]
-        out.append({"key": LEVEL_KEYS[name], "name": name, "chance_min": lo, "chance_max": hi,
+    for i, (name, lo) in enumerate(names):
+        hi = names[i + 1][1] if i + 1 < len(names) else 1.0
+        o = odds[lm.KEYS[i]]
+        out.append({"key": lm.KEYS[i], "name": name, "chance_min": lo, "chance_max": hi,
                     "tests": o["n"], "fail_share": round(o["pct_fail"], 3),
                     "far_over_share": round(o["pct_far_over"], 3)})
-    return {**header(fr.VERSION, now),
+    return {**header(lm.VERSION, now),
             "standard": {"analyte": "enterococcus", "unit": "MPN per 100 mL", "single_sample": fr.STANDARD,
                          "far_over_above": fr.FAR_OVER,
                          "text": "A test fails when it is over 104 MPN per 100 mL (single sample); "
                                  "far over means above 312."},
             "levels_note": "chance_min is included in the level and chance_max is not (except 1.0). "
                            "tests, fail_share and far_over_share come from the 2022-2026 record, each "
-                           "year predicted from a fit on the other years; they are not a promise.",
+                           "year predicted from a fit on the other years; they are not a promise. Forecasts "
+                           "issued before 16 December 2026 came from version 0.1, whose levels had the same "
+                           "cut-offs and other names.",
             "levels": out,
             "caveats": CAVEATS}
 
 
 def meta_file(now):
-    return {**header(fr.VERSION, now),
+    return {**header(lm.VERSION, now),
             "files": [
                 {"name": "forecast.json", "updated": "daily",
                  "holds": "The latest forecast: seven days, each with its level, chance, inputs and logged weather."},
@@ -643,7 +636,7 @@ def latest_results_file(con, today, now):
     sr = surfrider_latest(con, today)
     if sr:
         out.append(sr)
-    return {**header(fr.VERSION, now),
+    return {**header(lm.VERSION, now),
             "note": "County results come first from the county's own weekly results files, about two days "
                     "after the sample, and are marked provisional; the state's public database has them "
                     "weeks later, and its number is used once it does. These are past results, not "
@@ -688,12 +681,12 @@ def _track_extras(r, log_row, gauge):
     return {"rain_assumed_mm": None if assumed is None else round(float(assumed), 1),
             "rain_recorded_mm": None if recorded is None else round(float(recorded), 1),
             "level_with_recorded_rain": lvl,
-            "level_key_with_recorded_rain": LEVEL_KEYS.get(lvl) if lvl else None,
+            "level_key_with_recorded_rain": lm.key_of(lvl) if lvl else None,
             "gauge_72h_inches": gauge[0], "gauge_name": gauge[1]}
 
 
 def track_record_file(now):
-    base = {**header(fr.VERSION, now)}
+    base = {**header(lm.VERSION, now)}
     if not SCORED.exists():
         return {**base, "note": "No county results have arrived yet for a forecast date.",
                 "tests": [], "summary": [], "caveats": CAVEATS}
@@ -704,12 +697,11 @@ def track_record_file(now):
     if not rows:
         return {**base, "note": "No county results have arrived yet for a forecast date.",
                 "tests": [], "summary": [], "caveats": CAVEATS}
-    log0 = {}
+    logged = {}                                                # (target date, lead) -> the logged row
     if LOG.exists():
         with open(LOG, encoding="utf-8", newline="") as f:
             for lr in csv.DictReader(f):
-                if lr.get("lead_days") == "0":
-                    log0.setdefault(lr["target_date"], lr)
+                logged.setdefault((lr["target_date"], lr.get("lead_days")), lr)
     gauges = gauge_72h([r["target_date"] for r in rows])
     tests = []
     for r in rows:
@@ -717,27 +709,31 @@ def track_record_file(now):
         fc = {}
         for k in SCORED_LEADS:
             name = r[f"level_lead{k}"]
-            fc[f"lead{k}"] = ({"level": name, "level_key": LEVEL_KEYS[name],
-                               "chance": round(float(r[f"chance_lead{k}"]), 3)} if name else None)
+            fc[f"lead{k}"] = ({"level": name, "level_key": lm.key_of(name),
+                               "chance": round(float(r[f"chance_lead{k}"]), 3),
+                               "rule_version": logged.get((r["target_date"], str(k)), {}).get("rule_version")}
+                              if name else None)
         tests.append({"date": r["target_date"], "result_mpn": int(v) if v.is_integer() else round(v, 1),
                       "compared_to_standard": "over" if v > fr.STANDARD else "under",
                       "far_over": v > fr.FAR_OVER, "forecasts": fc}
-                     | _track_extras(r, log0.get(r["target_date"]), gauges.get(r["target_date"], (None, None)))
+                     | _track_extras(r, logged.get((r["target_date"], "0")), gauges.get(r["target_date"], (None, None)))
                      | {"provisional": r.get("result_source", "state") != "state"})
-    odds = model_levels()
+    odds = lm.odds()
     summary = []
     for k in SCORED_LEADS:
-        for name, _ in fr.LEVELS:
-            g = [t for t in tests if t["forecasts"][f"lead{k}"] and t["forecasts"][f"lead{k}"]["level"] == name]
+        for key, (name, _) in zip(lm.KEYS, lm.levels()):
+            g = [t for t in tests if t["forecasts"][f"lead{k}"] and t["forecasts"][f"lead{k}"]["level_key"] == key]
             over = sum(t["compared_to_standard"] == "over" for t in g)
-            summary.append({"lead_days": k, "level": name, "level_key": LEVEL_KEYS[name],
+            summary.append({"lead_days": k, "level": name, "level_key": key,
                             "tests": len(g), "over": over,
                             "over_share": round(over / len(g), 3) if g else None,
-                            "stated_fail_share": round(odds[name]["pct_fail"], 3),
-                            "stated_tests": odds[name]["n"]})
+                            "stated_fail_share": round(odds[key]["pct_fail"], 3),
+                            "stated_tests": odds[key]["n"]})
     return {**base, "note": "Each county test that had a forecast logged for it. A result marked provisional "
                             "comes from the county's weekly results file and is replaced by the state's "
-                            "copy when that arrives. The stated shares come from the 2022-2026 record; "
+                            "copy when that arrives. Each forecast keeps the chance and level name it was "
+                            "issued with; the summary groups versions by level, since their cut-offs are the "
+                            "same. The stated shares come from the 2022-2026 record; "
                             "with few tests, the shares here will swing a lot.",
             "tests": tests, "summary": summary, "caveats": CAVEATS}
 

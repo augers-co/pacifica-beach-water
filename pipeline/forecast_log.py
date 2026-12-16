@@ -1,9 +1,10 @@
-"""Record each day's forecast (rule version 0.1) before the outcome is known.
+"""Record each day's forecast before the outcome is known.
 
 WHAT IT DOES
 Once a day this script works out, for today and each of the next six days, the
-chance that the county's weekly ocean test at the creek mouth (station LM5)
-would fail, using the frozen rule in pipeline/forecast_rule.py, and appends
+chance that a bacteria test at the creek mouth would fail, using the model in
+pipeline/live_model.py (version 0.2 from the forecast of 16 December 2026;
+version 0.1 before that; each row says which), and appends
 those seven rows to open-data/forecast_log.csv. The log exists so the public can
 later see how often the rule was right, and so the rule can be tuned against a
 record that was written down in advance.
@@ -75,7 +76,7 @@ The inputs are rounded first (each daily rain and rain3_mm to 2 decimals,
 ground_idx to 3; rain3_mm is the sum of the three rounded daily values), then
 chance is computed from the rounded inputs and rounded to 3 decimals, and
 level from the rounded chance, so every row can be recomputed from the file
-alone with forecast_rule.chance() and forecast_rule.level(). Extra values
+alone with live_model.chance() and live_model.level(). Extra values
 use fixed formats: temperatures, wind speed, wave period and sea temperature to
 1 decimal; sunshine and wave height to 2; chance of rain and the directions in
 whole numbers.
@@ -104,7 +105,7 @@ from zoneinfo import ZoneInfo
 import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # find forecast_rule even under python -I
-import forecast_rule  # noqa: E402
+import live_model  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DB = ROOT / "data" / "pacifica.db"
@@ -348,17 +349,17 @@ def build_rows(issue, issued_at, rain, src, ground, fc, marine, sea_point):
         rain3 = round(sum(day_mm), 2)
         rain3_fc = round(sum(rain[d] for d in window if d >= issue), 2)
         g = round(ground[target], 3)
-        p = round(float(forecast_rule.chance(rain3, g)), 3)
+        p = round(float(live_model.chance(rain3, g)), 3)
         required = [issued_at, issue.isoformat(), target.isoformat(), lead, rain3, rain3_fc, g,
-                    p, forecast_rule.level(p), forecast_rule.VERSION]
+                    p, live_model.level(p), live_model.VERSION]
         for name, v in zip(COLUMNS, required):
             if v is None or (isinstance(v, float) and not math.isfinite(v)) or v == "":
                 raise LogError(f"missing value for {name} on {target}")
         if not 0.0 <= p <= 1.0:
             raise LogError(f"chance out of range on {target}: {p}")
         row = [issued_at, issue.isoformat(), target.isoformat(), str(lead), f"{rain3:.2f}",
-               f"{rain3_fc:.2f}", f"{g:.3f}", f"{p:.3f}", forecast_rule.level(p),
-               forecast_rule.VERSION]
+               f"{rain3_fc:.2f}", f"{g:.3f}", f"{p:.3f}", live_model.level(p),
+               live_model.VERSION]
         row += [f"{v:.2f}" for v in day_mm] + [src[d] for d in window]
         for col, (var, nd) in FORECAST_VARS.items():
             row.append(fixed((fc or {}).get(var, {}).get(target), nd))

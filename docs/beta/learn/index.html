@@ -35,87 +35,105 @@
   <section class="block" id="s-what">
     <h2>What this forecast is</h2>
     <p>Bacteria tests at the mouth of San Pedro Creek are taken about once a week, and each result describes a morning that has passed. This experimental forecast is meant to fill that gap.</p>
-    <p>It estimates how likely the county's weekly ocean test at the creek mouth would be to fail the state standard on a given day, and it sorts days into four levels of risk, from lower than usual to very high.</p>
-    <p>It does not predict illness, and it never says the water is safe. Even at the lowest level, about one test in three fails.</p>
+    <p>It gives the chance that a test of the ocean at the creek mouth would fail the state limit on a given day, and it sorts days into four levels of risk. Each level is named by how often tests failed on days like it: about 4 in 10, about 6 in 10, about 8 in 10 and about 9 in 10.</p>
+    <p>It does not predict illness, and no level means the water is safe. Even at the lowest level, about 4 in 10 tests fail. The forecast is for one spot, and it is often wrong.</p>
     <p>The forecast is not a measurement, an official advisory or medical advice. Official beach postings come from San Mateo County Environmental Health.</p>
     <a href="https://www.smchealth.org/beaches" class="lnk">See the county's beach advisories</a>
   </section>
 
   <section class="block" id="s-tested">
     <h2>What's being tested, and why</h2>
-    <p>The forecast estimates water quality at the mouth of San Pedro Creek, where the creek meets the ocean at Linda Mar. It is based on the test of the ocean water that San Mateo County takes there about once a week. The county has tested that spot since 2000 and publishes the results, and the waves there are popular with surfers.</p>
+    <p>The forecast estimates water quality at the mouth of San Pedro Creek, where the creek meets the ocean at Linda Mar. It is based on tests of the ocean water that San Mateo County and volunteers of the Surfrider Foundation take there. The county has tested that spot since 2000. Since 2022, most tests there have failed. The waves there are popular with surfers.</p>
     <p>The ocean test counts enterococcus, a bacterium that lives in the gut and is a standard marker of fecal contamination. Tests in the creek also count E. coli, another gut bacterium. Most kinds of these bacteria live in the gut without doing harm, but some kinds can make people sick, including the kinds of E. coli behind food recalls. The tests count all kinds together. They are used because these bacteria show that fecal waste is in the water, and fecal waste can carry many other germs that make people sick.</p>
     <div class="grid2">
       <div class="cardsoft cardsoft2"><div class="cap">Ocean limit</div><div class="big30">104</div><div class="t14">enterococcus in 100 mL</div></div>
       <div class="cardsoft cardsoft2"><div class="cap">Creek limit</div><div class="big30">320</div><div class="t14">E. coli in 100 mL</div></div>
     </div>
-    <p>Counts are reported per 100 mL of water. California's standard for a single ocean sample is 104, and a test above it fails. This site calls a result above 312, three times the standard, “far over”.</p>
+    <p>Counts are reported per 100 mL of water. California's limit for a single ocean sample is 104, and a test above it fails. This site calls a result above 312, three times the limit, “far over”.</p>
     <div class="cap cappt">Who tests</div>
     <div class="col12">
-      <div class="row72"><div class="when">County</div><div class="col2"><div class="fb7">The ocean at the creek mouth, and the creek</div><div class="t145m">San Mateo County, about once a week, usually on a Monday.</div></div></div>
+      <div class="row72"><div class="when">County</div><div class="col2"><div class="fb7">The ocean at the creek mouth and in front of the pump station, and the creek</div><div class="t145m">San Mateo County, about once a week, usually on a Monday.</div></div></div>
       <div class="row72"><div class="when">Coalition</div><div class="col2"><div class="fb7">Four sites along the creek</div><div class="t145m">The Linda Mar Water Quality Coalition, every week since July 2024.</div></div></div>
-      <div class="row72"><div class="when">Surfrider</div><div class="col2"><div class="fb7">The creek mouth</div><div class="t145m">Surfrider's San Mateo County chapter, through its Blue Water Task Force, since December 2013.</div></div></div>
+      <div class="row72"><div class="when">Surfrider</div><div class="col2"><div class="fb7">The ocean at the creek mouth</div><div class="t145m">Surfrider's San Mateo County chapter, through its Blue Water Task Force, since December 2013.</div></div></div>
     </div>
-    <p>The Coalition also records the results of DNA tests, which look for a genetic marker of human waste.</p>
+    <p>Since 2025 the Coalition's testing has included a genetic test for human waste.</p>
     <p>The county's weekly tables usually come out two or three days after sampling, and sometimes a week or more after. The state's public database has the same results weeks later. One test describes one moment on one day.</p>
   </section>
 
   <section class="block" id="s-forecast">
     <h2>How the forecast works</h2>
-    <p>The forecast model relies on two things that can be known in advance: how much rain has fallen or is forecast over three days, and how wet or dry the ground is. In the record since 2022, tests failed more often after rain and when the ground was dry.</p>
+    <p>The forecast model has two inputs: rain over three days, and an index of how wet the ground is, calculated from past rain. Tests failed more often after rain and when the ground was dry.</p>
     <div class="grid2">
-      <div class="cardsoft"><div class="cap">Input 1</div><div class="h18">Rain over three days</div><div class="t14">The rain forecast for the day, plus the rain measured on the two days before. More rain raises the chance of a failed test.</div></div>
-      <div class="cardsoft"><div class="cap">Input 2</div><div class="h18">Ground wetness</div><div class="t14">A single number that keeps a running tally of recent rain. Drier ground raises the chance of a failed test.</div></div>
+      <div class="cardsoft"><div class="cap">Input 1</div><div class="h18">Rain over three days</div><div class="t14">The rain forecast for the day, plus the rain estimated for the two days before. More rain raises the chance of a failed test.</div></div>
+      <div class="cardsoft"><div class="cap">Input 2</div><div class="h18">Ground wetness</div><div class="t14">A single number, calculated from past rain, that estimates how wet the ground is. Dry ground raises the chance of a failed test.</div></div>
     </div>
-    <p>The ground-wetness number rises after storms and falls through dry spells. It stands in for groundwater, because the valley's monitoring wells have not been read since 2016.</p>
-    <p>Other inputs were tested, among them air and sea temperature, sunshine, waves, the tide, the time of year and recent test results. None improved the forecast enough to be added.</p>
-    <p class="t145m">Dry ground mostly marks the dry season, when the weather is also warm and the creek is low. It is not evidence that dry ground pollutes the water.</p>
+    <p>The model is built from 448 tests since 2022: 243 by San Mateo County and 205 by Surfrider's volunteers. It follows a published method for California beaches, with eight stated changes.</p>
+    <p>The ground index rises after storms and falls through dry spells. It mostly marks the dry season: it is lowest from August to October, when the weather is also warm and the creek is low. It is not a reading of soil moisture or of the water table. The public record of the valley's monitoring wells ends in 2016.</p>
+    <p>An automatic search of 50 candidate inputs, and 38 tests of single measures, found no further input that improved the forecast by the margin set in advance. They included recent test results, the tide, sea level, wave height, air temperature, sunshine and the time of year.</p>
     <div class="cap cappt">The four levels, and how tests turned out at each</div>
     <div class="colx">
       <div class="lvlhead"><span>Level</span><span class="tar">Failed</span><span class="tar">Far over</span></div>
-      <div class="lvlrow"><span><span class="lvl lvl-lower">Lower than usual</span></span><span class="numr">36%</span><span class="numr">8%</span></div>
-      <div class="lvlrow"><span><span class="lvl lvl-usual">Usual</span></span><span class="numr">62%</span><span class="numr">12%</span></div>
-      <div class="lvlrow"><span><span class="lvl lvl-high">High</span></span><span class="numr">76%</span><span class="numr">35%</span></div>
-      <div class="lvlrow"><span><span class="lvl lvl-vhigh">Very high</span></span><span class="numr">87%</span><span class="numr">68%</span></div>
+      <div class="lvlrow"><span><span class="lvl lvl-lower">About 4 in 10</span></span><span class="numr">42%</span><span class="numr">12%</span></div>
+      <div class="lvlrow"><span><span class="lvl lvl-usual">About 6 in 10</span></span><span class="numr">59%</span><span class="numr">13%</span></div>
+      <div class="lvlrow"><span><span class="lvl lvl-high">About 8 in 10</span></span><span class="numr">78%</span><span class="numr">36%</span></div>
+      <div class="lvlrow"><span><span class="lvl lvl-vhigh">About 9 in 10</span></span><span class="numr">87%</span><span class="numr">69%</span></div>
     </div>
-    <div class="cap">The share of county ocean tests at each level that failed, and the share that came back far over (above 312). These are tests the model had not seen when it was built. 243 tests, 2022 to 2026.</div>
+    <div class="cap">The share of tests at each level that failed, and the share that came back far over (above 312). These are tests the model had not seen when it was built: 448 tests, 2022 to 2026.</div>
     <div class="linkrow">
       <a href="../method/" class="lnk">See the full method</a>
-      <a href="https://github.com/augers-co/pacifica-beach-water/tree/main/open-data" class="lnk">Check the numbers yourself</a>
+      <a href="https://github.com/augers-co/pacifica-beach-water/blob/main/docs/review/refit/REPLICATE.md" class="lnk">Rebuild the model yourself</a>
     </div>
   </section>
 
   <section class="block" id="s-accuracy">
     <h2>How accurate is the forecast?</h2>
-    <p>To check the forecast, each year's tests from 2022 to 2026 were set aside in turn. The forecast was built from the other four years, and then scored on how well it ranked the hidden year's days from lower to higher risk.</p>
+    <p>To check the forecast, each year's tests from 2022 to 2026 were set aside in turn. The model was built from the other four years, and then scored on how well it ranked the hidden year's days from lower to higher risk.</p>
     <div class="grid2">
-      <div class="carddark"><div class="big32">0.73</div><div class="t145l">the forecast model</div></div>
-      <div class="cardsoft"><div class="big32">0.55</div><div class="t145">guessing from the most recent test result</div></div>
+      <div class="carddark"><div class="big32">0.71</div><div class="t145l">the forecast model</div></div>
+      <div class="cardsoft"><div class="big32">0.54</div><div class="t145">going by the most recent test result</div></div>
     </div>
-    <div class="cap">How the score works: take one failed test and one passed test at random. The score is how often the forecast gave the failed one the higher chance. A score of 0.5 is a coin flip and 1 is perfect.</div>
-    <p>The forecast has real limits. It rests on five years and 243 tests, and how well it does one to three days ahead has not yet been tested.</p>
-    <p>It does not meet the standard that the published method sets for a yes-or-no advisory, and neither did the most polluted beaches in the original study. This is why the forecast gives levels of risk and not a yes or no.</p>
+    <div class="cap">How the score works: take one failed test and one passed test at random. The score is how often the forecast gave the failed one the higher chance. A score of 0.5 is a coin flip and 1 is perfect. The amount of rain over three days scored 0.59.</div>
+    <p>The most recent result also misses more. Staying out after every failed result would have caught 68% of the failed tests. At the same rate of false alarms, the forecast caught 86%.</p>
+    <p>The forecast has real limits. It rests on five years of tests at one spot. Predicting each year only from the years before it, which is closer to real use, it scored 0.68. All of these scores use the rain that actually fell. How well it does with forecast rain, from one to six days ahead, has not yet been measured.</p>
+    <p>It does not meet the published method's pass mark for a yes-or-no warning. This is why the forecast gives levels of risk and not a yes or no.</p>
     <p>Every forecast is logged before the test result is known, and later compared with it. The log is public, and it will be used to improve the forecast.</p>
-    <p>Some tests do come back within the standard: 93 of the 243 since 2022. But no reliable way has been found to forecast which days those will be, and a passing test describes only one sample at one moment.</p>
+    <p>Some tests do come back within the limit: 159 of the 448 since 2022. But no reliable way has been found to forecast which days those will be, and a passing test describes only one sample at one moment.</p>
+  </section>
+
+  <section class="block" id="s-north">
+    <h2>Is the water better north of the creek?</h2>
+    <p>About 200 yards north of the creek mouth, in front of the pump station, the county samples a second place. It fails far less often than the creek mouth.</p>
+    <div class="colx">
+      <div class="lvlhead"><span>County tests on the same mornings</span><span class="tar">Pump station</span><span class="tar">Creek mouth</span></div>
+      <div class="lvlrow"><span class="t15">All 96 mornings</span><span class="numr">7%</span><span class="numr">61%</span></div>
+      <div class="lvlrow"><span class="t15">No rain in three days (76)</span><span class="numr">3%</span><span class="numr">59%</span></div>
+      <div class="lvlrow"><span class="t15">Rain in three days (20)</span><span class="numr">25%</span><span class="numr">70%</span></div>
+    </div>
+    <div class="cap">The share of tests that failed, 8 July 2024 to 14 September 2026.</div>
+    <p>Going by this record, moving north to the pump station lowers the odds most on dry days. After rain, the pump station has often failed too. On 30 November 2026 it came back at 1,414, when the creek mouth also failed. A lower share of failed tests does not mean the water there is safe, and there are too few failures there for a forecast of its own.</p>
   </section>
 
   <section class="block" id="s-creek">
-    <h2>Why is the water like this?</h2>
-    <p>The forecast says nothing about where the bacteria come from. But the same test records can help with that question.</p>
-    <p>One long-standing theory, held by people who have worked on the creek for decades, is that leaking private sewer lines in the valley feed the creek. It is not the official position of the Coalition or of any group. The theory has four links. Each is graded here by what the data can and cannot show.</p>
+    <h2>Where might the bacteria come from?</h2>
+    <p>The forecast says when tests fail. It does not say where the bacteria come from, and it does not depend on the answer. The same data do bear on the question. No source has been identified.</p>
+    <p>One long-standing theory, held by people who have worked on the creek for decades, is that leaking private sewer lines in the valley feed the creek. It is not the official position of the Coalition or of any group. This is what the test results show so far.</p>
     <div class="col8">
-      <div class="claim"><div class="claimhead"><span class="claimletter">a</span><span class="h17">The problem does not need rain</span></div><span class="status">Strong</span><div class="t15">Since 2022, 100 of the 150 failed ocean tests came with under 1 mm of rain in the previous three days. Most days are rain-free, and 56% of the tests taken on them failed, against about 4% in 2000 to 2013. The effect of rain has not changed in 26 years, so this rise is the record's clearest sign that a source independent of rain has grown.</div></div>
-      <div class="claim"><div class="claimhead"><span class="claimletter">b</span><span class="h17">It enters the creek in the residential valley</span></div><span class="status">Supported</span><div class="t15">In the Coalition's tests from July 2024 to September 2026, the typical dry-weather enterococcus level was 212 at Linda Mar Bridge and 218 at Sanchez Adobe, then 363 at Peralta Bridge and 277 at the creek mouth. The jump between Sanchez Adobe and Peralta Bridge rests on under two years of tests.</div></div>
-      <div class="claim"><div class="claimhead"><span class="claimletter">c</span><span class="h17">It is human waste</span></div><span class="status">The Coalition's result</span><div class="t15">The Coalition reports that DNA testing shows human waste. This project holds no DNA data and can neither confirm nor challenge that.</div></div>
-      <div class="claim"><div class="claimhead"><span class="claimletter">d</span><span class="h17">It moves with the water table</span></div><span class="status">Suggested, more evidence needed</span><div class="t15">On dry days since 2022, ocean tests failed more often when groundwater appeared to be above normal for the date than when it was below: 65% against 54%. “Groundwater” here is a stand-in: the dry-weather flow of neighbouring creeks. The evidence so far is limited, and more would be needed to establish this link.</div></div>
+      <div class="claim"><div class="h17">Most failed tests came without rain</div><div class="t15">Of the 289 tests that failed since 2022, 198 (69%) had under 1 mm of rain in the three days before. In the county's record for 2000 to 2013, about 5% of dry-day tests failed. Since 2022, 60% of dry-day tests have. Some source, or some store of bacteria in the creek, does not depend on rain.</div></div>
+      <div class="claim"><div class="h17">In dry weather, the count rises along one stretch of the creek</div><div class="t15">On dry mornings from July 2024 to November 2026, the Coalition's typical enterococcus count was 203 at Linda Mar Bridge and 207 at Sanchez Adobe, then 335 at Peralta Bridge and 277 at the creek mouth. Morning by morning, Peralta Bridge was typically 1.6 times Sanchez Adobe. Four sampling places cannot show where between the two the count rises, or what enters there.</div></div>
+      <div class="claim"><div class="h17">The Coalition's genetic tests found a marker of human waste in the creek</div><div class="t15">It was found at Sanchez Adobe, Peralta Bridge and the creek mouth, most strongly from January to May 2026. The Coalition has reported results from eight dates.</div></div>
+      <div class="claim"><div class="h17">The marker and the bacteria counts did not rise and fall together</div><div class="t15">That is common, and it does not argue against a human source. The genetic test detects DNA, including from dead cells, and the marker and the bacteria can break down at different rates. It does mean that a bacteria count alone does not show how much human waste is present.</div></div>
     </div>
-    <p class="t145m">No one measures groundwater in the valley today. Monitoring wells that were read from 2002 to 2016 found it 4 to 6 feet below the surface.</p>
+    <p>These findings are consistent with human waste reaching the creek, such as from leaking sewer lines. They do not establish it, and other sources could produce each of them. Together they justify a targeted investigation of the creek between Linda Mar Bridge and Peralta Bridge.</p>
     <div class="claim claim4">
       <div class="h17">Other explanations</div>
-      <div class="t15">The test records can show that a source independent of rain exists, and roughly where it enters the creek. They cannot show what that source is. Leaking sewer lines are one explanation. Temporary encampments of unhoused people near the creek, lacking sewer service, are another that has been suggested. Encampments are a more recent development, and there is no record here of where they were or when, so that explanation cannot be tested. Evidence of human waste would not separate the two, since both are human sources.</div>
+      <div class="t15">Several possible sources have not been examined here, and there is no evidence in this project for or against them: birds and other animals; bacteria that persist in the creek bed or in beach sand; and human sources other than sewer lines, including temporary encampments near the creek, which have been suggested. The human marker cannot tell a leaking pipe from human waste that reaches the creek another way.</div>
     </div>
-    <p class="t15"><b>Warmth.</b> Failures rise in the warm months, but those are also the dry months, so the two are hard to tell apart. Warmth may matter in the creek, shows no effect at the ocean station, and is not part of the model.</p>
-    <a href="../explore/" class="lnk">See the evidence on the timeline</a>
+    <p class="t15"><b>Why dry ground?</b> Failures are most common when the ground is dry, late in the dry season. One explanation is that less groundwater is left in the creek to dilute a steady source, whatever that source is. Another is warmth: failures rise in the warm months, but those are also the dry months, so the two are hard to tell apart. Neither is established.</p>
+    <p class="t15"><b>Whatever the source, a failed test matters.</b> These bacteria signal fecal contamination, which can carry germs that make people ill. Waste from animals can carry such germs too, so finding that a source is not human would not make the water safe.</p>
+    <div class="linkrow">
+      <a href="../method/#appendix-f-what-the-data-suggest-about-where-the-bacteria-come-from" class="lnk">Read the detail in the paper</a>
+      <a href="../explore/" class="lnk">See the evidence on the timeline</a>
+    </div>
   </section>
 
   <section class="block" id="s-health">
@@ -139,16 +157,16 @@
   <section class="block" id="s-improve">
     <h2>Help improve it</h2>
     <p>This is an experimental tool for understanding water quality at Linda Mar. The community deserves clean, safe water, and this is a small contribution toward that.</p>
-    <p>Version 0.1 is a starting point, and the forecast will be improved. Its data, its code and its limits are public so that others can check it, challenge it and improve it. The work so far points to several leads. None has yet earned a place in the model, but each might with more data:</p>
+    <p>The forecast runs on version 0.2 of the model, and it will be improved. Its code, its limits and the means to rebuild it are public so that others can check it, challenge it and improve it. The work so far points to several leads. None has yet earned a place in the model, but each might with more data or a better measurement:</p>
     <ul class="ul">
-      <li><b>The tide.</b> Tests taken on mornings with a falling tide failed more often: 67% against 58%.</li>
-      <li><b>Yesterday's rain, measured nearby.</b> When a statistical procedure picked the inputs automatically, rain on the previous day, taken from a rain gauge, was the one it chose most consistently.</li>
-      <li><b>Faster test results.</b> The county's weekly tables usually come out two or three days after sampling. When recent results were added to the model in a test, they did not improve it enough to earn a place.</li>
-      <li><b>Sunshine.</b> More sun went with fewer failures in some of the checks. The daily log now records forecast sunshine, so a year of entries would allow a proper test.</li>
-      <li><b>Sea temperature this winter.</b> This winter brings a strong to very strong El Niño on top of a marine heat wave, conditions outside anything in the record. The daily log records sea temperature, which makes this winter a natural test.</li>
+      <li><b>The tide.</b> Tests at a higher tide failed less often, clearly in Surfrider's tests and not in the county's. Samples taken at low and high tide on the same days would help.</li>
+      <li><b>Groundwater and creek flow.</b> The ground index is calculated from rain alone. A measured record of groundwater or of the creek's level could replace it.</li>
+      <li><b>The creek and the ocean on the same mornings.</b> Samples of both, at known states of the tide, would show how much creek water an ocean sample holds.</li>
+      <li><b>Days ahead.</b> The daily log records each forecast as it was issued, up to six days ahead, beside the weather forecast it relied on. In time that will show how far ahead the forecast is worth using.</li>
+      <li><b>This winter's sea.</b> A strong to very strong El Niño is under way, and NOAA has reported record water levels along the California coast. The record holds few days like these, so the tests so far cannot say whether such water matters.</li>
     </ul>
     <a href="https://github.com/augers-co/pacifica-beach-water/issues" class="lnk">Raise a problem or suggest a change</a>
-    <div class="t14m">A rain gauge in the valley, measurements of the creek, or faster test results would each make one of these leads testable. If you have a record like that, please get in touch.</div>
+    <div class="t14m">Measurements of the creek or of groundwater in the valley, and samples of the creek mouth and the ocean from the same mornings, are records this project lacks. If you have any, please raise an issue at the link above.</div>
   </section>
 
   <section id="involved" class="block involved">
@@ -168,7 +186,7 @@
     </div>
     <div class="cap cappt">Ocean tests at the creek mouth that passed</div>
     <div class="col10"><div class="col4"><div class="barhead"><span>2000 to 2013</span><span class="fb8">91%</span></div><div class="track"><div class="fill" style="width: 91%"></div></div></div><div class="col4"><div class="barhead"><span>2014 to 2021</span><span class="fb8">65%</span></div><div class="track"><div class="fill" style="width: 65%"></div></div></div><div class="col4"><div class="barhead"><span>Since 2022</span><span class="fb8">38%</span></div><div class="track"><div class="fill" style="width: 38%"></div></div></div></div>
-    <p>The work so far dealt with overflows during storms. The test record points to a source that does not depend on rain.</p>
+    <p>The work so far dealt with overflows during storms. Most failed tests since 2022 came without rain.</p>
     <a href="../explore/" class="lnk">See each project against the test record</a>
   </section>
 

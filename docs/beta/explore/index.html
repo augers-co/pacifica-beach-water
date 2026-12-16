@@ -54,9 +54,9 @@
       <h3 id="q-heading">The whole record</h3>
       <div class="card grey" id="q-whole">
         <div class="kicker">What is in the record</div>
-        <div>1,265 county tests in the ocean at the creek mouth since 2000, and 536 in the creek since 2015.</div>
-        <div>475 Surfrider tests at the creek mouth since December 2013.</div>
-        <div>451 Coalition results from four creek sites, weekly since July 2024.</div>
+        <div><span data-count="beach">1,265</span> county tests in the ocean at the creek mouth since 2000, and <span data-count="creek">536</span> in the creek since 2015.</div>
+        <div><span data-count="bwtf">475</span> Surfrider tests at the creek mouth since December 2013.</div>
+        <div><span data-count="coalition">451</span> Coalition results from four creek sites, weekly since July 2024.</div>
         <div>Each question above pulls out one slice of it and shows the measured answer here.</div>
       </div>
       <div class="card grey" id="q-look" hidden>
@@ -150,8 +150,8 @@
       <span class="legitem"><span class="sw" style="background:#d43a24"></span>88% or more</span>
       <span class="legitem"><span class="sw dash"></span>the limit, 104</span>
     </div>
-    <div class="fine">The big number is the typical result: the geometric mean of enterococcus per 100 mL, the one measure taken at all six places, July 2024 to September 2026. A test fails when it is over 104.</div>
-    <p class="body15">The result jumps between Sanchez Adobe (2) and Peralta Bridge (3). Two hundred yards up the beach (6) it is about a tenth of the one in the surf at the mouth (5). That describes one spot at the moments it was tested. It does not show the water there is safe.</p>
+    <div class="fine">The big number is the typical result: the geometric mean of enterococcus per 100 mL, the one measure taken at all six places, from July 2024 to September 2026 in the ocean and November 2026 in the creek. A test fails when it is over 104.</div>
+    <p class="body15">In dry weather the count rises between Sanchez Adobe (2) and Peralta Bridge (3). Two hundred yards up the beach (6) it is about a seventh of the one in the surf at the mouth (5). That describes one spot at the moments it was tested. It does not show the water there is safe.</p>
   </section>
 
   <section class="pad block" id="track">
@@ -159,22 +159,23 @@
     <p class="lede">Each county test from the last two months that had a forecast logged for it: what the forecast said that morning, the rain it used, the rain recorded afterwards, and the result.</p>
     <div id="tr-list" class="trlist" aria-live="polite"></div>
     <p class="body15" id="tr-empty" hidden>No forecast day in the last two months has a published county result.</p>
+    <div class="fine" id="tr-names" hidden>Forecasts before 16 December 2026 came from an earlier version of the model. Its four levels had the same cut-offs and other names.</div>
     <div class="fine" id="tr-prov" hidden>A provisional result comes from the county's weekly table. It is replaced by the state database's figure once that has the same day.</div>
   </section>
 
   <section class="pad block">
     <h2>Whose work this is</h2>
     <div class="who">
-      <div><div class="whoname">San Mateo County Environmental Health</div><div class="whotext">1,265 weekly tests in the ocean at the creek mouth since 2000, and 536 in the creek since 2015.</div></div>
-      <div><div class="whoname">Surfrider San Mateo County, Blue Water Task Force</div><div class="whotext">475 tests at the creek mouth since December 2013, the only record of the creek from before the highway bridge was rebuilt.</div></div>
-      <div><div class="whoname">Linda Mar Water Quality Coalition</div><div class="whotext">451 results from four places along the creek, every week since July 2024.</div></div>
+      <div><div class="whoname">San Mateo County Environmental Health</div><div class="whotext"><span data-count="beach">1,265</span> weekly tests in the ocean at the creek mouth since 2000, and <span data-count="creek">536</span> in the creek since 2015.</div></div>
+      <div><div class="whoname">Surfrider San Mateo County, Blue Water Task Force</div><div class="whotext"><span data-count="bwtf">475</span> tests at the creek mouth since December 2013, the only record of the creek from before the highway bridge was rebuilt.</div></div>
+      <div><div class="whoname">Linda Mar Water Quality Coalition</div><div class="whotext"><span data-count="coalition">451</span> results from four places along the creek, every week since July 2024.</div></div>
     </div>
     <div class="fine">This site only arranges their work. Any mistakes in how it is shown are this site's, not theirs.</div>
   </section>
 
   <section class="pad block">
     <h2>Get the data</h2>
-    <p class="body15">The data, the forecast's code and its main test are public, with a guide to checking them in a spreadsheet.</p>
+    <p class="body15">The forecast's code and its main test are public, with a guide to rebuilding the model from the published results.</p>
     <div class="linklist">
       <a href="https://github.com/augers-co/pacifica-beach-water/tree/main/open-data"><span>Open data folder</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#171717" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></a>
       <a href="https://github.com/augers-co/pacifica-beach-water"><span>Code repository</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#171717" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></a>

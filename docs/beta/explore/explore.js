@@ -11,7 +11,7 @@
   const tone = p => p < 25 ? ["#2b78b8", "#ffffff"] : p < 75 ? ["#f2c14e", INK] : p < 88 ? ["#ee7d2b", INK] : ["#d43a24", "#ffffff"];
   function water(dry){
     const rows = BOARD.STOPS.map(s => { const v = dry ? s.dry : s.all, p = dry ? s.overDry : s.overAll, t = tone(p);
-      return {s, v, p, bg:t[0], fg:t[1], w:Math.max(2, Math.round(v / 430 * 100)) + "%"}; });
+      return {s, v, p, bg:t[0], fg:t[1], w:Math.max(2, Math.round(v / 450 * 100)) + "%"}; });
     $("w-markers").innerHTML = rows.map(r => `<div class="marker" style="left:${r.s.mx};top:${r.s.my}"><span style="background:${r.bg};color:${r.fg}">${r.s.n}</span></div>`).join("");
     $("w-stops").innerHTML = rows.map(r => `<div class="stop"><div class="stoprow"><span class="stopnum" style="background:${r.bg};color:${r.fg}">${r.s.n}</span>
       <span class="stopname"><b>${r.s.name}</b><span>${r.s.who}</span></span><span class="stopval">${r.v}</span>
@@ -26,7 +26,8 @@
   // ---------- Track record ----------
   const LVL = {very_high:["#d43a24","#ffffff"], high:["#ee7d2b",INK], usual:["#f0b46a",INK], lower:["#8fb0c2",INK], lower_than_usual:["#8fb0c2",INK]};
   const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-  const WORD = {very_high:"Very high", high:"High", usual:"Usual", lower:"Lower than usual", lower_than_usual:"Lower than usual"};
+  // a forecast keeps the level name it was issued with
+  const issued = n => { const t = String(n || ""); return t.charAt(0).toUpperCase() + t.slice(1); };
   const DOW = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
   const utc = s => { const p = String(s).split("-"); return Date.UTC(+p[0], +p[1] - 1, +p[2], 12); };
   const pacificToday = () => new Intl.DateTimeFormat("en-CA", {timeZone:"America/Los_Angeles", year:"numeric", month:"2-digit", day:"2-digit"}).format(new Date());
@@ -54,8 +55,9 @@
       const res = t.far_over ? "far over" : t.result_mpn > 104 ? "failed" : "under 104";
       card.appendChild(mk("div", "cardtitle", `${DOW[d.getUTCDay()]} ${MON[d.getUTCMonth()]} ${d.getUTCDate()} \u00b7 county test: ${Math.round(t.result_mpn).toLocaleString("en-US")} per 100 mL, ${res}${t.provisional ? " (provisional)" : ""}`));
       if(t.provisional) $("tr-prov").hidden = false;
+      if(t.date < "2026-12-16") $("tr-names").hidden = false;
       const l1 = mk("div"); l1.appendChild(document.createTextNode("Forecast that morning: "));
-      l1.appendChild(chip(f.level_key, WORD[f.level_key] || String(f.level)));
+      l1.appendChild(chip(f.level_key, issued(f.level)));
       l1.appendChild(document.createTextNode(` (${Math.round(f.chance * 100)}% chance of failing)`)); card.appendChild(l1);
       if(num(t.rain_assumed_mm)) card.appendChild(mk("div", null, `Rain the forecast used: ${inch1(t.rain_assumed_mm)} (2 days and today)`));
       if(num(t.rain_recorded_mm)){
@@ -64,7 +66,7 @@
         card.appendChild(mk("div", null, x)); }
       if(t.level_key_with_recorded_rain){
         const l5 = mk("div"); l5.appendChild(document.createTextNode("With the recorded rain, the level would have been: "));
-        l5.appendChild(chip(t.level_key_with_recorded_rain, WORD[t.level_key_with_recorded_rain] || String(t.level_with_recorded_rain))); card.appendChild(l5); }
+        l5.appendChild(chip(t.level_key_with_recorded_rain, issued(t.level_with_recorded_rain))); card.appendChild(l5); }
       list.appendChild(card);
     });
   }).catch(() => { $("tr-empty").hidden = false; });
@@ -119,6 +121,12 @@
   // ---------- loading ----------
   const getJSON = u => fetch(u).then(r => { if(!r.ok) throw new Error(u); return r.json(); });
   Promise.all([getJSON("data.json"), getJSON("basemap.json")]).then(([DATA, BM]) => {
+    // negative counts cannot be right (30 March 2026 has two): left out, as in the paper
+    DATA.sites.forEach(r => { if(r.ent < 0) r.ent = null; if(r.ec < 0) r.ec = null; });
+    // the counts in the text come from the record itself
+    const FOUR = ["LMMS", "ADMS", "PRLT", "SPCM"], N = {beach:DATA.beach.filter(x => x.v != null).length, creek:DATA.creek.length, bwtf:DATA.bwtf.length,
+      coalition:DATA.sites.filter(r => FOUR.includes(r.s) && (r.ent != null || r.ec != null)).length};
+    document.querySelectorAll("[data-count]").forEach(e => { if(N[e.dataset.count]) e.textContent = N[e.dataset.count].toLocaleString("en-US"); });
     window.PBEngine(DATA, BM);
     B = window.__pbw;
     $("ex-loading").hidden = true; $("ex-main").hidden = false;

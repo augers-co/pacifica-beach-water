@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-19T21:19:09Z",
-  "rule_version": "0.1",
+  "generated_at": "2026-12-16T02:21:24Z",
+  "rule_version": "0.2",
   "files": [
     {
       "name": "forecast.json",
@@ -46,6 +46,6 @@
     "This forecast is experimental.",
     "It is not an official advisory.",
     "None of the levels means the water is safe.",
-    "It estimates the chance that a county test fails; it does not predict illness."
+    "It estimates the chance that a test at the creek mouth fails; it does not predict illness."
   ]
 }
