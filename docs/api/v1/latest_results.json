@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-16T08:39:16Z",
+  "generated_at": "2026-12-17T21:34:20Z",
   "rule_version": "0.2",
   "note": "County results come first from the county's own weekly results files, about two days after the sample, and are marked provisional; the state's public database has them weeks later, and its number is used once it does. These are past results, not current conditions. For current postings see the county's beach page.",
   "county_beach_advisories": "https://smchealth.org/division/divisions/environmental-health-services/permits-business-services/water-protection-and-land-use/beach-creek-monitoring-program/",
@@ -10,67 +10,67 @@
       "station": "Beach at creek mouth (county station LM5)",
       "sampled_by": "San Mateo County Environmental Health",
       "analyte": "enterococcus",
-      "date": "2026-12-07",
-      "result_mpn": 173,
+      "date": "2026-10-19",
+      "result_mpn": 20,
       "unit": "MPN per 100 mL",
       "standard_mpn": 104,
-      "compared_to_standard": "over",
-      "days_old": 9,
-      "source_url": "https://drive.google.com/drive/folders/171NAXgey8FhasyTF34tdYJafFUIFNhK-",
-      "as_of": "2026-12-16",
-      "source": "county weekly results file",
-      "provisional": true,
+      "compared_to_standard": "under",
+      "days_old": 59,
+      "source_url": "https://data.ca.gov/dataset/surface-water-fecal-indicator-bacteria-results",
+      "as_of": "2026-12-17",
+      "source": "state database",
+      "provisional": false,
       "mean_30d": null,
       "mean_30d_limit": 35,
-      "posted": true,
+      "posted": null,
       "recent": [
+        {
+          "date": "2026-08-31",
+          "result_mpn": 256,
+          "compared_to_standard": "over",
+          "provisional": false
+        },
+        {
+          "date": "2026-09-08",
+          "result_mpn": 201,
+          "compared_to_standard": "over",
+          "provisional": false
+        },
+        {
+          "date": "2026-09-14",
+          "result_mpn": 31,
+          "compared_to_standard": "under",
+          "provisional": false
+        },
+        {
+          "date": "2026-09-21",
+          "result_mpn": 110,
+          "compared_to_standard": "over",
+          "provisional": false
+        },
+        {
+          "date": "2026-09-28",
+          "result_mpn": 120,
+          "compared_to_standard": "over",
+          "provisional": false
+        },
+        {
+          "date": "2026-10-05",
+          "result_mpn": 120,
+          "compared_to_standard": "over",
+          "provisional": false
+        },
+        {
+          "date": "2026-10-13",
+          "result_mpn": 538,
+          "compared_to_standard": "over",
+          "provisional": false
+        },
         {
           "date": "2026-10-19",
           "result_mpn": 20,
           "compared_to_standard": "under",
           "provisional": false
-        },
-        {
-          "date": "2026-10-26",
-          "result_mpn": 75,
-          "compared_to_standard": "under",
-          "provisional": true
-        },
-        {
-          "date": "2026-11-02",
-          "result_mpn": 309,
-          "compared_to_standard": "over",
-          "provisional": true
-        },
-        {
-          "date": "2026-11-09",
-          "result_mpn": 1250,
-          "compared_to_standard": "over",
-          "provisional": true
-        },
-        {
-          "date": "2026-11-16",
-          "result_mpn": 4106,
-          "compared_to_standard": "over",
-          "provisional": true
-        },
-        {
-          "date": "2026-11-23",
-          "result_mpn": 364,
-          "compared_to_standard": "over",
-          "provisional": true
-        },
-        {
-          "date": "2026-11-30",
-          "result_mpn": 1050,
-          "compared_to_standard": "over",
-          "provisional": true
-        },
-        {
-          "date": "2026-12-07",
-          "result_mpn": 173,
-          "compared_to_standard": "over",
-          "provisional": true
         }
       ]
     },
@@ -79,38 +79,38 @@
       "station": "Beach at creek mouth (county station LM5)",
       "sampled_by": "San Mateo County Environmental Health",
       "analyte": "E. coli",
-      "date": "2026-12-07",
-      "result_mpn": 341,
+      "date": "2026-10-19",
+      "result_mpn": 10,
       "unit": "MPN per 100 mL",
       "standard_mpn": 320,
-      "compared_to_standard": "over",
-      "days_old": 9,
-      "source_url": "https://drive.google.com/drive/folders/171NAXgey8FhasyTF34tdYJafFUIFNhK-",
-      "as_of": "2026-12-16",
-      "source": "county weekly results file",
-      "provisional": true,
+      "compared_to_standard": "under",
+      "days_old": 59,
+      "source_url": "https://data.ca.gov/dataset/surface-water-fecal-indicator-bacteria-results",
+      "as_of": "2026-12-17",
+      "source": "state database",
+      "provisional": false,
       "mean_30d": null,
       "mean_30d_limit": 200,
-      "posted": false
+      "posted": null
     },
     {
       "series": "creek_e_coli",
       "station": "San Pedro Creek (county creek station)",
       "sampled_by": "San Mateo County Environmental Health",
       "analyte": "E. coli",
-      "date": "2026-12-07",
-      "result_mpn": 717,
+      "date": "2026-10-19",
+      "result_mpn": 160,
       "unit": "MPN per 100 mL",
       "standard_mpn": 320,
-      "compared_to_standard": "over",
-      "days_old": 9,
-      "source_url": "https://drive.google.com/drive/folders/171NAXgey8FhasyTF34tdYJafFUIFNhK-",
-      "as_of": "2026-12-16",
-      "source": "county weekly results file",
-      "provisional": true,
+      "compared_to_standard": "under",
+      "days_old": 59,
+      "source_url": "https://data.ca.gov/dataset/surface-water-fecal-indicator-bacteria-results",
+      "as_of": "2026-12-17",
+      "source": "state database",
+      "provisional": false,
       "mean_30d": null,
       "mean_30d_limit": null,
-      "posted": true
+      "posted": null
     },
     {
       "series": "creek_enterococcus",
@@ -122,52 +122,14 @@
       "unit": "MPN per 100 mL",
       "standard_mpn": 110,
       "compared_to_standard": "over",
-      "days_old": 198,
+      "days_old": 199,
       "source_url": "https://data.ca.gov/dataset/surface-water-fecal-indicator-bacteria-results",
-      "as_of": "2026-12-16",
+      "as_of": "2026-12-17",
       "source": "state database",
       "provisional": false,
       "mean_30d": null,
       "mean_30d_limit": null,
-      "posted": false
-    },
-    {
-      "series": "lm7_enterococcus",
-      "station": "Beach in front of the pump station (county station LM7)",
-      "sampled_by": "San Mateo County Environmental Health",
-      "analyte": "enterococcus",
-      "date": "2026-12-07",
-      "result_mpn": 10,
-      "unit": "MPN per 100 mL",
-      "standard_mpn": 104,
-      "compared_to_standard": "under",
-      "days_old": 9,
-      "source_url": "https://drive.google.com/drive/folders/171NAXgey8FhasyTF34tdYJafFUIFNhK-",
-      "as_of": "2026-12-16",
-      "source": "county weekly results file",
-      "provisional": true,
-      "mean_30d": 45,
-      "mean_30d_limit": 35,
-      "posted": true
-    },
-    {
-      "series": "lm7_e_coli",
-      "station": "Beach in front of the pump station (county station LM7)",
-      "sampled_by": "San Mateo County Environmental Health",
-      "analyte": "E. coli",
-      "date": "2026-12-07",
-      "result_mpn": 10,
-      "unit": "MPN per 100 mL",
-      "standard_mpn": 320,
-      "compared_to_standard": "under",
-      "days_old": 9,
-      "source_url": "https://drive.google.com/drive/folders/171NAXgey8FhasyTF34tdYJafFUIFNhK-",
-      "as_of": "2026-12-16",
-      "source": "county weekly results file",
-      "provisional": true,
-      "mean_30d": null,
-      "mean_30d_limit": 200,
-      "posted": false
+      "posted": null
     },
     {
       "series": "surfrider_creek_mouth_enterococcus",
@@ -179,9 +141,9 @@
       "unit": "MPN per 100 mL",
       "standard_mpn": 104,
       "compared_to_standard": "over",
-      "days_old": 5,
+      "days_old": 6,
       "source_url": "https://bwtf.surfrider.org/",
-      "as_of": "2026-12-16",
+      "as_of": "2026-12-17",
       "source": "Surfrider Blue Water Task Force",
       "provisional": false
     }
