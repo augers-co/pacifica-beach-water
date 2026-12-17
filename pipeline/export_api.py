@@ -586,13 +586,13 @@ def meta_file(now):
                  "holds": "The four levels, their chance ranges, the odds seen for each, the standard and the caveats."},
                 {"name": "meta.json", "updated": "when the files change",
                  "holds": "This list, the links, and the note on the address."},
-                {"name": "latest_results.json", "updated": "weekly",
+                {"name": "latest_results.json", "updated": "when new results arrive, and every Friday",
                  "holds": "The most recent county test result for each county series the project's page shows, "
                           "the last eight county ocean tests, and the latest Surfrider result at the creek mouth."},
-                {"name": "track_record.json", "updated": "weekly",
+                {"name": "track_record.json", "updated": "when new results arrive, and every Friday",
                  "holds": "Each county test that had a forecast logged for it, the forecasts, and a summary by level. "
                           "Surfrider's tests with a logged forecast are in a list of their own."},
-                {"name": "county_weekly.json", "updated": "weekly",
+                {"name": "county_weekly.json", "updated": "when new results arrive, and every Friday",
                  "holds": "The Linda Mar rows of the county's own weekly tables since April 2026: the creek mouth, "
                           "the pump station and the creek, with 30-day averages and posting marks."},
             ],

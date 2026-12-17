@@ -69,9 +69,8 @@ def list_folder(folder_id):
     return [(k, i, t.strip(), m.strip()) for k, i, t, m in ENTRY.findall(r.text)]
 
 
-def fetch():
-    """Download every PDF in the folder tree not already cached. Returns the index."""
-    CACHE.mkdir(parents=True, exist_ok=True)
+def list_files():
+    """Every PDF in the folder tree, without downloading any."""
     files, stack = [], [(ROOT_FOLDER, "")]
     while stack:
         fid, path = stack.pop()
@@ -82,6 +81,13 @@ def fetch():
                 files.append({"id": iid, "title": title, "folder": path, "modified": modified})
     if not files:
         raise LayoutError("the county's folder listed no PDF files")
+    return files
+
+
+def fetch():
+    """Download every PDF in the folder tree not already cached. Returns the index."""
+    CACHE.mkdir(parents=True, exist_ok=True)
+    files = list_files()
     for f in files:
         p = CACHE / f"{f['id']}.pdf"
         if p.exists():
@@ -117,13 +123,17 @@ def _is_yellow(rect):
     return isinstance(c, (tuple, list)) and len(c) == 3 and all(abs(a - b) < 0.05 for a, b in zip(c, YELLOW))
 
 
-def _week_from_title(title, year):
-    """The week a file's name gives, e.g. 'Beach Data for 11.22.26 to 11.28.2026.pdf'."""
+def _week_from_title(title, near):
+    """The week a file's name gives, e.g. 'Beach Data for 11.22.26 to 11.28.2026.pdf'.
+    Not every name has a year, so it is the year that puts the week closest to the
+    table's own date: a December date left over in a January file stays a week off,
+    not a year."""
     m = re.search(r"(\d{1,2})\.(\d{1,2})(?:\.\d{2,4})?\s*to\s*(\d{1,2})\.(\d{1,2})", title)
     if not m:
         return None
-    a = pd.Timestamp(year, int(m.group(1)), int(m.group(2)))
-    b = pd.Timestamp(year + (int(m.group(3)) < int(m.group(1))), int(m.group(3)), int(m.group(4)))
+    a = min((pd.Timestamp(y, int(m.group(1)), int(m.group(2))) for y in (near.year - 1, near.year, near.year + 1)),
+            key=lambda t: abs(t - near))
+    b = pd.Timestamp(a.year + (int(m.group(3)) < int(m.group(1))), int(m.group(3)), int(m.group(4)))
     return a, b
 
 
@@ -162,7 +172,7 @@ def read_table(path, title=""):
                 # falls outside the week the file is named for, the same weekday inside
                 # that week is used instead, and the row says so.
                 date_note = ""
-                week = _week_from_title(title, date.year)
+                week = _week_from_title(title, date)
                 if week and not (week[0] <= date <= week[1]):
                     fixed = week[0] + pd.Timedelta(days=(date.weekday() - week[0].weekday()) % 7)
                     date_note = f"table said {date.date()}; file is for {week[0].date()} to {week[1].date()}"

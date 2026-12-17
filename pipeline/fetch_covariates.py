@@ -18,12 +18,12 @@ DB = ROOT / "data" / "pacifica.db"
 COOPS = "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter"
 STATION = "9414131"  # Princeton / Half Moon Bay — open-coast reference station;
 # the coast turns 30-65 min before the SF Golden Gate gauge (see inferences.md §6)
-YEARS = range(2000, 2027)  # tide is deterministic; span the full LM5 record
+FIRST_YEAR = 2000  # tide is deterministic; span the full LM5 record, to the end of this year
 
 
 def fetch_tide(con):
     frames = []
-    for y in YEARS:
+    for y in range(FIRST_YEAR, pd.Timestamp.now().year + 1):
         r = requests.get(
             COOPS,
             params={

@@ -36,38 +36,56 @@ ROOT = Path(__file__).resolve().parent.parent
 DB = ROOT / "data" / "pacifica.db"
 RAW = ROOT / "data" / "bwtf"
 ENDPOINT = "https://mmvk4falrj.execute-api.us-west-2.amazonaws.com/v1/annual"
-YEARS = range(2011, 2027)
+FIRST_YEAR = 2011
 UA = "pacifica-beach-water research (Linda Mar Water Quality Coalition ally)"
+
+
+def download(year):
+    """One year of results, all chapters, as the site's own CSV text."""
+    r = requests.get(
+        ENDPOINT,
+        params={"year": year, "timezone": "America/Los_Angeles",
+                "timezoneOffset": 480},
+        headers={"User-Agent": UA}, timeout=90,
+    )
+    r.raise_for_status()
+    return r.text
+
+
+def linda_mar_rows(text, year):
+    """The Linda Mar rows of one year's CSV. Until the first result of a new year
+    is in, the site answers with a short message instead of a table; that is an
+    empty year in January, and an error for any year that should have results."""
+    df = pd.read_csv(StringIO(text), dtype=str)
+    df.columns = [c.strip() for c in df.columns]
+    if "site name" not in df.columns:
+        now = pd.Timestamp.now()
+        if year == now.year and now.month == 1:
+            return pd.DataFrame()
+        raise ValueError(f"Surfrider's data for {year} is not a table of results: {text[:80]!r}")
+    return df[df["site name"].str.contains("san pedro|linda mar|lm water quality coalition",
+                                           case=False, na=False)]
 
 
 def fetch():
     RAW.mkdir(parents=True, exist_ok=True)
     frames = []
-    fresh = {pd.Timestamp.now().year, pd.Timestamp.now().year - 1}
-    for y in YEARS:
+    this_year = pd.Timestamp.now().year
+    fresh = {this_year, this_year - 1}
+    for y in range(FIRST_YEAR, this_year + 1):
         cache = RAW / f"{y}.csv"
         # closed years are stable; the recent two must always be re-pulled or
         # new rows never arrive on a machine that has fetched before
         if cache.exists() and y not in fresh:
             text = cache.read_text()
         else:
-            r = requests.get(
-                ENDPOINT,
-                params={"year": y, "timezone": "America/Los_Angeles",
-                        "timezoneOffset": 480},
-                headers={"User-Agent": UA}, timeout=90,
-            )
-            r.raise_for_status()
-            text = r.text
+            text = download(y)
             cache.write_text(text)
             time.sleep(1.5)  # be gentle on a public endpoint
         try:
-            df = pd.read_csv(StringIO(text), dtype=str)
-        except Exception:
+            lm = linda_mar_rows(text, y)
+        except pd.errors.EmptyDataError:
             continue
-        df.columns = [c.strip() for c in df.columns]
-        lm = df[df["site name"].str.contains("san pedro|linda mar|lm water quality coalition",
-                                             case=False, na=False)]
         if len(lm):
             frames.append(lm)
         print(f"  {y}: {len(lm)} Linda Mar rows")

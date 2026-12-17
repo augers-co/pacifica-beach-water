@@ -1,13 +1,24 @@
-name: Weekly data refresh
+name: Data refresh
 
 # Rebuilds the database from public sources, re-runs the ledger export, and
 # injects fresh DATA into docs/index.html — but only when every verification
 # gate passes. A gate failure fails this workflow (red X + notification) and
 # commits nothing: the public page can go stale, never wrong.
+#
+# Three times a day it first takes a light look (pipeline/check_new.py): has the
+# county posted a new table, or have Surfrider's Linda Mar rows changed? If not,
+# it stops there, in under a minute. If so, the whole refresh runs. A refresh
+# that fails is tried again at the next look. Fridays, and runs started by hand,
+# always do the whole refresh, which also picks up the state's copy, spills, rain
+# and corrections the light look does not see.
 
 on:
   schedule:
-    - cron: "23 16 * * 5"   # Fridays 16:23 UTC ≈ 9:23am Pacific
+    # GitHub cron is UTC only, and scheduled runs often start hours late.
+    - cron: "37 17 * * *"   # about 9:37am Pacific in winter
+    - cron: "37 21 * * *"   # about 1:37pm
+    - cron: "37 1 * * *"    # about 5:37pm
+    - cron: "23 16 * * 5"   # Fridays: the whole refresh (the same line is used below)
   workflow_dispatch:
 
 concurrency:
@@ -47,21 +58,33 @@ jobs:
         if: steps.gate.outputs.present == 'true'
         run: pip install --require-hashes -r pipeline/requirements.txt
 
-      - name: Refresh with gates (cold DB rebuild from public sources)
+      - name: Look for new results
+        id: check
         if: steps.gate.outputs.present == 'true'
+        env:
+          FULL: ${{ github.event_name == 'workflow_dispatch' || github.event.schedule == '23 16 * * 5' }}
+        run: |
+          if [ "$FULL" = "true" ]; then
+            python pipeline/check_new.py --full --out "$RUNNER_TEMP/seen.json"
+          else
+            python pipeline/check_new.py --out "$RUNNER_TEMP/seen.json"
+          fi
+
+      - name: Refresh with gates (cold DB rebuild from public sources)
+        if: steps.check.outputs.new == 'true'
         run: python pipeline/refresh.py --inject
 
       - name: Commit and publish if anything changed
-        if: steps.gate.outputs.present == 'true'
+        if: steps.check.outputs.new == 'true'
         run: |
           git add docs/index.html pipeline/ledger_data.json docs/beta/explore/data.json
           if git diff --cached --quiet; then
-            echo "No data changes this week."
+            echo "No data changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Weekly data refresh (automated, all gates passed)"
+          git commit -m "Data refresh (automated, all gates passed)"
           # The daily forecast log also pushes to this branch; pick up its commits first.
           git pull --rebase --autostash
           git push
@@ -76,48 +99,61 @@ jobs:
       # the step carries on and the last step of this job turns the run red.
       - name: Read the county's weekly results tables
         id: county
-        if: steps.gate.outputs.present == 'true'
+        if: steps.check.outputs.new == 'true'
         continue-on-error: true
         run: python pipeline/fetch_county_weekly.py --check
 
       - name: Score the forecast log and export the open data
-        if: steps.gate.outputs.present == 'true'
+        if: steps.check.outputs.new == 'true'
         run: |
           python pipeline/forecast_score.py
           python pipeline/export_open.py
           python pipeline/export_api.py --weekly
 
-      - name: Commit the open-data files if they changed
-        if: steps.gate.outputs.present == 'true'
+      # Only now, with the refresh done. If the county's tables could not be read,
+      # its entry is left as it was, so the next look tries them again.
+      - name: Remember what has been fetched
+        if: steps.check.outputs.new == 'true'
+        env:
+          COUNTY: ${{ steps.county.outcome }}
         run: |
-          git add open-data/*.csv open-data/README.md docs/api/v1/*.json
+          if [ "$COUNTY" = "success" ]; then
+            python pipeline/check_new.py --save "$RUNNER_TEMP/seen.json"
+          else
+            python pipeline/check_new.py --save "$RUNNER_TEMP/seen.json" --not-county
+          fi
+
+      - name: Commit the open-data files if they changed
+        if: steps.check.outputs.new == 'true'
+        run: |
+          git add open-data/*.csv open-data/README.md docs/api/v1/*.json pipeline/last_seen.json
           if git diff --cached --quiet; then
-            echo "No open-data changes this week."
+            echo "No open-data changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Weekly open-data export (automated)"
+          git commit -m "Open-data export (automated)"
           # The daily forecast log also pushes to this branch; pick up its commits first.
           git pull --rebase
           git push
 
       - name: Publish the full database to the "open-data" release
-        if: steps.gate.outputs.present == 'true'
+        if: steps.check.outputs.new == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           if ! gh release view open-data > /dev/null 2>&1; then
             gh release create open-data --latest=false \
-              --title "Open data (updated weekly)" \
-              --notes "The full open database, rebuilt every week. What is in it and how to use it: open-data/README.md in the repository."
+              --title "Open data" \
+              --notes "The full open database, rebuilt when new results arrive and every Friday. What is in it and how to use it: open-data/README.md in the repository."
           fi
           gh release upload open-data open-data/build/pacifica-open.sqlite --clobber
 
       - name: Say so if the county's tables could not be read
-        if: steps.gate.outputs.present == 'true' && steps.county.outcome == 'failure'
+        if: steps.check.outputs.new == 'true' && steps.county.outcome == 'failure'
         run: |
           echo "The county's weekly results tables could not be read (see the step"
-          echo "'Read the county's weekly results tables'). This week's scores and"
+          echo "'Read the county's weekly results tables'). These scores and"
           echo "results come from the state's copy only."
           exit 1

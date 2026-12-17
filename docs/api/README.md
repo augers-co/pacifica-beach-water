@@ -117,7 +117,7 @@ the log (`forecast.json`).
 guide, this guide, the county's beach page), `base_address` and
 `address_note`.
 
-### `latest_results.json` (weekly)
+### `latest_results.json` (when new results arrive, and every Friday)
 
 The most recent county test result for each county series shown on the
 project's page, and at #7. A county result comes first from the county's own
@@ -133,7 +133,7 @@ used from then on. These are past results, not current conditions.
 | `results[].source_url` | Where this result was read: the state's data page, or the county's weekly results folder (https://drive.google.com/drive/folders/171NAXgey8FhasyTF34tdYJafFUIFNhK-) for a provisional result; https://bwtf.surfrider.org/ for the Surfrider series. |
 | `results[].source` | Added 9 Dec 2026. `state database`, `county weekly results file` or `Surfrider Blue Water Task Force`. |
 | `results[].provisional` | Added 9 Dec 2026. True when the result comes from the county's weekly results file and the state's copy does not have that day yet. Checked against the state's copy for April to October 2026, the files matched on 26 of 27 sampling days; on the other, the county's file carried the previous week's numbers. |
-| `results[].as_of` | The Pacific date the weekly job read the results. Newer results may exist at the source. |
+| `results[].as_of` | The Pacific date the job last read the results. Newer results may exist at the source. |
 | `results[].recent` | Only on `lm5_enterococcus`: the last eight county sampling days, oldest first, each with `date`, `result_mpn` (highest of the day), `compared_to_standard` (over or under 104) and `provisional` (added 9 Dec 2026). |
 | `results[].analyte` | The bacteria measured. |
 | `results[].date` | Sample date. |
@@ -152,7 +152,7 @@ redistributed here: for the data, go to https://bwtf.surfrider.org/. Nothing
 from the Linda Mar Water Quality Coalition's own results is in these files; see
 https://www.lindamarwaterquality.org/test-results.
 
-### `county_weekly.json` (weekly, added 16 Dec 2026)
+### `county_weekly.json` (when new results arrive, and every Friday; added 16 Dec 2026)
 
 Every row of the county's own weekly results tables for Linda Mar, which start
 in April 2026, for three places: `lm5` (the ocean at the creek mouth), `lm7`
@@ -164,7 +164,7 @@ in April 2026, for three places: `lm5` (the ocean at the creek mouth), `lm7`
 | `places[].key`, `places[].name` | The place. |
 | `places[].rows[]` | One per sampling day, oldest first: `date`; `ent` and `ecoli`, MPN per 100 mL; `ent_gm` and `ecoli_gm`, the 30-day geometric means where the county gives one; `posted`, true where the county highlighted a value in that row. `null` where the table is blank. |
 
-### `track_record.json` (weekly)
+### `track_record.json` (when new results arrive, and every Friday)
 
 Each county test that had a forecast logged for it, so anyone can see how the
 forecast did, including tests read from the county's weekly results files
