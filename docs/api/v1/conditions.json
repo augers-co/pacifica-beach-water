@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-16T23:02:21Z",
+  "generated_at": "2026-12-17T01:02:06Z",
   "rule_version": "0.2",
   "as_of": "2026-12-16",
   "source": "Open-Meteo forecast API (best match, model not named in response); Open-Meteo marine API; ERA5 archive for past days",
@@ -157,8 +157,8 @@
       "flow_idx": 16.523,
       "ground_idx": 114.884,
       "rain_shadow": 0.56,
-      "air_temp_mean_c": 12.1,
-      "water_temp_est_c": 9.5
+      "air_temp_mean_c": 12.2,
+      "water_temp_est_c": 9.6
     },
     {
       "date": "2026-12-18",
@@ -168,7 +168,7 @@
       "ground_idx": 113.09,
       "rain_shadow": 0.41,
       "air_temp_mean_c": 13.3,
-      "water_temp_est_c": 9.9
+      "water_temp_est_c": 10.0
     },
     {
       "date": "2026-12-19",
@@ -182,32 +182,32 @@
     },
     {
       "date": "2026-12-20",
-      "rain_mm": 4.6,
+      "rain_mm": 2.2,
       "rain_src": "forecast",
-      "flow_idx": 14.345,
+      "flow_idx": 13.145,
       "ground_idx": 109.187,
-      "rain_shadow": 4.82,
-      "air_temp_mean_c": 11.7,
+      "rain_shadow": 2.42,
+      "air_temp_mean_c": 11.9,
       "water_temp_est_c": 10.9
     },
     {
       "date": "2026-12-21",
-      "rain_mm": 8.7,
+      "rain_mm": 5.0,
       "rain_src": "forecast",
-      "flow_idx": 19.56,
-      "ground_idx": 107.346,
-      "rain_shadow": 12.22,
-      "air_temp_mean_c": 7.9,
-      "water_temp_est_c": 10.5
+      "flow_idx": 15.43,
+      "ground_idx": 107.226,
+      "rain_shadow": 6.77,
+      "air_temp_mean_c": 8.5,
+      "water_temp_est_c": 10.6
     },
     {
       "date": "2026-12-22",
       "rain_mm": 0.0,
       "rain_src": "forecast",
-      "flow_idx": 21.954,
-      "ground_idx": 106.081,
-      "rain_shadow": 8.92,
-      "air_temp_mean_c": 7.4,
+      "flow_idx": 16.387,
+      "ground_idx": 105.552,
+      "rain_shadow": 4.94,
+      "air_temp_mean_c": 6.9,
       "water_temp_est_c": 10.0
     }
   ],
@@ -621,8 +621,8 @@
       0.0,
       0.0,
       0.0,
-      4.6,
-      8.7,
+      2.2,
+      5.0,
       0.0
     ],
     "ground_idx": [
@@ -996,8 +996,8 @@
       113.1,
       111.2,
       109.2,
-      107.3,
-      106.1
+      107.2,
+      105.6
     ]
   },
   "water_temp_trend": "rising",
