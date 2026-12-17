@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-16T08:38:18Z",
+  "generated_at": "2026-12-17T14:57:16Z",
   "rule_version": "0.2",
   "files": [
     {
@@ -25,17 +25,17 @@
     },
     {
       "name": "latest_results.json",
-      "updated": "weekly",
+      "updated": "when new results arrive, and every Friday",
       "holds": "The most recent county test result for each county series the project's page shows, the last eight county ocean tests, and the latest Surfrider result at the creek mouth."
     },
     {
       "name": "track_record.json",
-      "updated": "weekly",
+      "updated": "when new results arrive, and every Friday",
       "holds": "Each county test that had a forecast logged for it, the forecasts, and a summary by level. Surfrider's tests with a logged forecast are in a list of their own."
     },
     {
       "name": "county_weekly.json",
-      "updated": "weekly",
+      "updated": "when new results arrive, and every Friday",
       "holds": "The Linda Mar rows of the county's own weekly tables since April 2026: the creek mouth, the pump station and the creek, with 30-day averages and posting marks."
     }
   ],
