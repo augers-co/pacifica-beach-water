@@ -167,6 +167,11 @@ def read_table(path, title=""):
                     if m:
                         date = pd.to_datetime(m.group(1)).normalize()
                 if date is None:
+                    # From 14 Dec 2026 the page also has a small box of notes ("Highlighted
+                    # cells are posted this week."). A box with no results header is
+                    # skipped; one with a header but no date is still an error.
+                    if not any("Single Sample" in (c or "") for cells in data for c in cells):
+                        continue
                     raise LayoutError(f"{path.name}: no 'Sample Date' in the table")
                 # A table's own date is sometimes left over from the week before. When it
                 # falls outside the week the file is named for, the same weekday inside
