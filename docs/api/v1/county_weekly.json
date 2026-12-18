@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-16T08:39:16Z",
+  "generated_at": "2026-12-18T01:21:34Z",
   "rule_version": "0.2",
   "note": "From the county's own weekly results tables, which start in April 2026. Counts are MPN per 100 mL. ent_gm and ecoli_gm are the 30-day geometric means where the county reports one. posted is true where the county highlighted a value in that row, its mark for a site posted that week. limits are those printed in the county's tables; the 30-day limits do not apply to creeks. Provisional until the state's database has the same day.",
   "source_url": "https://drive.google.com/drive/folders/171NAXgey8FhasyTF34tdYJafFUIFNhK-",
@@ -286,6 +286,14 @@
           "ent_gm": null,
           "ecoli_gm": null,
           "posted": true
+        },
+        {
+          "date": "2026-12-14",
+          "ent": 189,
+          "ecoli": 211,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": true
         }
       ]
     },
@@ -553,6 +561,14 @@
           "date": "2026-12-07",
           "ent": 10,
           "ecoli": 10,
+          "ent_gm": 45,
+          "ecoli_gm": null,
+          "posted": true
+        },
+        {
+          "date": "2026-12-14",
+          "ent": 10,
+          "ecoli": 41,
           "ent_gm": 45,
           "ecoli_gm": null,
           "posted": true
@@ -834,6 +850,14 @@
           "ent_gm": null,
           "ecoli_gm": null,
           "posted": true
+        },
+        {
+          "date": "2026-12-14",
+          "ent": null,
+          "ecoli": 345,
+          "ent_gm": null,
+          "ecoli_gm": null,
+          "posted": false
         }
       ]
     }
