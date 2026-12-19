@@ -7,10 +7,17 @@ calls that same endpoint (the one the website itself uses), one year at a
 time, and keeps the Linda Mar / San Pedro Creek rows. No login, no scraping of
 rendered HTML; robots.txt carries no restrictions (checked 2026-08-15).
 
-Surfrider's SMC Blue Water Task Force is a member of the Linda Mar Water
-Quality Coalition this project supports — this is an allied program's public
-data, used gently. Raw CSVs land in data/bwtf/ (gitignored, not ours to
-republish); this script is the provenance record.
+Surfrider's San Mateo County Blue Water Task Force is a member of the Linda Mar
+Water Quality Coalition. This is its public data, used gently. Raw CSVs land in
+data/bwtf/ (gitignored, not ours to republish); this script is the provenance
+record.
+
+HOW OFTEN
+Each year's file holds every chapter's results, about 3 MB. A refresh downloads
+only the recent years (recent_years below). Earlier years have not changed: no
+creek-mouth result before 2026 differed between August and December 2026. So
+they are read from data/bwtf/, which the Data refresh workflow keeps between
+runs and renews on the first refresh of each month.
 
 Sites returned:
   - "Linda Mar Beach/San Pedro Creek" — the CREEK MOUTH (37.5962,-122.5056;
@@ -37,7 +44,14 @@ DB = ROOT / "data" / "pacifica.db"
 RAW = ROOT / "data" / "bwtf"
 ENDPOINT = "https://mmvk4falrj.execute-api.us-west-2.amazonaws.com/v1/annual"
 FIRST_YEAR = 2011
-UA = "pacifica-beach-water research (Linda Mar Water Quality Coalition ally)"
+UA = "pacifica-beach-water/1.0 (+https://github.com/augers-co/pacifica-beach-water)"
+
+
+def recent_years(today=None):
+    """The years whose results can still change: this year, and last year from
+    January to March, while its last results are still being added."""
+    today = today or pd.Timestamp.now()
+    return [today.year - 1, today.year] if today.month <= 3 else [today.year]
 
 
 def download(year):
@@ -71,10 +85,10 @@ def fetch():
     RAW.mkdir(parents=True, exist_ok=True)
     frames = []
     this_year = pd.Timestamp.now().year
-    fresh = {this_year, this_year - 1}
+    fresh = set(recent_years())
     for y in range(FIRST_YEAR, this_year + 1):
         cache = RAW / f"{y}.csv"
-        # closed years are stable; the recent two must always be re-pulled or
+        # earlier years are stable; recent ones must always be re-pulled or
         # new rows never arrive on a machine that has fetched before
         if cache.exists() and y not in fresh:
             text = cache.read_text()

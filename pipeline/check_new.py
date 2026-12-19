@@ -1,4 +1,4 @@
-"""Are there new test results? A light look, several times a day, before the full refresh.
+"""Are there new test results? A light look, before the full refresh.
 
 WHY
 The full refresh rebuilds the database from every source and takes about five
@@ -11,12 +11,17 @@ minutes. New results arrive about once or twice a week and not on a fixed day:
 So this script asks two questions, and the full refresh runs only if the answer
 to either is yes:
   1. Does the county's public folder hold a file it did not hold before?
-  2. Have the Linda Mar rows in Surfrider's data changed, for this year or last?
+     Asked three times a day; it reads only the list of files.
+  2. Have the Linda Mar rows in Surfrider's data changed, for the recent years?
+     Asked once a day, in the evening look: each year's file is about 3 MB and
+     holds every chapter's results.
 
 WHAT IT KEEPS
 pipeline/last_seen.json holds a fingerprint (SHA-256) of each answer, never the
 results themselves. It is updated only after a refresh has finished, so a
-refresh that fails is tried again at the next look.
+refresh that fails is tried again at the next look. Surfrider's fingerprint is
+then taken from the files the refresh itself downloaded, so a refresh started by
+the county's table does not set off a second one in the evening.
 
 If a source cannot be reached, this says so and counts it as "nothing new": the
 next look is hours away, and Friday's refresh runs whatever this finds.
@@ -24,6 +29,7 @@ next look is hours away, and Friday's refresh runs whatever this finds.
 Usage:
   python pipeline/check_new.py                    # look and report
   python pipeline/check_new.py --out FILE         # also write what was seen
+  python pipeline/check_new.py --no-surfrider     # look at the county's folder only
   python pipeline/check_new.py --full --out FILE  # refresh whatever is found
   python pipeline/check_new.py --save FILE        # after a refresh: remember it
   python pipeline/check_new.py --save FILE --not-county   # the county's tables
@@ -35,7 +41,6 @@ import hashlib
 import json
 import os
 import sys
-from datetime import date
 from pathlib import Path
 
 import requests
@@ -57,21 +62,26 @@ def county():
     return fingerprint([f["id"], f["title"]] for f in files), f"{len(files)} files"
 
 
-def surfrider():
-    """Every Linda Mar row for this year and last, the Coalition's included."""
+def surfrider(read=fetch_bwtf.download):
+    """Every Linda Mar row for the recent years, the Coalition's included."""
     rows = []
-    for year in (date.today().year - 1, date.today().year):
-        df = fetch_bwtf.linda_mar_rows(fetch_bwtf.download(year), year)
+    for year in fetch_bwtf.recent_years():
+        df = fetch_bwtf.linda_mar_rows(read(year), year)
         cols = ["site name", "stored collectionTime", "Enterococcus (mpn/100mL)", "Ecoli (mpn/100mL)"]
         rows += df[cols].fillna("").astype(str).values.tolist() if len(df) else []
     if not rows:
-        raise ValueError("no Linda Mar rows in two years of data")
+        raise ValueError("no Linda Mar rows in the recent years")
     return fingerprint(rows), f"{len(rows)} rows"
 
 
-def look():
+def downloaded(year):
+    """The year's file as the refresh just downloaded it."""
+    return (fetch_bwtf.RAW / f"{year}.csv").read_text()
+
+
+def look(sources):
     seen = {}
-    for name, source in (("county", county), ("surfrider", surfrider)):
+    for name, source in sources:
         try:
             seen[name], what = source()
             print(f"{name}: {what}")
@@ -86,6 +96,7 @@ def main():
     ap.add_argument("--out", type=Path, help="write what was seen to this file")
     ap.add_argument("--save", type=Path, help="remember what this file says was seen, then stop")
     ap.add_argument("--not-county", action="store_true", help="with --save: leave the county's entry as it was")
+    ap.add_argument("--no-surfrider", action="store_true", help="do not look at Surfrider's data this time")
     a = ap.parse_args()
     before = json.loads(SEEN.read_text(encoding="utf-8")) if SEEN.exists() else {}
 
@@ -93,10 +104,14 @@ def main():
         now = json.loads(a.save.read_text(encoding="utf-8"))
         if a.not_county:
             now.pop("county", None)
+        try:
+            now["surfrider"] = surfrider(read=downloaded)[0]
+        except (OSError, ValueError, KeyError) as e:
+            print(f"surfrider: the refresh's files could not be read ({type(e).__name__}: {e})")
         SEEN.write_text(json.dumps({**before, **now}, indent=1, sort_keys=True) + "\n", encoding="utf-8")
         return 0
 
-    seen = look()
+    seen = look([("county", county)] + ([] if a.no_surfrider else [("surfrider", surfrider)]))
     changed = [name for name, mark in seen.items() if before.get(name) != mark]
     new = a.full or bool(changed)
     print("new since the last refresh: " + (", ".join(changed) or "nothing")

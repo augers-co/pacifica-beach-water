@@ -60,8 +60,9 @@ not ocean quality per se.
 ## Status
 
 The site is live: https://augers-co.github.io/pacifica-beach-water/. The
-forecast is issued daily and new test results are looked for three times a day by the
-Actions workflows, when their verification gates pass. Until 16 December 2026
+forecast is issued daily. The Actions workflows look for the county's new results
+three times a day and Surfrider's once a day, and publish them when their
+verification gates pass. Until 16 December 2026
 the home page was a single-page ledger, "What's polluting Pacifica State
 Beach?"; it is in this repository's history as `docs/index.html`. The findings register (`docs/findings-v*.md`) carries the dated,
 falsifiable record. Model v1 (creek + beach) is saved in `models/`; an honest

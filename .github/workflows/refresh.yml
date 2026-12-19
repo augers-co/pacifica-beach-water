@@ -6,18 +6,20 @@ name: Data refresh
 # commits nothing: the public page can go stale, never wrong.
 #
 # Three times a day it first takes a light look (pipeline/check_new.py): has the
-# county posted a new table, or have Surfrider's Linda Mar rows changed? If not,
-# it stops there, in under a minute. If so, the whole refresh runs. A refresh
-# that fails is tried again at the next look. Fridays, and runs started by hand,
-# always do the whole refresh, which also picks up the state's copy, spills, rain
-# and corrections the light look does not see.
+# county posted a new table? The evening look also asks whether Surfrider's
+# Linda Mar rows have changed (once a day: each year of Surfrider's data is a
+# 3 MB file of every chapter's results). If nothing is new, it stops there, in
+# under a minute. If something is, the whole refresh runs. A refresh that fails
+# is tried again at the next look. Fridays, and runs started by hand, always do
+# the whole refresh, which also picks up the state's copy, spills, rain and
+# corrections the light look does not see.
 
 on:
   schedule:
     # GitHub cron is UTC only, and scheduled runs often start hours late.
     - cron: "37 17 * * *"   # about 9:37am Pacific in winter
     - cron: "37 21 * * *"   # about 1:37pm
-    - cron: "37 1 * * *"    # about 5:37pm
+    - cron: "37 1 * * *"    # about 5:37pm; also looks at Surfrider's data (the same line is used below)
     - cron: "23 16 * * 5"   # Fridays: the whole refresh (the same line is used below)
   workflow_dispatch:
 
@@ -63,16 +65,37 @@ jobs:
         if: steps.gate.outputs.present == 'true'
         env:
           FULL: ${{ github.event_name == 'workflow_dispatch' || github.event.schedule == '23 16 * * 5' }}
+          SURFRIDER: ${{ github.event.schedule == '37 1 * * *' }}
         run: |
-          if [ "$FULL" = "true" ]; then
-            python pipeline/check_new.py --full --out "$RUNNER_TEMP/seen.json"
-          else
-            python pipeline/check_new.py --out "$RUNNER_TEMP/seen.json"
-          fi
+          args="--out $RUNNER_TEMP/seen.json"
+          if [ "$FULL" = "true" ]; then args="$args --full"; fi
+          if [ "$SURFRIDER" != "true" ]; then args="$args --no-surfrider"; fi
+          python pipeline/check_new.py $args
+          echo "month=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
+
+      # Surfrider's results for earlier years have not changed (none before 2026
+      # differed between August and December 2026), so the refresh downloads only
+      # the recent years (fetch_bwtf.py) and takes the rest from a copy kept
+      # between runs. The copy is renewed on the first refresh of each month. It
+      # sits in GitHub's build cache for this workflow, not in the repository.
+      - name: Bring back Surfrider's earlier years
+        id: bwtf
+        if: steps.check.outputs.new == 'true'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        with:
+          path: data/bwtf
+          key: bwtf-${{ steps.check.outputs.month }}
 
       - name: Refresh with gates (cold DB rebuild from public sources)
         if: steps.check.outputs.new == 'true'
         run: python pipeline/refresh.py --inject
+
+      - name: Keep Surfrider's years for this month's later refreshes
+        if: steps.check.outputs.new == 'true' && steps.bwtf.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        with:
+          path: data/bwtf
+          key: bwtf-${{ steps.check.outputs.month }}
 
       - name: Commit and publish if anything changed
         if: steps.check.outputs.new == 'true'
