@@ -224,4 +224,7 @@ button.day{appearance:none;-webkit-appearance:none;border:0;background:none;font
 .hero .safe{font-family:var(--head);font-size:14px;font-weight:300;font-style:italic;color:var(--hero-text)}
 .map .pin .ring{fill:none;stroke:#1F5F8B;stroke-width:3;opacity:0;transition:opacity .12s} .map .pin{transition:opacity .12s}
 .map .pin.on .ring{opacity:1} .map .pin.on>circle:not(.ring){fill:#1F5F8B} .map .pin.off{opacity:.35}
+.map .pin.on.f3>circle:not(.ring){fill:#C8102E} .map .pin.on.f3 .ring{stroke:#C8102E}
+.map .pin.on.f2>circle:not(.ring){fill:#F2A9AD} .map .pin.on.f2 .ring{stroke:#E0747B} .map .pin.on.f2 text:first-of-type{fill:#5C0E18}
+.map .pin.on.f1>circle:not(.ring){fill:#FADCDC} .map .pin.on.f1 .ring{stroke:#E9A3A8} .map .pin.on.f1 text:first-of-type{fill:#7A1422}
 @media (min-width:960px){#reslist .res.on{background:var(--page);box-shadow:0 0 0 8px var(--page);border-radius:4px}}

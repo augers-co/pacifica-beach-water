@@ -63,15 +63,19 @@
     const line = r => { const mean = r.mean_30d != null && r.mean_30d_limit != null;
       if (over(r)) return "over the limit" + (mean && r.mean_30d > r.mean_30d_limit ? `, and its 30-day average is ${num(r.mean_30d)}, over the limit of ${r.mean_30d_limit}` : "");
       return mean ? `its 30-day average is ${num(r.mean_30d)}, and the limit for that is ${r.mean_30d_limit}` : "under the limit for one sample"; };
-    $("reslist").innerHTML = rows.map(r => `<div class="res" data-place="${r.place === "Pump station" ? "pump" : "mouth"}"><div class="r1"><strong>${r.place}</strong><span><span class="fig">${num(r.result_mpn)}</span> ${over(r) ? failedTag(r.result_mpn) : "<strong>Passed</strong>"}</span></div>` +
+    $("reslist").innerHTML = rows.map(r => `<div class="res" data-place="${r.place === "Pump station" ? "pump" : "mouth"}" data-tone="${over(r) ? "f" + (r.result_mpn > 1000 ? 3 : r.result_mpn > 312 ? 2 : 1) : "pass"}"><div class="r1"><strong>${r.place}</strong><span><span class="fig">${num(r.result_mpn)}</span> ${over(r) ? failedTag(r.result_mpn) : "<strong>Passed</strong>"}</span></div>` +
       `<p class="small">${out(r.url, r.who)}${r.extra} · ${esc(fmt.long(r.date))} · ${esc(LM.ago(r.date, now))}</p><p class="small">${esc(line(r))}</p></div>`).join("");
 
     /* on a full screen, a result and its place on the map light up together */
-    const light = place => { document.querySelectorAll("#results .pin, #reslist .res").forEach(e => { e.classList.toggle("on", !!place && e.dataset.place === place); e.classList.toggle("off", !!place && e.dataset.place !== place && e.classList.contains("pin")); }); };
+    // the marker takes the colour of the result pointed at; pointing at the marker itself uses that place's newest result
+    const light = (place, tone) => { document.querySelectorAll("#results .pin, #reslist .res").forEach(e => { const pin = e.classList.contains("pin");
+      e.classList.toggle("on", !!place && e.dataset.place === place); e.classList.toggle("off", !!place && pin && e.dataset.place !== place);
+      if (pin) { e.classList.remove("f1", "f2", "f3", "pass"); if (place && e.dataset.place === place && tone) e.classList.add(tone); } }); };
     const placeOf = e => { const el = e.target.closest("[data-place]"); return el ? el.dataset.place : null; };
+    const toneOf = e => { const el = e.target.closest("[data-place]"); if (!el) return null; const row = el.dataset.tone ? el : document.querySelector(`#reslist .res[data-place="${el.dataset.place}"]`); return row ? row.dataset.tone : null; };
     if (!results.wired) { results.wired = true; [$("reslist"), document.querySelector("#results .map svg")].forEach(el => { if (!el) return;
-      el.addEventListener("pointerover", e => light(placeOf(e))); el.addEventListener("pointerleave", () => light(null));
-      el.addEventListener("focusin", e => light(placeOf(e))); el.addEventListener("focusout", () => light(null)); }); }
+      el.addEventListener("pointerover", e => light(placeOf(e), toneOf(e))); el.addEventListener("pointerleave", () => light(null));
+      el.addEventListener("focusin", e => light(placeOf(e), toneOf(e))); el.addEventListener("focusout", () => light(null)); }); }
 
     /* the date strip: the latest sampling days, and today */
     const marks = []; rows.forEach(r => { const who = r.who === "Surfrider" ? "Surfrider" : "County", m = marks.find(x => x.date === r.date);
@@ -299,6 +303,7 @@
       else if (e.pointerType === "mouse") sel = [X(e), X(e)]; else pan = { x: X(e), a, b }; });
     el.addEventListener("pointermove", e => { if (!ptrs.has(e.pointerId)) { if (G && e.pointerType === "mouse") choose(near(X(e), Y(e), 16)); return; } ptrs.set(e.pointerId, X(e));
       if (pinch && ptrs.size === 2) { const v = [...ptrs.values()], k = pinch.d / Math.max(20, Math.abs(v[0] - v[1])); go(pinch.c - (pinch.c - pinch.a) * k, pinch.c + (pinch.b - pinch.c) * k); }
+      else if (pan && b - a >= N) choose(near(X(e), null, 40));          // all the years in view: a finger moves the line, as on the Data page
       else if (pan) { const dx = (X(e) - pan.x) / G.pw * (pan.b - pan.a); go(pan.a - dx, pan.b - dx); }
       else if (sel) { if (!el.hasPointerCapture(e.pointerId)) el.setPointerCapture(e.pointerId); sel[1] = Math.max(G.L, Math.min(G.L + G.pw, X(e))); draw(); } });
     const up = e => { if (!ptrs.delete(e.pointerId)) return;
@@ -307,10 +312,17 @@
       if (ptrs.size < 2) pinch = null; if (!ptrs.size) pan = null; };
     el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
     el.addEventListener("dblclick", () => go(0, N));
+    /* as on the Data page: pinch on a trackpad (or hold Ctrl or Cmd and scroll) to zoom about the pointer, swipe sideways to move, + and - on the keyboard */
+    const zoom = (k, c) => go(c - (c - a) * k, c + (b - c) * k);
+    el.addEventListener("wheel", e => { if (!G) return;
+      if (e.ctrlKey || e.metaKey) { e.preventDefault(); zoom(Math.exp(Math.max(-60, Math.min(60, e.deltaY)) * .01), Math.max(a, Math.min(b, at(X(e))))); }
+      else if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); const dx = e.deltaX / G.pw * (b - a); go(a + dx, b + dx); } }, { passive: false });
     el.addEventListener("touchmove", e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
     $("like-all").addEventListener("click", () => go(0, N));
-    el.tabIndex = 0; el.setAttribute("aria-label", "Tests on days like this. Left and right arrows step through them.");
-    el.addEventListener("keydown", e => { const k = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!k) return; const m = data.tests.filter(t => st.set.has(t)), i = m.indexOf(picked) + k; if (m[i]) { e.preventDefault(); choose(m[i]); const d = between(S0, m[i].d); if (d < a || d >= b) go(d - (b - a) / 2, d + (b - a) / 2); } });
+    el.tabIndex = 0; el.setAttribute("aria-label", "Tests on days like this. Left and right arrows step through them, plus and minus zoom.");
+    el.addEventListener("keydown", e => { const c = picked ? between(S0, picked.d) + .5 : (a + b) / 2;
+      if (e.key === "+" || e.key === "=") { e.preventDefault(); zoom(.6, c); return; } if (e.key === "-") { e.preventDefault(); zoom(1 / .6, c); return; }
+      const k = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!k) return; const m = data.tests.filter(t => st.set.has(t)), i = m.indexOf(picked) + k; if (m[i]) { e.preventDefault(); choose(m[i]); const d = between(S0, m[i].d); if (d < a || d >= b) go(d - (b - a) / 2, d + (b - a) / 2); } });
     function pick(k) {
       cur = k; const d = days[k], rb = LM.like.rainBand(d.inputs.rain3_mm), gb = LM.like.groundBand(d.inputs.ground_idx);
       const m = data.tests.filter(t => t.rb === rb && t.gb === gb), f = m.filter(t => t.fail).length, name = k ? fmt.weekday(d.date) : "today";
