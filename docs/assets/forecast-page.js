@@ -200,7 +200,7 @@
     const seen = new Set(), tests = [];
     const put = (who, d, v) => { if (v == null || v < 0 || d < LM.like.SINCE || d > now || seen.has(who + d)) return; seen.add(who + d);
       const r3 = (rain.get(d) || 0) + (rain.get(add(d, -1)) || 0) + (rain.get(add(d, -2)) || 0), g = grd.get(d);
-      tests.push({ d, v, who, fail: v > 104, rb: LM.like.rainBand(r3), gb: g == null ? -1 : LM.like.groundBand(g) }); };
+      tests.push({ d, v, who, r3, g, fail: v > 104, rb: LM.like.rainBand(r3), gb: g == null ? -1 : LM.like.groundBand(g) }); };
     rec.beach.forEach(r => put("c", r.d, r.v)); rec.bwtf.forEach(r => put("s", r.d, r.v));
     if (cw) cw.places.forEach(p => { if (p.key === "lm5") p.rows.forEach(r => put("c", r.date, r.ent)); });
     if (lr) lr.results.forEach(r => { if (r.series === "surfrider_creek_mouth_enterococcus") put("s", r.date, r.result_mpn);
@@ -223,46 +223,87 @@
     const S0 = LM.like.SINCE, N = between(S0, now) + 1, el = $("like-chart"), rain = [], grd = [];
     for (let i = 0; i < N; i++) { const d = add(S0, i); rain.push(data.rain.get(d) || 0); grd.push(data.grd.get(d)); }
     const gTop = Math.max(400, ...grd.filter(v => v != null)) * 1.05; let cur = 0, st = null, W = 0;
+    let picked = null;                                    // the highlighted test whose details are shown under the chart
+    let a = 0, b = N, sel = null, G = null;               // the days in view (drag, pinch or select to change them), a selection being dragged, the last drawing's geometry
     function draw() {
       W = Math.max(260, el.clientWidth); const wide = W > 480, L = wide ? 50 : 30, R = 6, pw = W - L - R, fs = wide ? 12 : 10, ts = wide ? 13 : 11;
       const A0 = 16, AH = wide ? 180 : 118, B0 = A0 + AH + 28, BH = wide ? 46 : 34, C0 = B0 + BH + 28, CH = wide ? 66 : 54, H = C0 + CH + 24;
-      const x = i => L + pw * (i + .5) / N, lo = Math.log10(5), hi = Math.log10(30000), ya = v => A0 + AH * (1 - (Math.log10(Math.max(v, 5)) - lo) / (hi - lo));
+      const n = b - a, x = i => L + pw * (i + .5 - a) / n, edge = i => L + pw * (i - a) / n, seen = i => i >= a - 1 && i <= b, lo = Math.log10(5); G = { L, pw, hits: [] };
+      const hi = Math.log10(30000), ya = v => A0 + AH * (1 - (Math.log10(Math.max(v, 5)) - lo) / (hi - lo));
       const yc = g => C0 + CH * (1 - Math.log10(Math.max(g, 1)) / Math.log10(gTop));
       const T = (X, Y, t, o = {}) => `<text x="${X.toFixed(1)}" y="${Y.toFixed(1)}" font-size="${o.s || fs}" font-weight="${o.w || 400}" fill="${o.c || "#4D5E69"}" text-anchor="${o.an || "start"}">${t}</text>`;
       const note = t => `<tspan font-weight="400" fill="#4D5E69"> · ${esc(t)}</tspan>`;
       let o = "";
-      for (let y = +S0.slice(0, 4); y <= +now.slice(0, 4); y++) { const i0 = Math.max(0, between(S0, y + "-01-01")), i1 = Math.min(N, between(S0, y + 1 + "-01-01"));
-        if (i0) o += `<line x1="${(L + pw * i0 / N).toFixed(1)}" x2="${(L + pw * i0 / N).toFixed(1)}" y1="${A0}" y2="${C0 + CH}" stroke="#E6ECF0"/>`;
-        if (pw * (i1 - i0) / N > 30) o += T(L + pw * (i0 + i1) / 2 / N, H - 6, y, { an: "middle" }); }
+      const months = n <= 800; let lastX = -99;           // zoomed in to two years or so: name the months
+      for (let y = +S0.slice(0, 4); y <= +now.slice(0, 4); y++) { const s0 = between(S0, y + "-01-01"), i0 = Math.max(a, s0), i1 = Math.min(b, between(S0, y + 1 + "-01-01")); if (i1 <= i0) continue;
+        if (s0 > a) o += `<line x1="${edge(s0).toFixed(1)}" x2="${edge(s0).toFixed(1)}" y1="${A0}" y2="${C0 + CH}" stroke="${months ? "#C5D2DB" : "#E6ECF0"}"/>`;
+        if (!months) { if (edge(i1) - edge(i0) > 30) o += T((edge(i0) + edge(i1)) / 2, H - 6, y, { an: "middle" }); continue; }
+        for (let m = 0; m < 12; m++) { const d = `${y}-${String(m + 1).padStart(2, "0")}-01`, i = between(S0, d), X = edge(i); if (i < a || i >= b || X - lastX < 34 || X > W - 26) continue;
+          o += `<line x1="${X.toFixed(1)}" x2="${X.toFixed(1)}" y1="${C0 + CH}" y2="${C0 + CH + 5}" stroke="#4D5E69"/>` + T(X + 2, H - 6, fmt.month(d).slice(0, 3) + (m === 0 || lastX < 0 ? " " + y : "")); lastX = X + (m === 0 || lastX < 0 ? 26 : 0); } }
       /* bacteria */
       o += T(L, A0 - 5, "Bacteria in 100 mL of seawater" + note("dashed: the limit"), { s: ts, w: 600, c: "#10222E" });
       [[10, "10"], [1000, wide ? "1,000" : "1k"], [10000, wide ? "10,000" : "10k"]].forEach(([v, t]) => { o += T(L - 4, ya(v) + 4, t, { an: "end" }); });
       o += T(L - 4, ya(104) + 4, "104", { an: "end", w: 600, c: "#10222E" }) + `<line x1="${L}" x2="${W - R}" y1="${ya(104).toFixed(1)}" y2="${ya(104).toFixed(1)}" stroke="#10222E" stroke-dasharray="4 3"/>`;
       let grey = "", hit = "", ticks = "";
-      data.tests.forEach(t => { const X = x(between(S0, t.d)).toFixed(1), Y = ya(t.v).toFixed(1);
-        if (!st.set.has(t)) { grey += `<circle cx="${X}" cy="${Y}" r="${wide ? 2.2 : 1.6}"/>`; return; }
-        const c = t.fail ? "#D1541B" : "#2B7BB9"; hit += `<circle cx="${X}" cy="${Y}" r="${wide ? 4.2 : 3.2}" fill="${c}" stroke="#fff" stroke-width=".8"/>`;
-        ticks += `<line x1="${X}" x2="${X}" y1="${C0 + CH}" y2="${C0 + CH + 4}" stroke="${c}"/>`; });
+      const big = n < 500 ? 1.3 : 1;                       // fewer days in view: larger marks
+      data.tests.forEach(t => { const i = between(S0, t.d); if (i < a || i >= b) return; const X = x(i).toFixed(1), Y = ya(t.v).toFixed(1);
+        if (!st.set.has(t)) { grey += `<circle cx="${X}" cy="${Y}" r="${((wide ? 2.2 : 1.6) * big).toFixed(1)}"/>`; return; }
+        const c = t.fail ? "#D1541B" : "#2B7BB9"; hit += `<circle cx="${X}" cy="${Y}" r="${((wide ? 4.2 : 3.2) * big).toFixed(1)}" fill="${c}" stroke="#fff" stroke-width=".8"/>`;
+        ticks += `<line x1="${X}" x2="${X}" y1="${C0 + CH}" y2="${C0 + CH + 4}" stroke="${c}"/>`; G.hits.push({ t, X: +X, Y: +Y });
+        if (t === picked) hit += `<circle cx="${X}" cy="${Y}" r="${((wide ? 4.2 : 3.2) * big + 3).toFixed(1)}" fill="none" stroke="#10222E" stroke-width="1.6"/>`; });
       o += `<g fill="#C5D2DB">${grey}</g>${hit}`;
       /* rain, by week */
       const wk = []; rain.forEach((v, i) => { wk[Math.floor(i / 7)] = (wk[Math.floor(i / 7)] || 0) + v; });
-      const top = Math.max(...wk), unit = U.metric ? 1 : 25.4, bw = Math.max(1, pw / wk.length * .8);
+      const top = Math.max(...wk), unit = U.metric ? 1 : 25.4, bw = Math.max(1, pw / (n / 7) * .8);
       o += T(L, B0 - 6, `Rain each week, ${U.rainWord()}`, { s: ts, w: 600, c: "#10222E" }) + T(L - 4, B0 + 8, Math.round(top / unit), { an: "end" }) + T(L - 4, B0 + BH, "0", { an: "end" });
-      wk.forEach((v, k) => { if (v > .5) { const h = BH * v / top; o += `<rect x="${(x(k * 7 + 3) - bw / 2).toFixed(1)}" y="${(B0 + BH - h).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" fill="#1F5F8B"/>`; } });
+      wk.forEach((v, k) => { if (v > .5 && seen(k * 7) && k * 7 + 6 < b && k * 7 >= a) { const h = BH * v / top; o += `<rect x="${(x(k * 7 + 3) - bw / 2).toFixed(1)}" y="${(B0 + BH - h).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" fill="#1F5F8B"/>`; } });
       o += `<line x1="${L}" x2="${W - R}" y1="${B0 + BH}" y2="${B0 + BH}" stroke="#D5DDE3"/>`;
       /* ground index, with the band that counts as "like" shaded */
       const [g0, g1] = LM.like.groundRange(st.gb), y1 = yc(Math.min(g1, gTop)), y2 = yc(Math.max(g0, 1));
       o += T(L, C0 - 6, "Ground index" + note("shaded: " + LM.like.groundShort(st.gb)), { s: ts, w: 600, c: "#10222E" });
       o += `<rect x="${L}" y="${y1.toFixed(1)}" width="${pw}" height="${Math.max(2, y2 - y1).toFixed(1)}" fill="#8DB6D6" opacity=".4"/>`;
-      let d = "", pen = false; for (let i = 0; i < N; i += 2) { if (grd[i] == null) { pen = false; continue; } d += (pen ? "L" : "M") + x(i).toFixed(1) + " " + yc(grd[i]).toFixed(1); pen = true; }
+      let d = "", pen = false; const step = n > 900 ? 2 : 1; for (let i = Math.max(0, Math.floor(a)); i < Math.min(N, Math.ceil(b)); i += step) { if (grd[i] == null) { pen = false; continue; } d += (pen ? "L" : "M") + x(i).toFixed(1) + " " + yc(grd[i]).toFixed(1); pen = true; }
       o += `<path d="${d}" fill="none" stroke="#10222E" stroke-width="1.4" stroke-linejoin="round"/>` + T(L - 4, C0 + 8, "wet", { an: "end" }) + T(L - 4, C0 + CH, "dry", { an: "end" }) + ticks;
       const say = `Every test at the creek mouth since 2022, with rain and the ground index. ${st.n ? `The ${st.n} on days like ${st.name} are in colour: ${st.f} failed and ${st.n - st.f} passed.` : `None was on a day like ${st.name}.`} The other days are grey.`;
+      if (sel) o += `<rect x="${Math.min(sel[0], sel[1]).toFixed(1)}" y="${A0}" width="${Math.abs(sel[1] - sel[0]).toFixed(1)}" height="${C0 + CH - A0}" fill="#17486F" opacity=".14"/>`;
       el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(say)}">${o}</svg>`;
+      $("like-all").hidden = n >= N;
     }
+    /* the details of one highlighted test, as on the Data page: the newest to begin with, then whichever is pointed at or tapped */
+    function read() { const box = $("like-read"), t = picked; box.hidden = !t; if (!t) return;
+      const row = (k, v) => `<div><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`;
+      box.innerHTML = `<p class="rd">${esc(fmt.full(t.d))}</p><div class="rg">` + row(t.who === "s" ? "Surfrider test" : "County test", `${num(t.v)}, ${t.fail ? "failed" : "passed"}`) +
+        row("Rain, 3 days", U.rain(t.r3)) + row("Ground index", `${Math.round(t.g)} (${ground(t.g)})`) + "</div>"; }
+    function choose(t) { if (!t || t === picked) return; picked = t; draw(); read(); }
+    const near = (px, py, reach) => { let best = null, d = reach; G.hits.forEach(h => { const k = Math.hypot(h.X - px, py == null ? 0 : (h.Y - py) * .5); if (k < d) { d = k; best = h.t; } }); return best; };
+    /* moving about: a finger drags the chart sideways and two pinch it; a mouse drags across a stretch to zoom in on it */
+    const MINDAYS = 45, at = px => a + (px - G.L) / G.pw * (b - a);
+    function go(p, q) { const n = Math.max(MINDAYS, Math.min(N, q - p)), m = (p + q) / 2; p = Math.max(0, Math.min(N - n, q - p < MINDAYS ? m - n / 2 : p)); a = p; b = p + n;
+      const inView = t => { const i = between(S0, t.d); return i >= a && i < b; };          // keep the details on a test that is in view
+      if (picked && !inView(picked)) { const m = data.tests.filter(t => st.set.has(t) && inView(t)); if (m.length) picked = m[m.length - 1]; read(); }
+      draw(); }
+    const X = e => e.clientX - el.getBoundingClientRect().left, Y = e => (e.clientY - el.getBoundingClientRect().top) * (el.querySelector("svg").viewBox.baseVal.height / el.querySelector("svg").clientHeight), ptrs = new Map(); let pinch = null, pan = null, x0 = 0;
+    el.addEventListener("pointerdown", e => { if (!G || (e.pointerType === "mouse" && e.button)) return; ptrs.set(e.pointerId, X(e)); x0 = X(e);
+      if (ptrs.size === 2) { sel = pan = null; const v = [...ptrs.values()]; pinch = { d: Math.max(20, Math.abs(v[0] - v[1])), c: at((v[0] + v[1]) / 2), a, b }; }
+      else if (e.pointerType === "mouse") sel = [X(e), X(e)]; else pan = { x: X(e), a, b }; });
+    el.addEventListener("pointermove", e => { if (!ptrs.has(e.pointerId)) { if (G && e.pointerType === "mouse") choose(near(X(e), Y(e), 16)); return; } ptrs.set(e.pointerId, X(e));
+      if (pinch && ptrs.size === 2) { const v = [...ptrs.values()], k = pinch.d / Math.max(20, Math.abs(v[0] - v[1])); go(pinch.c - (pinch.c - pinch.a) * k, pinch.c + (pinch.b - pinch.c) * k); }
+      else if (pan) { const dx = (X(e) - pan.x) / G.pw * (pan.b - pan.a); go(pan.a - dx, pan.b - dx); }
+      else if (sel) { if (!el.hasPointerCapture(e.pointerId)) el.setPointerCapture(e.pointerId); sel[1] = Math.max(G.L, Math.min(G.L + G.pw, X(e))); draw(); } });
+    const up = e => { if (!ptrs.delete(e.pointerId)) return;
+      if (sel) { const p = Math.min(...sel), q = Math.max(...sel); sel = null; if (e.type === "pointerup" && q - p > 12) go(at(p), at(q)); else { draw(); choose(near(X(e), Y(e), 20)); } }
+      else if (pan && e.type === "pointerup" && Math.abs(X(e) - x0) < 8) choose(near(X(e), null, 22));
+      if (ptrs.size < 2) pinch = null; if (!ptrs.size) pan = null; };
+    el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
+    el.addEventListener("dblclick", () => go(0, N));
+    el.addEventListener("touchmove", e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+    $("like-all").addEventListener("click", () => go(0, N));
+    el.tabIndex = 0; el.setAttribute("aria-label", "Tests on days like this. Left and right arrows step through them.");
+    el.addEventListener("keydown", e => { const k = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!k) return; const m = data.tests.filter(t => st.set.has(t)), i = m.indexOf(picked) + k; if (m[i]) { e.preventDefault(); choose(m[i]); const d = between(S0, m[i].d); if (d < a || d >= b) go(d - (b - a) / 2, d + (b - a) / 2); } });
     function pick(k) {
       cur = k; const d = days[k], rb = LM.like.rainBand(d.inputs.rain3_mm), gb = LM.like.groundBand(d.inputs.ground_idx);
       const m = data.tests.filter(t => t.rb === rb && t.gb === gb), f = m.filter(t => t.fail).length, name = k ? fmt.weekday(d.date) : "today";
-      st = { rb, gb, set: new Set(m), n: m.length, f, name };
+      st = { rb, gb, set: new Set(m), n: m.length, f, name }; picked = m.length ? m[m.length - 1] : null;
       FOLDS.like.btn.textContent = "Days like " + name;
       $("like-def").innerHTML = `<strong>Days like ${esc(name)}:</strong> ${esc(LM.like.rainWords(rb))}, and ${esc(LM.like.groundWords(gb))}.`;
       $("like-n").textContent = `Since 2022, ${m.length === 1 ? "1 test was" : m.length ? num(m.length) + " tests were" : "no tests were"} taken on days with similar past rain and ground index levels.`;
@@ -270,7 +311,7 @@
       document.querySelectorAll("#like .like-day").forEach(e => { e.textContent = "a day like " + name; });
       $("like-link").href = "data/?like=" + d.date;
       document.querySelectorAll("#days .day").forEach((b, i) => b.setAttribute("aria-pressed", String(i === k)));
-      draw();
+      draw(); read();
     }
     $("like").hidden = false; pick(0);
     $("days").addEventListener("click", e => { const b = e.target.closest(".day"); if (!b) return; pick(+b.dataset.i); setFold("like", true); });

@@ -217,7 +217,7 @@ input.sl::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:v
 .fold{display:contents} .fold[hidden]{display:none}
 button.day{appearance:none;-webkit-appearance:none;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;width:calc(100% + 16px);margin:0 -8px;padding:0 8px;border-radius:8px}
 .day[aria-pressed=true]{background:var(--soft)}
-.likechart{border-top:1px solid var(--line);padding-top:10px} .likechart svg{display:block;width:100%;height:auto}
+.likechart{border-top:1px solid var(--line);padding-top:10px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:crosshair} #like-all{align-self:flex-start} .likechart svg{display:block;width:100%;height:auto}
 .key .dot{width:8px;height:8px;border-radius:50%}
 .tag{display:inline-block;padding:2px 8px;border-radius:6px;font-weight:600} .tag.f3{background:#C8102E;color:#fff} .tag.f2{background:#F2A9AD;color:#5C0E18} .tag.f1{background:#FADCDC;color:#7A1422}
 .hero .last{font-family:var(--head);font-size:14px;font-weight:600;color:var(--hero-text)} .hero .last b{font-weight:600;color:#fff}
