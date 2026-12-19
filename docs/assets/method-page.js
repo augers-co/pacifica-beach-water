@@ -17,35 +17,41 @@
   addEventListener("scroll", later, { passive: true }); addEventListener("resize", later); mark();
 })();
 
-/* Notes: a card beside the number, with the note and its full reference.
-   Without this script the number still links to the note at the end of the paper. */
+/* Notes and sources: a card beside a note number, with the note and its full reference,
+   and beside a source named in the text or the notes, with its reference.
+   Without this script each still links to its place at the end of the paper. */
 (function () {
   "use strict";
   const body = document.querySelector(".body"); if (!body) return;
   const hover = matchMedia("(hover:hover) and (pointer:fine)");
+  const SEL = 'a.fnref, a[href^="#ref-"]';
   let card = null, owner = null, pinned = false, timer = 0;
 
   function build(a) {
-    const li = document.getElementById(a.hash.slice(1)); if (!li) return null;
-    const n = a.textContent.trim(), c = document.createElement("span");
+    const target = document.getElementById(a.hash.slice(1)); if (!target) return null;
+    const isNote = a.classList.contains("fnref"), name = isNote ? "Note " + a.textContent.trim() : "Source";
+    const c = document.createElement("span");
     c.className = "notecard"; c.id = "notecard"; c.tabIndex = -1;
-    c.setAttribute("role", "group"); c.setAttribute("aria-label", "Note " + n);
+    c.setAttribute("role", "group"); c.setAttribute("aria-label", name);
     const head = document.createElement("span"); head.className = "nc-head";
-    const title = document.createElement("span"); title.textContent = "Note " + n;
+    const title = document.createElement("span"); title.textContent = name;
     const x = document.createElement("button"); x.type = "button"; x.className = "nc-close";
-    x.setAttribute("aria-label", "Close note " + n); x.textContent = "\u00d7"; x.addEventListener("click", () => close(true));
-    head.append(title, x);
-    const note = document.createElement("span"); note.className = "nc-note"; note.innerHTML = li.innerHTML;
-    note.querySelectorAll("a.back").forEach(b => b.remove());
-    c.append(head, note);
-    const src = note.querySelector('a[href^="#ref-"]');
-    if (src) {
-      const ref = document.getElementById(src.hash.slice(1));
-      if (ref) { const r = document.createElement("span"); r.className = "nc-ref"; r.innerHTML = ref.innerHTML; c.append(r); }
-      src.replaceWith(document.createTextNode(src.textContent));
-    }
+    x.setAttribute("aria-label", "Close"); x.textContent = "\u00d7"; x.addEventListener("click", () => close(true));
+    head.append(title, x); c.append(head);
+    const addRef = ref => { const r = document.createElement("span"); r.className = "nc-ref"; r.innerHTML = ref.innerHTML; c.append(r); };
+    if (isNote) {
+      const note = document.createElement("span"); note.className = "nc-note"; note.innerHTML = target.innerHTML;
+      note.querySelectorAll("a.back").forEach(b => b.remove());
+      c.append(note);
+      const src = note.querySelector('a[href^="#ref-"]');
+      if (src) {
+        const ref = document.getElementById(src.hash.slice(1)); if (ref) addRef(ref);
+        src.replaceWith(document.createTextNode(src.textContent));
+      }
+    } else addRef(target);
     const more = document.createElement("a"); more.className = "nc-more"; more.href = a.hash;
-    more.textContent = "Show in the list of notes"; more.addEventListener("click", () => close(false)); c.append(more);
+    more.textContent = isNote ? "Show in the list of notes" : "Show in the references";
+    more.addEventListener("click", () => close(false)); c.append(more);
     return c;
   }
   function place(a) {
@@ -77,18 +83,18 @@
   function leave() { if (!pinned) { clearTimeout(timer); timer = setTimeout(() => close(false), 250); } }
 
   body.addEventListener("click", e => {
-    const a = e.target.closest("a.fnref");
-    if (a) {
+    const a = e.target.closest(SEL);
+    if (a && !(card && card.contains(a))) {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault(); if (owner === a && pinned) close(true); else open(a, true); return;
     }
     if (card && !card.contains(e.target)) close(false);
   });
   body.addEventListener("mouseover", e => {
-    const a = e.target.closest("a.fnref"); if (!a || !hover.matches) return;
+    const a = e.target.closest(SEL); if (!a || !hover.matches || (card && card.contains(a))) return;
     clearTimeout(timer); if (owner !== a) timer = setTimeout(() => open(a, false), 150);
   });
-  body.addEventListener("mouseout", e => { if (e.target.closest("a.fnref")) leave(); });
+  body.addEventListener("mouseout", e => { if (e.target.closest(SEL)) leave(); });
   document.addEventListener("click", e => { if (card && !body.contains(e.target)) close(false); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && card) close(true); });
   addEventListener("resize", () => close(false));
