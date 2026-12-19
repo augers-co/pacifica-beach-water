@@ -57,7 +57,7 @@
     const rain = !wet ? "No rain is forecast in these days." : wet.date === now ? "Rain is forecast today." : `Rain is forecast from ${fmt.weekday(wet.date)}.`;
     $("days").innerHTML = days.map((d, i) => { const x = fmt.wd(d.date).split(" ");
       return `<div class="day" role="listitem"><span class="d">${x[0]} <span>${x[1]}</span></span>${bar(in10(d.level_key) / 10, tenths(d.level_key) + (i ? ", depends on the rain forecast" : ""), i ? "est e" + Math.min(i, 4) : "")}<span class="o" aria-hidden="true">${tenths(d.level_key)}</span></div>`; }).join("");
-    $("weeknote").textContent = rain + " Striped days are further ahead, so they depend more on the rain forecast. How well that works has not been measured yet.";
+    $("weeknote").textContent = rain + " Striped days are further ahead, so they depend more on the rain forecast.";
   }
 
   /* ---- beach test results ---- */
