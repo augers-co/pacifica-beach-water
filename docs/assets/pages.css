@@ -222,3 +222,6 @@ button.day{appearance:none;-webkit-appearance:none;border:0;background:none;font
 .tag{display:inline-block;padding:2px 8px;border-radius:6px;font-weight:600} .tag.f3{background:#C8102E;color:#fff} .tag.f2{background:#F2A9AD;color:#5C0E18} .tag.f1{background:#FADCDC;color:#7A1422}
 .hero .last{font-family:var(--head);font-size:14px;font-weight:600;color:var(--hero-text)} .hero .last b{font-weight:600;color:#fff}
 .hero .safe{font-family:var(--head);font-size:14px;font-weight:300;font-style:italic;color:var(--hero-text)}
+.map .pin .ring{fill:none;stroke:#1F5F8B;stroke-width:3;opacity:0;transition:opacity .12s} .map .pin{transition:opacity .12s}
+.map .pin.on .ring{opacity:1} .map .pin.on>circle:not(.ring){fill:#1F5F8B} .map .pin.off{opacity:.35}
+@media (min-width:960px){#reslist .res.on{background:var(--page);box-shadow:0 0 0 8px var(--page);border-radius:4px}}

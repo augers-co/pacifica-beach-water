@@ -63,8 +63,15 @@
     const line = r => { const mean = r.mean_30d != null && r.mean_30d_limit != null;
       if (over(r)) return "over the limit" + (mean && r.mean_30d > r.mean_30d_limit ? `, and its 30-day average is ${num(r.mean_30d)}, over the limit of ${r.mean_30d_limit}` : "");
       return mean ? `its 30-day average is ${num(r.mean_30d)}, and the limit for that is ${r.mean_30d_limit}` : "under the limit for one sample"; };
-    $("reslist").innerHTML = rows.map(r => `<div class="res"><div class="r1"><strong>${r.place}</strong><span><span class="fig">${num(r.result_mpn)}</span> ${over(r) ? failedTag(r.result_mpn) : "<strong>Passed</strong>"}</span></div>` +
+    $("reslist").innerHTML = rows.map(r => `<div class="res" data-place="${r.place === "Pump station" ? "pump" : "mouth"}"><div class="r1"><strong>${r.place}</strong><span><span class="fig">${num(r.result_mpn)}</span> ${over(r) ? failedTag(r.result_mpn) : "<strong>Passed</strong>"}</span></div>` +
       `<p class="small">${out(r.url, r.who)}${r.extra} · ${esc(fmt.long(r.date))} · ${esc(LM.ago(r.date, now))}</p><p class="small">${esc(line(r))}</p></div>`).join("");
+
+    /* on a full screen, a result and its place on the map light up together */
+    const light = place => { document.querySelectorAll("#results .pin, #reslist .res").forEach(e => { e.classList.toggle("on", !!place && e.dataset.place === place); e.classList.toggle("off", !!place && e.dataset.place !== place && e.classList.contains("pin")); }); };
+    const placeOf = e => { const el = e.target.closest("[data-place]"); return el ? el.dataset.place : null; };
+    if (!results.wired) { results.wired = true; [$("reslist"), document.querySelector("#results .map svg")].forEach(el => { if (!el) return;
+      el.addEventListener("pointerover", e => light(placeOf(e))); el.addEventListener("pointerleave", () => light(null));
+      el.addEventListener("focusin", e => light(placeOf(e))); el.addEventListener("focusout", () => light(null)); }); }
 
     /* the date strip: the latest sampling days, and today */
     const marks = []; rows.forEach(r => { const who = r.who === "Surfrider" ? "Surfrider" : "County", m = marks.find(x => x.date === r.date);
