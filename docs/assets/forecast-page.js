@@ -87,8 +87,6 @@
     $("strip").setAttribute("aria-label", named.map(x => `${x[0]} sampled on ${fmt.long(x[1])}, ${LM.ago(x[1], now)}.`).join(" "));
     $("strip").innerHTML = `<div class="lab">${labs.join("")}</div><div class="dots">${dots}</div>`;
 
-    const lm7 = get("lm7_enterococcus"), posted = lm7 && lm7.posted && !over(lm7) && lm7.mean_30d > lm7.mean_30d_limit && between(lm7.date, now) <= 8;
-    $("posted").textContent = posted ? ", as it has this week" : "";
   }
 
   /* ---- does the forecast work? ---- */
