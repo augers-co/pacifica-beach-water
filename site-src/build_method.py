@@ -369,7 +369,10 @@ def build_page():
     foot = re.search(r"<footer.*?</footer>", SHELL_BOTTOM, re.S).group(0)
     for name in ("index.html", "data/index.html", "about/index.html"):
         there = (ROOT / "docs" / name).read_text(encoding="utf-8").replace('href="about/"', 'href="../about/"')
-        if foot not in there:
+        here = foot
+        if name.startswith("about"):    # the About page does not point readers to itself
+            here = re.sub(r' The <a href="\.\./about/">About page</a>[^<]*', "", foot)
+        if here not in there:
             print(f"NOTE: the disclaimer in docs/{name} differs from the one on the paper's page", file=sys.stderr)
 
 
