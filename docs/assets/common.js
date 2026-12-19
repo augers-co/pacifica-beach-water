@@ -69,6 +69,20 @@ window.LM = (function () {
   const chance = (mm, g) => 1 / (1 + Math.exp(-(2.066 + 0.628 * Math.log(1 + mm) - 1.239 * Math.log10(Math.max(g, 1)))));
   const levelOf = c => c >= 0.85 ? "very_high" : c >= 0.7 ? "high" : c >= 0.5 ? "usual" : "lower";
 
+  /* ---- days like a given day: the same rain band and the same ground band.
+     The bands are the paper's (Tables B1 and B2). Rain is the day's own and the two before. ---- */
+  const RAIN_EDGES = [0.05, 1, 5, 15, 40], GROUND_EDGES = [6, 15, 40, 100];
+  const bandOf = (v, edges) => { const k = edges.findIndex(e => v < e); return k < 0 ? edges.length : k; };
+  const like = {
+    SINCE: "2022-01-01",
+    rainBand: mm => bandOf(mm, RAIN_EDGES), groundBand: g => bandOf(g, GROUND_EDGES),
+    groundRange: k => [k ? GROUND_EDGES[k - 1] : 0, k < GROUND_EDGES.length ? GROUND_EDGES[k] : Infinity],
+    rainWords(k) { const e = units === "metric" ? ["1", "5", "15", "40"] : ["0.04", "0.2", "0.6", "1.6"], w = units === "metric" ? "mm" : "inches";
+      return k === 0 ? "no rain over three days" : k === 1 ? `under ${e[0]} ${w} of rain over three days` : k === 5 ? `${e[3]} ${w} of rain or more over three days` : `${e[k - 2]} to ${e[k - 1]} ${w} of rain over three days`; },
+    groundShort: k => k === 0 ? "under 6" : k === GROUND_EDGES.length ? "100 or more" : `${GROUND_EDGES[k - 1]} to ${GROUND_EDGES[k]}`,
+    groundWords(k) { return (k === 0 ? "a ground index " : "a ground index of ") + like.groundShort(k); }
+  };
+
   /* ---- small pieces of page ---- */
   const out = (url, text) => `<a class="ext" href="${esc(url)}">${esc(text)}<span class="out" aria-hidden="true">&nbsp;↗</span><span class="vh"> (opens another site)</span></a>`;
   const bar = (share, label, cls) => `<span class="bar${cls ? " " + cls : ""}" role="img" aria-label="${esc(label)}"><i style="width:${(share * 100).toFixed(1)}%"></i></span>`;
@@ -84,5 +98,5 @@ window.LM = (function () {
       if (keep && keep !== document.body && document.contains(keep)) keep.focus({ preventScroll: true }); };
     mq.addEventListener("change", run); run();
   }
-  return { DOCS, $, esc, get, tryGet, add, addMonths, between, today, fmt, ago, clock, num, in10, U, ground, chance, levelOf, out, bar, arrange };
+  return { DOCS, $, esc, get, tryGet, add, addMonths, between, today, fmt, ago, clock, num, in10, U, ground, chance, levelOf, like, out, bar, arrange };
 })();

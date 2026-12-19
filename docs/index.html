@@ -7,7 +7,7 @@
 <meta name="description" content="Each day, the chance that a water test at the mouth of San Pedro Creek, Linda Mar, would fail the state limit for bacteria. Experimental.">
 <meta name="theme-color" content="#F2F5F7">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:ital,wght@0,300;0,500;0,600;0,700&amp;display=swap">
 <link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" href="assets/pages.css">
 </head>
@@ -27,11 +27,20 @@
 <section class="card hero" id="today" aria-label="Today"><p class="when">Today</p><p class="level">Loading the forecast</p></section>
 
 <section class="card" id="week"><h2>Next 5 days</h2>
-<div id="days" role="list"></div>
+<div id="days" role="group" aria-label="The next five days. Choose a day to see past days like it."></div>
 <p class="small" id="weeknote"></p></section>
 
-<section class="card" id="results"><h2>Beach test results</h2>
-<p>The latest result from each group that tests the ocean here. Counts are enterococcus bacteria in 100 mL of seawater. The limit for one sample is 104.</p>
+<section class="card" id="like" hidden><h2 id="like-h">Days like today</h2>
+<p id="like-def"></p>
+<p id="like-n"></p>
+<p id="like-f"></p>
+<div class="likechart" id="like-chart"></div>
+<div class="key"><span><i class="dot" style="background:#D1541B"></i>failed, <span class="like-day">a day like today</span></span><span><i class="dot" style="background:#2B7BB9"></i>passed, <span class="like-day">a day like today</span></span><span><i class="dot" style="background:#C5D2DB"></i>other days</span></div>
+<a class="more" id="like-link" href="data/">Dig deeper into the data</a>
+<p class="small"><span class="phone-only">Tap another day above to see days like it.</span><span class="wide-only">Choose another day above to see days like it.</span></p></section>
+
+<section class="card" id="results"><h2>The latest beach test results</h2>
+<p>Counts are enterococcus bacteria in 100 mL of seawater. The limit for one sample is 104.</p>
 <div class="map wide-only"><img src="assets/map-ocean.svg" width="320" height="220" alt="Street map of the south end of Linda Mar beach. The creek mouth test site is where San Pedro Creek meets the ocean. The pump station test site is about 200 yards north."><svg viewBox="0 0 320 220" aria-hidden="true"><circle cx="65.6" cy="116.6" r="9" fill="#10222E" stroke="#fff" stroke-width="2"/><text x="65.6" y="119.8" font-size="9" font-weight="600" fill="#fff" text-anchor="middle">1</text><text x="79.6" y="120.0" font-size="10" font-weight="600" fill="#10222E" stroke="#fff" stroke-width="3" paint-order="stroke">Creek mouth</text><circle cx="96.5" cy="87.0" r="9" fill="#10222E" stroke="#fff" stroke-width="2"/><text x="96.5" y="90.2" font-size="9" font-weight="600" fill="#fff" text-anchor="middle">2</text><text x="110.5" y="90.4" font-size="10" font-weight="600" fill="#10222E" stroke="#fff" stroke-width="3" paint-order="stroke">Pump station</text></svg><a class="osm" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></div>
 <div class="strip" id="strip" role="img" aria-label=""></div>
 <div id="reslist"></div>

@@ -36,12 +36,14 @@
   const WORKS = [["2001-06-01", "2003-09-30", "Creek mouth and flood control"], ["2003-11-01", "2004-04-30", "Capistrano fish passage"], ["2014-06-20", "2015-10-31", "Highway 1 bridge"],
     ["2017-07-01", "2020-06-30", "Sewer storage basin"], ["2026-04-01", "2026-08-14", "Adobe Drive culvert"]];
 
-  /* ---- the six views. Findings are the paper's, in its words or nearly ---- */
+  /* ---- the views: six fixed ones, and "Days like", which a link can open for any day. Findings are the paper's, in its words or nearly ---- */
   const ONE_YEAR = () => [idx(add(addMonths(END, -12), 1)), N], THREE_MONTHS = () => [idx(add(addMonths(END, -3), 1)), N];
   const VIEWS = {
     uses: { name: "What the forecast uses", on: ["lm5", "surf", "rain", "ground"], range: ONE_YEAR, btn: "1y", map: "ocean",
       text: "Tests fail more often after rain, and more often when the ground is dry.",
       extra: () => wide() && S.a <= idx("2026-07-01") && S.b >= idx("2026-10-31") && S.b - S.a < 800 ? " The run of failures from July to October came with almost no rain." : "" },
+    like: { name: () => "Days like " + (LIKE ? LIKE.name : "today"), on: ["lm5", "surf", "rain", "ground"], range: () => [idx(LM.like.SINCE), N], map: "ocean",
+      text: () => LIKE ? `Days like ${LIKE.name}: ${LM.like.rainWords(LIKE.rb)}, and ${LM.like.groundWords(LIKE.gb)}. Since 2022, ${LIKE.n === 1 ? "1 test was" : LIKE.n ? num(LIKE.n) + " tests were" : "no tests were"} taken on days like that${LIKE.n ? `, and ${num(LIKE.f)} failed` : ""}. Those tests are in colour, and the rest are grey.` : "" },
     dry: { name: "Failures without rain", on: ["lm5", "surf", "rain", "dry"], range: ONE_YEAR, btn: "1y", map: "ocean",
       text: "Most failed tests came without rain. Since 2022, about 7 in 10 had no rain to speak of in the three days before. A ring marks a test taken more than 30 days after any rain to speak of." },
     creek: { name: "Along the creek", on: ["LMMS", "ADMS", "PRLT", "SPCM", "rain"], range: () => [idx("2024-07-01"), N], map: "creek",
@@ -58,7 +60,8 @@
   const S = { view: "uses", an: "ent", on: new Set(VIEWS.uses.on), a: 0, b: N, cur: N - 1, map: "ocean", who: "all", open: new Set(GROUPS.filter(g => g[2]).map(g => g[0])) };
   const D = { ent: {}, ec: {} };                       // D[analyte][series] = [{i, v}] in date order
   const W = { rain: [], ground: [], wy: [], flow: [], air: [], water: [] };
-  const DRY = [], SHADE = [], SPILLDAY = new Map(), NEARSPILL = new Set(), FC = new Map(); let spills = [];
+  const DRY = [], SHADE = [], SPILLDAY = new Map(), NEARSPILL = new Set(), FC = new Map(), FCDAY = new Map(); let spills = [];
+  let LIKE = null;                                     // the day the "Days like" view is about, and the days in the same rain band and ground band
   /* S.an is "ent", "ec" or "both". With both, each place gets one strip for each bacteria, because their
      limits differ, and their counts are never added together. A pair is one series and one bacteria. */
   const WORD = { ent: "enterococcus", ec: "E.\u00a0coli" }, both = () => S.an === "both", ans = () => both() ? ["ent", "ec"] : [S.an];
@@ -72,7 +75,7 @@
   function load(rec, cw, cond, fc, lr) {
     rec.daily.forEach(r => { const i = idx(r.d); if (i < 0 || i >= N) return; W.rain[i] = r.mm; W.ground[i] = r.s; W.wy[i] = r.wy; W.flow[i] = r.f; W.air[i] = r.t; W.water[i] = r.wt; });
     if (cond) {                                         // the daily file is newer than the weekly one
-      if (cond.year) cond.year.rain_mm.forEach((v, k) => { const i = idx(cond.year.from) + k; if (i < N) { W.rain[i] = v; W.ground[i] = cond.year.ground_idx[k]; } });
+      if (cond.year) cond.year.rain_mm.forEach((v, k) => { const i = idx(cond.year.from) + k; if (i < N) { W.rain[i] = v; if (W.ground[i] == null) W.ground[i] = cond.year.ground_idx[k]; } });   // the daily file's ground index is only right near its end
       cond.days.forEach(r => { const i = idx(r.date); if (i < N) { W.flow[i] = r.flow_idx; W.air[i] = r.air_temp_mean_c; W.water[i] = r.water_temp_est_c; } });
     }
     const put = (an, s, d, v) => { if (v == null || v < 0 || d < START || d > END) return; const m = D[an][s] || (D[an][s] = new Map()); if (!m.has(d)) m.set(d, v); };
@@ -90,6 +93,19 @@
     spills = rec.spills.map(s => ({ i: idx(s.d), gal: s.gal, loc: s.loc })).filter(s => s.i >= 0 && s.i < N);
     spills.forEach(s => { SPILLDAY.set(s.i, (SPILLDAY.get(s.i) || 0) + (s.gal || 0)); for (let k = 0; k <= 7; k++) NEARSPILL.add(s.i + k); });
     if (fc && fc.issued_so_far) fc.issued_so_far.forEach(f => FC.set(idx(f.date), f));
+    if (fc && fc.days) fc.days.forEach(d => FCDAY.set(d.date, d));
+  }
+  /* The "Days like" view: the same rain band and ground band as day d (the paper's bands). For today and the days ahead the
+     forecast's own inputs are used, as on the Forecast page; for a past day, the record's. False if d cannot be read. */
+  function setLike(d) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || d < LM.like.SINCE) return false;
+    const i = idx(d), f = d >= END ? FCDAY.get(d) : null, r3 = i => (W.rain[i] || 0) + (W.rain[i - 1] || 0) + (W.rain[i - 2] || 0);
+    if (!f && (i >= N || W.ground[i] == null)) return false;
+    const rb = LM.like.rainBand(f ? f.inputs.rain3_mm : r3(i)), gb = LM.like.groundBand(f ? f.inputs.ground_idx : W.ground[i]), days = new Set(), i0 = idx(LM.like.SINCE);
+    let n = 0, bad = 0;
+    ["lm5", "surf"].forEach(s => pts(s, "ent").forEach(p => { if (p.i < i0 || W.ground[p.i] == null || LM.like.rainBand(r3(p.i)) !== rb || LM.like.groundBand(W.ground[p.i]) !== gb) return; days.add(p.i); n++; if (p.v > 104) bad++; }));
+    LIKE = { date: d, rb, gb, days, n, f: bad, name: d === END ? "today" : d.slice(0, 4) === END.slice(0, 4) ? fmt.long(d) : fmt.full(d), pill: d === END ? "Days like today" : "Days like " + fmt.dm(d) };
+    return true;
   }
 
   /* ---- the chart ---- */
@@ -131,12 +147,12 @@
       if (S.on.has("warm")) q += bands(i0, i1, i => W.water[i] != null && W.water[i] >= 14.5 && W.flow[i] <= 5 ? Math.min((W.water[i] - 14.5) / 6 * .4 + .12, .45) : 0, "#E3C77A", top, h);
       q += `<rect x="${L}" y="${top}" width="${pw}" height="${(yl - top).toFixed(1)}" fill="${FAIL}" opacity=".05"/>` + H(yl, INK, ` stroke-width="${big ? 1.5 : 1.2}" stroke-dasharray="5 4"`);
       let count = 0; ks.forEach(k => pts(k, an).forEach(p => { if (p.i >= i0 && p.i <= i1) count++; }));
-      const r = count > 700 ? (big ? 2.2 : 1.5) : count > 250 ? (big ? 3 : 2) : big ? 4 : 3, path = { p: "", f: "" }; let rings = "";
-      ks.forEach(k => pts(k, an).forEach(p => { if (p.i < i0 || p.i > i1) return; const X = x(p.i), P = Y(p.v), f = failed(k, an, p.v); path[f ? "f" : "p"] += mark(SER[k].sh, X, P, r); G.dots.push({ i: p.i, X, P, r });
+      const r = count > 700 ? (big ? 2.2 : 1.5) : count > 250 ? (big ? 3 : 2) : big ? 4 : 3, path = { p: "", f: "" }, likeOn = S.view === "like" && LIKE && id === "ocean" && an === "ent"; let rings = "", grey = "";
+      ks.forEach(k => pts(k, an).forEach(p => { if (p.i < i0 || p.i > i1) return; const X = x(p.i), P = Y(p.v), f = failed(k, an, p.v); if (likeOn && !LIKE.days.has(p.i)) grey += mark(SER[k].sh, X, P, Math.max(1.4, r * .7)); else path[f ? "f" : "p"] += mark(SER[k].sh, X, P, likeOn ? r + .8 : r); G.dots.push({ i: p.i, X, P, r });
         if (S.on.has("dry") && DRY[p.i] > 30) rings += `<circle cx="${X.toFixed(1)}" cy="${P.toFixed(1)}" r="${r + 2.6}" fill="none" stroke="${INK}" stroke-width="1.2"/>`;
         if (S.on.has("spillwin") && NEARSPILL.has(p.i)) rings += `<circle cx="${X.toFixed(1)}" cy="${P.toFixed(1)}" r="${r + 4.6}" fill="none" stroke="${INK}" stroke-width="1.4" stroke-dasharray="3 2.4"/>`; }));
       const op = count > 700 ? ' opacity=".7"' : "";
-      q += `<path d="${path.p}" fill="${PASS}"${op}/><path d="${path.f}" fill="${FAIL}"${op}/>${rings}`;
+      q += (grey ? `<path d="${grey}" fill="#C5D2DB"/>` : "") + `<path d="${path.p}" fill="${PASS}"${op}/><path d="${path.f}" fill="${FAIL}"${op}/>${rings}`;
       if (S.on.has("trend")) ks.forEach(k => { const t = trend(pts(k, an), n).filter(p => p.i >= i0 - 60 && p.i <= i1 + 60); if (t.length < 2) return; const d = "M" + t.map(p => x(p.i).toFixed(1) + " " + Y(p.v).toFixed(1)).join("L");
         q += `<g clip-path="url(#plot)"><path d="${d}" fill="none" stroke="#fff" stroke-width="5" opacity=".9"/><path d="${d}" fill="none" stroke="${INK}" stroke-width="2"${ks.indexOf(k) ? ' stroke-dasharray="6 3"' : ""}/></g>`; });
       if (S.view === "eras" && id === "ocean" && an === "ent" && S.on.has("lm5")) ERAS.forEach(([d, nm, sh], k) => { const e = idx(d), z = k < 2 ? idx(ERAS[k + 1][0]) : N, p = Math.max(x(e), L), z1 = Math.min(x(z), w - R); if (z1 - p < 50) return;
@@ -159,7 +175,10 @@
       else { let px = -1, mx = 0, d = ""; const put = () => { if (mx > 0) d += `M${(px + .5).toFixed(1)} ${top + h}V${Y(mx).toFixed(1)}`; }; for (let i = i0; i <= i1; i++) { const p = Math.floor(x(i)); if (p !== px) { put(); px = p; mx = 0; } mx = Math.max(mx, W.rain[i] || 0); } put(); q += `<path d="${d}" stroke="#1F5F8B" stroke-width="1" fill="none"/>`; }
       return q; });
     strip("wy", "Rain since October, % of a normal year", small, (top, h) => { const Y = v => top + h - Math.min(v, 300) / 300 * h; return H(top + h, "#D5DDE3") + H(Y(100), INK, ' stroke-dasharray="2 3"') + [0, 100, 300].map(v => T(L - (big ? 8 : 4), Y(v) + 4, v + "%", { an: "end" })).join("") + line(W.wy, Y); });
-    strip("ground", big ? "Ground index: how wet the ground is" : "Ground index", small, (top, h) => { const m = Math.max(120, maxIn(W.ground)) * 1.04, Y = v => top + h - v / m * h; return line(W.ground, Y, { fill: (top + h).toFixed(1) }) + H(top + h, "#D5DDE3") + T(L - (big ? 8 : 4), top + 10, "wet", { an: "end" }) + T(L - (big ? 8 : 4), top + h, "dry", { an: "end" }); });
+    const likeG = S.view === "like" && LIKE;
+    strip("ground", (big ? "Ground index: how wet the ground is" : "Ground index") + (likeG ? " · shaded: " + LM.like.groundShort(LIKE.gb) : ""), small, (top, h) => { const m = Math.max(120, maxIn(W.ground)) * 1.04, Y = v => top + h - v / m * h;
+      const [g0, g1] = likeG ? LM.like.groundRange(LIKE.gb) : [0, 0], y1 = Y(Math.min(g1, m)), y2 = Y(Math.min(g0, m));
+      return (likeG ? `<rect x="${L}" y="${y1.toFixed(1)}" width="${pw}" height="${Math.max(2, y2 - y1).toFixed(1)}" fill="#17486F" opacity=".16"/>` : "") + line(W.ground, Y, { fill: (top + h).toFixed(1) }) + H(top + h, "#D5DDE3") + T(L - (big ? 8 : 4), top + 10, "wet", { an: "end" }) + T(L - (big ? 8 : 4), top + h, "dry", { an: "end" }); });
     strip("flow", "Creek flow, estimated from rain (an index)", small, (top, h) => { const m = Math.max(20, maxIn(W.flow)), Y = v => top + h - Math.sqrt(Math.max(0, v) / m) * h; return line(W.flow, Y, { fill: (top + h).toFixed(1) }) + H(top + h, "#D5DDE3") + T(L - (big ? 8 : 4), top + 10, "high", { an: "end" }) + T(L - (big ? 8 : 4), top + h, "low", { an: "end" }); });
     const temp = (id, name) => strip(id, `${name}, ${U.metric ? "°C" : "°F"}`, small, (top, h) => { const lo = U.metric ? 5 : 40, hi = U.metric ? 25 : 80, mid = U.metric ? 15 : 60, Y = c => { const v = U.tempVal(c); return top + h - Math.max(0, Math.min(1, (v - lo) / (hi - lo))) * h; };
       const yy = v => top + h - (v - lo) / (hi - lo) * h; return [lo, mid, hi].map(v => H(yy(v), v === lo ? "#D5DDE3" : "") + T(L - (big ? 8 : 4), yy(v) + 4, String(v), { an: "end" })).join("") + line(W[id], Y); });
@@ -190,10 +209,12 @@
   /* ---- words around the chart ---- */
   function words() {
     const v = VIEWS[S.view], a = Math.max(0, Math.floor(S.a)), b = Math.min(N - 1, Math.ceil(S.b) - 1), ks = shown();
-    $("v-name").textContent = v.name; $("v-text").textContent = v.text + (v.extra ? v.extra() : "");
+    const val = t => typeof t === "function" ? t() : t;
+    $("v-name").textContent = val(v.name); $("v-text").textContent = val(v.text) + (v.extra ? v.extra() : "");
+    const lp = document.querySelector('#views [data-view="like"]'); if (lp) lp.textContent = LIKE ? LIKE.pill : "Days like today";
     const k = new Set(ks.map(s => SER[s].sh)), ic = (g, t, t2) => `<span><svg width="14" height="14" aria-hidden="true">${g}</svg><span class="wide-in">${t}</span><span class="phone-in">${t2 || t}</span></span>`;
     const ring = dash => `<circle cx="7" cy="7" r="5.5" fill="none" stroke="${INK}" stroke-width="1.4"${dash ? ' stroke-dasharray="3 2.4"' : ""}/>`, dotc = c => `<circle cx="7" cy="7" r="5" fill="${c}"/>`;
-    $("legend").innerHTML = (k.has("c") ? ic(SVG.c, "San Mateo County test", "County") : "") + (k.has("t") ? ic(SVG.t, "Surfrider test", "Surfrider") : "") + (k.has("d") ? ic(SVG.d, "Coalition test", "Coalition") : "") + (ks.length ? ic(dotc(PASS), "passed") + ic(dotc(FAIL), "failed") : "") +
+    $("legend").innerHTML = (k.has("c") ? ic(SVG.c, "San Mateo County test", "County") : "") + (k.has("t") ? ic(SVG.t, "Surfrider test", "Surfrider") : "") + (k.has("d") ? ic(SVG.d, "Coalition test", "Coalition") : "") + (ks.length ? ic(dotc(PASS), "passed") + ic(dotc(FAIL), "failed") : "") + (S.view === "like" && LIKE ? ic(dotc("#C5D2DB"), "other days") : "") +
       (S.on.has("dry") ? ic(ring(), "more than 30 days after rain", "30 days dry") : "") + (S.on.has("spillwin") ? ic(ring(1), "within a week of a spill", "near a spill") : "") + (S.on.has("shadow") ? ic('<rect width="14" height="14" fill="#8DB6D6" opacity=".5"/>', "days after a storm") : "") + (S.on.has("warm") ? ic('<rect width="14" height="14" fill="#E3C77A" opacity=".5"/>', "warm water, no rain") : "") +
       (S.on.has("trend") ? ic(`<path d="M1 10 L5 5 L9 8 L13 3" fill="none" stroke="${INK}" stroke-width="2"/>`, `average of ${S.b - S.a > 1500 ? 51 : 9} tests`) : "") +
       `<span class="wide-in">${fmt.dmy(day(a))} to ${fmt.dmy(day(b))} · drag to zoom, point at a day to read it</span>`;
@@ -206,6 +227,10 @@
     if (both()) { const each = ["ent", "ec"].map(an => [an, sum(an)]).filter(x => x[1].n);
       $("stats").innerHTML = each.map(([an, t]) => cell(`${num(t.f)} of ${num(t.n)}`, `${WORD[an]} tests in view failed (${pct(t)}%)`)).join("") + (cnt.length > each.length ? cnt.map(one).join("") : "");
       said = each.map(([an, t]) => `${num(t.f)} of ${num(t.n)} ${WORD[an]} tests in view failed.`).join(" "); }
+    else if (S.view === "like" && LIKE && ks.some(s => s === "lm5" || s === "surf")) { const t = { n: 0, f: 0 };
+      ["lm5", "surf"].filter(s => S.on.has(s)).forEach(s => pts(s, "ent").forEach(p => { if (p.i >= a && p.i <= b && LIKE.days.has(p.i)) { t.n++; if (p.v > 104) t.f++; } }));
+      $("stats").innerHTML = cell(num(t.n), "tests in view on days like " + esc(LIKE.name), "s1") + cell(t.n ? `${num(t.f)} of ${num(t.n)}` : "0", t.n ? `failed (${pct(t)}%)` : "failed", "s2");
+      said = `${num(t.n)} tests in view were on days like ${LIKE.name}; ${num(t.f)} failed.`; }
     else { const t = sum();
       $("stats").innerHTML = cell(num(t.n), kind + " in view", "s1") + cell(t.n ? `${num(t.f)} of ${num(t.n)}` : "0", t.n ? `<span class="phone-in">tests in view </span>failed (${pct(t)}%)` : "failed", "s2") + (cnt.length > 1 ? cnt.map(one).join("") : "");
       said = `${num(t.n)} ${kind} are in view; ${num(t.f)} failed.`; }
@@ -299,8 +324,10 @@
     let e = N - 1; const r3 = i => (W.rain[i] || 0) + (W.rain[i - 1] || 0) + (W.rain[i - 2] || 0); while (e > 2 && r3(e) < 25.4) e--; let s = e; while (s > 3 && r3(s - 1) >= 5) s--; return [s - 6, Math.min(N, Math.max(e + 11, s + 24))];
   }
   function setTime(t) { if (t === "storm") { const [a, b] = storm(); range(a, b, t); } else if (t === "3m") range(...THREE_MONTHS(), t); else if (t === "1y") range(...ONE_YEAR(), t); else if (t === "5y") range(idx(add(addMonths(END, -60), 1)), N, t); else if (t === "all") range(0, N, t); else { const y = +t; range(idx(y + "-01-01"), Math.min(N, idx(y + 1 + "-01-01")), t); } }
-  function setView(v, opening) { S.view = v; S.on = new Set(VIEWS[v].on); S.an = "ent"; S.note = ""; S.map = VIEWS[v].map; S.cur = -1; places(); panel();
-    if (opening && !wide()) range(...THREE_MONTHS(), "3m"); else range(...VIEWS[v].range(), VIEWS[v].btn); }
+  function setView(v, opening) { if (v === "like" && !LIKE && !setLike(END)) v = "uses";
+    try { history.replaceState(null, "", v === "like" ? "?like=" + LIKE.date : location.pathname); } catch (e) { /* a file opened from disk */ }
+    S.view = v; S.on = new Set(VIEWS[v].on); S.an = "ent"; S.note = ""; S.map = VIEWS[v].map; S.cur = -1; places(); panel();
+    if (opening && !wide() && v !== "like") range(...THREE_MONTHS(), "3m"); else range(...VIEWS[v].range(), VIEWS[v].btn); }
 
   function wire() {
     const c = $("chart"), px = e => e.clientX - c.getBoundingClientRect().left, py = e => e.clientY - c.getBoundingClientRect().top, at = X => S.a + (X - G.L) / G.s;
@@ -344,6 +371,7 @@
     if (!rec) { $("chartcard").innerHTML = "<h2>The record could not be loaded</h2><p>Try again in a moment.</p>"; document.body.dataset.ready = "1"; return; }
     load(rec, cw, cond, fc, lr);
     $("year").insertAdjacentHTML("beforeend", Array.from({ length: +END.slice(0, 4) - 1999 }, (_, k) => `<option>${+END.slice(0, 4) - k}</option>`).join(""));
-    wire(); setView("uses", true); latest(); document.body.dataset.ready = "1";
+    const asked = new URLSearchParams(location.search).get("like");          // a link from the Forecast page: ?like=2026-12-19
+    wire(); setView(asked && setLike(asked) ? "like" : "uses", true); latest(); document.body.dataset.ready = "1";
   })();
 })();

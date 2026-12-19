@@ -7,9 +7,11 @@
   const NONE = 0.25;                       // mm: less than a hundredth of an inch counts as no rain
   const now = LM.today();
   const tenths = key => in10(key) + " in 10";
+  // a failed result: paler near the limit, mid when far over (more than three times the limit), brightest over 1,000
+  const failedTag = v => `<strong class="tag f${v > 1000 ? 3 : v > 312 ? 2 : 1}">Failed</strong>`;
 
   LM.arrange($("flow"), [{ cls: "two", items: [
-    { cls: "stack", items: ["today", "week", "why", "work"] }, { cls: "stack", items: ["results", "read", "who"] }] }]);
+    { cls: "stack", items: ["today", "week", "like", "why", "work"] }, { cls: "stack", items: ["results", "read", "who"] }] }]);
 
   /* ---- today's level ---- */
   function monthOfRain(year) {              // the month most of the last 60 days' rain fell in
@@ -22,30 +24,19 @@
   const dirOf = (d, which) => which === "rain"
     ? (d.inputs.rain3_mm >= NONE && d.push && d.push.rain3.direction === "up" ? "up" : "none")
     : (d.push ? d.push.ground.direction : "none");
-  function whySentence(d, year) {
-    const r = d.inputs.rain3_mm, g = d.inputs.ground_idx, w = ground(g), m = monthOfRain(year);
-    const rain = r < NONE ? "No rain in the last three days" : U.rain(r).replace(/ in$/, " inches") + " of rain over three days";
-    const soil = g >= 40 && m && m !== fmt.month(now) ? `the ground is still ${w} from ${m}` : w === "medium" ? "the ground is neither wet nor dry" : `the ground is ${w}`;
-    const R = dirOf(d, "rain"), G = dirOf(d, "ground"), dry = g < 15 ? "Dry" : "Drier";
-    const wet = /wet$/.test(w) ? "Wet ground" : "The ground", little = r < NONE ? "" : "The rain makes little difference. ";
-    const odds = R === "up" ? (G === "up" ? "Both raise the odds." : G === "down" ? "The rain raises the odds, and the wet ground lowers them." : "The rain raises the odds.")
-      : G === "up" ? (r < NONE ? `${dry} ground raises the odds, even without rain.` : `${little}${dry} ground raises the odds.`)
-      : G === "down" ? `${little}${wet} lowers the odds.` : r < NONE ? "The ground makes little difference today." : "Neither moves the odds much.";
-    return `${rain}, and ${soil}. ${odds}`;
-  }
   function today(f, year) {
     const el = $("today"), head = `<p class="when">Today · ${esc(fmt.long(now))}</p>`;
     const days = f ? f.days.filter(d => d.date >= now) : [];
     if (!days.length || between(f.issue_date, now) > 1) {
-      el.innerHTML = head + `<p class="level"><strong>No current forecast</strong></p><p class="why">The newest forecast has not arrived yet. The latest test results are on this page.</p><p class="safe">No level means the water is safe.</p>`;
+      el.innerHTML = head + `<p class="level"><strong>No current forecast</strong></p><p class="why">The newest forecast has not arrived yet. The latest test results are on this page.</p><p class="last" id="lastpass" hidden></p><p class="safe">Tests fail when bacteria counts are over the state limit. This forecast cannot predict accurately enough to ensure contact is safe.</p>`;
       return null;
     }
     const d = days[0], late = f.issue_date !== now;
     el.innerHTML = head +
       `<p class="level"><strong>About ${tenths(d.level_key)}</strong> tests fail on days like today</p>${bar(in10(d.level_key) / 10, tenths(d.level_key))}` +
-      `<p class="why">${esc(whySentence(d, year))}</p>` +
+      `<p class="last" id="lastpass" hidden></p>` +
       (d.beyond_experience ? `<p class="why">${/ground/i.test(d.beyond_reason || "") && !/rain over/i.test(d.beyond_reason || "") ? "Ground this wet" : "This much rain"} is beyond what the forecast was built on, so treat this level as a rough guide.</p>` : "") +
-      `<p class="safe">No level means the water is safe.</p>` +
+      `<p class="safe">Tests fail when bacteria counts are over the state limit. This forecast cannot predict accurately enough to ensure contact is safe.</p>` +
       `<p class="issued">Issued ${late ? "yesterday, " : ""}${esc(LM.clock(f.issued_at_utc))}. Experimental. Not an official advisory.</p>`;
     return days;
   }
@@ -56,7 +47,7 @@
     const wet = days.find(d => (d.weather && d.weather.rain_day0_mm || 0) >= NONE);
     const rain = !wet ? "No rain is forecast in these days." : wet.date === now ? "Rain is forecast today." : `Rain is forecast from ${fmt.weekday(wet.date)}.`;
     $("days").innerHTML = days.map((d, i) => { const x = fmt.wd(d.date).split(" ");
-      return `<div class="day" role="listitem"><span class="d">${x[0]} <span>${x[1]}</span></span>${bar(in10(d.level_key) / 10, tenths(d.level_key) + (i ? ", depends on the rain forecast" : ""), i ? "est e" + Math.min(i, 4) : "")}<span class="o" aria-hidden="true">${tenths(d.level_key)}</span></div>`; }).join("");
+      return `<button type="button" class="day" data-i="${i}" aria-pressed="false"><span class="d">${x[0]} <span>${x[1]}</span></span>${bar(in10(d.level_key) / 10, tenths(d.level_key) + (i ? ", depends on the rain forecast" : ""), i ? "est e" + Math.min(i, 4) : "")}<span class="o" aria-hidden="true">${tenths(d.level_key)}</span></button>`; }).join("");
     $("weeknote").textContent = rain + " Striped days are further ahead, so they depend more on the rain forecast.";
   }
 
@@ -72,7 +63,7 @@
     const line = r => { const mean = r.mean_30d != null && r.mean_30d_limit != null;
       if (over(r)) return "over the limit" + (mean && r.mean_30d > r.mean_30d_limit ? `, and its 30-day average is ${num(r.mean_30d)}, over the limit of ${r.mean_30d_limit}` : "");
       return mean ? `its 30-day average is ${num(r.mean_30d)}, and the limit for that is ${r.mean_30d_limit}` : "under the limit for one sample"; };
-    $("reslist").innerHTML = rows.map(r => `<div class="res"><div class="r1"><strong>${r.place}</strong><span><span class="fig">${num(r.result_mpn)}</span> <strong>${over(r) ? "Failed" : "Passed"}</strong></span></div>` +
+    $("reslist").innerHTML = rows.map(r => `<div class="res"><div class="r1"><strong>${r.place}</strong><span><span class="fig">${num(r.result_mpn)}</span> ${over(r) ? failedTag(r.result_mpn) : "<strong>Passed</strong>"}</span></div>` +
       `<p class="small">${out(r.url, r.who)}${r.extra} · ${esc(fmt.long(r.date))} · ${esc(LM.ago(r.date, now))}</p><p class="small">${esc(line(r))}</p></div>`).join("");
 
     /* the date strip: the latest sampling days, and today */
@@ -107,7 +98,7 @@
     $("score").hidden = true;
     $("cards").innerHTML = all.map(t => { const k = t.forecasts.lead0.level_key;
       return `<article><p class="when">${esc(fmt.short(t.date))}</p><div class="said"><p class="kicker">The forecast said</p><p><strong>About ${tenths(k)}</strong> tests fail</p>${bar(in10(k) / 10, tenths(k))}</div>` +
-        `<div class="found"><p class="kicker">The test found</p><p><strong>${bad(t) ? "Failed" : "Passed"}</strong></p><p class="tiny">${num(t.result_mpn)} bacteria, limit 104 · ${t.who}</p></div></article>`; }).join("");
+        `<div class="found"><p class="kicker">The test found</p><p>${bad(t) ? failedTag(t.result_mpn) : "<strong>Passed</strong>"}</p><p class="tiny">${num(t.result_mpn)} bacteria, limit 104 · ${t.who}</p></div></article>`; }).join("");
   }
 
   /* ---- why today is at this level ---- */
@@ -183,13 +174,119 @@
     new ResizeObserver(() => { if (Math.abs(box.clientWidth - W) > 1) draw(); }).observe(box); draw();
   }
 
+  /* ---- boxes that open and close. The browser remembers which; "How to read it" starts closed ---- */
+  const FOLDS = {}, CLOSED = { read: true };
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem("lm-folds") || "{}") || {}; } catch (e) { /* private window */ }
+  function setFold(id, open, keep) {
+    const f = FOLDS[id]; if (!f) return; f.btn.setAttribute("aria-expanded", String(open)); f.body.hidden = !open;
+    if (keep) { saved[id] = open; try { localStorage.setItem("lm-folds", JSON.stringify(saved)); } catch (e) { /* private window */ } }
+  }
+  function folds() {
+    document.querySelectorAll("#flow section.card:not(.hero)").forEach(sec => { const h = sec.querySelector(":scope > h2"); if (!h || !sec.id) return;
+      const body = document.createElement("div"); body.className = "fold"; body.id = sec.id + "-body";
+      while (h.nextSibling) body.appendChild(h.nextSibling); sec.appendChild(body);
+      const btn = document.createElement("button"); btn.type = "button"; btn.className = "fold-b"; btn.setAttribute("aria-controls", body.id);
+      while (h.firstChild) btn.appendChild(h.firstChild); h.appendChild(btn);
+      FOLDS[sec.id] = { btn, body }; setFold(sec.id, sec.id in saved ? !!saved[sec.id] : !CLOSED[sec.id]);
+      btn.addEventListener("click", () => setFold(sec.id, btn.getAttribute("aria-expanded") !== "true", true)); });
+  }
+
+  /* ---- the tests at the creek mouth since 2022, each with the rain band and ground band of its day ---- */
+  function creekMouthTests(rec, cw, lr, year) {
+    const rain = new Map(), grd = new Map(), from = add(LM.like.SINCE, -3);
+    rec.daily.forEach(r => { if (r.d >= from && r.d <= now) { rain.set(r.d, r.mm); grd.set(r.d, r.s); } });
+    // the daily file runs a few days past the long record; its ground index is only right near its end, so it fills the gap and no more
+    if (year) year.rain_mm.forEach((v, k) => { const d = add(year.from, k); if (d <= now && !grd.has(d)) { rain.set(d, v); grd.set(d, year.ground_idx[k]); } });
+    const seen = new Set(), tests = [];
+    const put = (who, d, v) => { if (v == null || v < 0 || d < LM.like.SINCE || d > now || seen.has(who + d)) return; seen.add(who + d);
+      const r3 = (rain.get(d) || 0) + (rain.get(add(d, -1)) || 0) + (rain.get(add(d, -2)) || 0), g = grd.get(d);
+      tests.push({ d, v, who, fail: v > 104, rb: LM.like.rainBand(r3), gb: g == null ? -1 : LM.like.groundBand(g) }); };
+    rec.beach.forEach(r => put("c", r.d, r.v)); rec.bwtf.forEach(r => put("s", r.d, r.v));
+    if (cw) cw.places.forEach(p => { if (p.key === "lm5") p.rows.forEach(r => put("c", r.date, r.ent)); });
+    if (lr) lr.results.forEach(r => { if (r.series === "surfrider_creek_mouth_enterococcus") put("s", r.date, r.result_mpn);
+      if (r.series === "lm5_enterococcus") { (r.recent || []).forEach(x => put("c", x.date, x.result_mpn)); put("c", r.date, r.result_mpn); } });
+    return { tests: tests.sort((a, b) => a.d.localeCompare(b.d)), rain, grd };
+  }
+
+  /* ---- the blue box: when a test last passed ---- */
+  function lastPass(tests) {
+    const el = $("lastpass"); if (!el || !tests.length) return;
+    const last = tests[tests.length - 1], pass = [...tests].reverse().find(t => !t.fail); if (!pass) return;
+    const when = d => esc(d.slice(0, 4) === now.slice(0, 4) ? fmt.long(d) : fmt.full(d));
+    el.innerHTML = pass.d === last.d ? `The latest test at the creek mouth, on <b>${when(pass.d)}</b>, passed.`
+      : `The last test to pass at the creek mouth was on <b>${when(pass.d)}</b>. Every test since has failed.`;
+    el.hidden = false;
+  }
+
+  /* ---- days like today: the tests on days in the same rain band and ground band ---- */
+  function likeBlock(days, data) {
+    const S0 = LM.like.SINCE, N = between(S0, now) + 1, el = $("like-chart"), rain = [], grd = [];
+    for (let i = 0; i < N; i++) { const d = add(S0, i); rain.push(data.rain.get(d) || 0); grd.push(data.grd.get(d)); }
+    const gTop = Math.max(400, ...grd.filter(v => v != null)) * 1.05; let cur = 0, st = null, W = 0;
+    function draw() {
+      W = Math.max(260, el.clientWidth); const wide = W > 480, L = wide ? 50 : 30, R = 6, pw = W - L - R, fs = wide ? 12 : 10, ts = wide ? 13 : 11;
+      const A0 = 16, AH = wide ? 180 : 118, B0 = A0 + AH + 28, BH = wide ? 46 : 34, C0 = B0 + BH + 28, CH = wide ? 66 : 54, H = C0 + CH + 24;
+      const x = i => L + pw * (i + .5) / N, lo = Math.log10(5), hi = Math.log10(30000), ya = v => A0 + AH * (1 - (Math.log10(Math.max(v, 5)) - lo) / (hi - lo));
+      const yc = g => C0 + CH * (1 - Math.log10(Math.max(g, 1)) / Math.log10(gTop));
+      const T = (X, Y, t, o = {}) => `<text x="${X.toFixed(1)}" y="${Y.toFixed(1)}" font-size="${o.s || fs}" font-weight="${o.w || 400}" fill="${o.c || "#4D5E69"}" text-anchor="${o.an || "start"}">${t}</text>`;
+      const note = t => `<tspan font-weight="400" fill="#4D5E69"> · ${esc(t)}</tspan>`;
+      let o = "";
+      for (let y = +S0.slice(0, 4); y <= +now.slice(0, 4); y++) { const i0 = Math.max(0, between(S0, y + "-01-01")), i1 = Math.min(N, between(S0, y + 1 + "-01-01"));
+        if (i0) o += `<line x1="${(L + pw * i0 / N).toFixed(1)}" x2="${(L + pw * i0 / N).toFixed(1)}" y1="${A0}" y2="${C0 + CH}" stroke="#E6ECF0"/>`;
+        if (pw * (i1 - i0) / N > 30) o += T(L + pw * (i0 + i1) / 2 / N, H - 6, y, { an: "middle" }); }
+      /* bacteria */
+      o += T(L, A0 - 5, "Bacteria in 100 mL of seawater" + note("dashed: the limit"), { s: ts, w: 600, c: "#10222E" });
+      [[10, "10"], [1000, wide ? "1,000" : "1k"], [10000, wide ? "10,000" : "10k"]].forEach(([v, t]) => { o += T(L - 4, ya(v) + 4, t, { an: "end" }); });
+      o += T(L - 4, ya(104) + 4, "104", { an: "end", w: 600, c: "#10222E" }) + `<line x1="${L}" x2="${W - R}" y1="${ya(104).toFixed(1)}" y2="${ya(104).toFixed(1)}" stroke="#10222E" stroke-dasharray="4 3"/>`;
+      let grey = "", hit = "", ticks = "";
+      data.tests.forEach(t => { const X = x(between(S0, t.d)).toFixed(1), Y = ya(t.v).toFixed(1);
+        if (!st.set.has(t)) { grey += `<circle cx="${X}" cy="${Y}" r="${wide ? 2.2 : 1.6}"/>`; return; }
+        const c = t.fail ? "#D1541B" : "#2B7BB9"; hit += `<circle cx="${X}" cy="${Y}" r="${wide ? 4.2 : 3.2}" fill="${c}" stroke="#fff" stroke-width=".8"/>`;
+        ticks += `<line x1="${X}" x2="${X}" y1="${C0 + CH}" y2="${C0 + CH + 4}" stroke="${c}"/>`; });
+      o += `<g fill="#C5D2DB">${grey}</g>${hit}`;
+      /* rain, by week */
+      const wk = []; rain.forEach((v, i) => { wk[Math.floor(i / 7)] = (wk[Math.floor(i / 7)] || 0) + v; });
+      const top = Math.max(...wk), unit = U.metric ? 1 : 25.4, bw = Math.max(1, pw / wk.length * .8);
+      o += T(L, B0 - 6, `Rain each week, ${U.rainWord()}`, { s: ts, w: 600, c: "#10222E" }) + T(L - 4, B0 + 8, Math.round(top / unit), { an: "end" }) + T(L - 4, B0 + BH, "0", { an: "end" });
+      wk.forEach((v, k) => { if (v > .5) { const h = BH * v / top; o += `<rect x="${(x(k * 7 + 3) - bw / 2).toFixed(1)}" y="${(B0 + BH - h).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" fill="#1F5F8B"/>`; } });
+      o += `<line x1="${L}" x2="${W - R}" y1="${B0 + BH}" y2="${B0 + BH}" stroke="#D5DDE3"/>`;
+      /* ground index, with the band that counts as "like" shaded */
+      const [g0, g1] = LM.like.groundRange(st.gb), y1 = yc(Math.min(g1, gTop)), y2 = yc(Math.max(g0, 1));
+      o += T(L, C0 - 6, "Ground index" + note("shaded: " + LM.like.groundShort(st.gb)), { s: ts, w: 600, c: "#10222E" });
+      o += `<rect x="${L}" y="${y1.toFixed(1)}" width="${pw}" height="${Math.max(2, y2 - y1).toFixed(1)}" fill="#8DB6D6" opacity=".4"/>`;
+      let d = "", pen = false; for (let i = 0; i < N; i += 2) { if (grd[i] == null) { pen = false; continue; } d += (pen ? "L" : "M") + x(i).toFixed(1) + " " + yc(grd[i]).toFixed(1); pen = true; }
+      o += `<path d="${d}" fill="none" stroke="#10222E" stroke-width="1.4" stroke-linejoin="round"/>` + T(L - 4, C0 + 8, "wet", { an: "end" }) + T(L - 4, C0 + CH, "dry", { an: "end" }) + ticks;
+      const say = `Every test at the creek mouth since 2022, with rain and the ground index. ${st.n ? `The ${st.n} on days like ${st.name} are in colour: ${st.f} failed and ${st.n - st.f} passed.` : `None was on a day like ${st.name}.`} The other days are grey.`;
+      el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(say)}">${o}</svg>`;
+    }
+    function pick(k) {
+      cur = k; const d = days[k], rb = LM.like.rainBand(d.inputs.rain3_mm), gb = LM.like.groundBand(d.inputs.ground_idx);
+      const m = data.tests.filter(t => t.rb === rb && t.gb === gb), f = m.filter(t => t.fail).length, name = k ? fmt.weekday(d.date) : "today";
+      st = { rb, gb, set: new Set(m), n: m.length, f, name };
+      FOLDS.like.btn.textContent = "Days like " + name;
+      $("like-def").innerHTML = `<strong>Days like ${esc(name)}:</strong> ${esc(LM.like.rainWords(rb))}, and ${esc(LM.like.groundWords(gb))}.`;
+      $("like-n").textContent = `Since 2022, ${m.length === 1 ? "1 test was" : m.length ? num(m.length) + " tests were" : "no tests were"} taken on days with similar past rain and ground index levels.`;
+      $("like-f").innerHTML = m.length ? `<strong>${f} of ${m.length} failed.</strong>` : ""; $("like-f").hidden = !m.length;
+      document.querySelectorAll("#like .like-day").forEach(e => { e.textContent = "a day like " + name; });
+      $("like-link").href = "data/?like=" + d.date;
+      document.querySelectorAll("#days .day").forEach((b, i) => b.setAttribute("aria-pressed", String(i === k)));
+      draw();
+    }
+    $("like").hidden = false; pick(0);
+    $("days").addEventListener("click", e => { const b = e.target.closest(".day"); if (!b) return; pick(+b.dataset.i); setFold("like", true); });
+    new ResizeObserver(() => { if (el.clientWidth && Math.abs(el.clientWidth - W) > 1) draw(); }).observe(el);
+  }
+
   (async () => {
     const [f, c, lr, tr] = await Promise.all(["forecast", "conditions", "latest_results", "track_record"].map(LM.tryGet)), year = c && c.year;
     const days = today(f, year);
     if (days) { week(days); whyText(days[0], year); } else { $("week").hidden = true; $("w-rain").hidden = $("w-ground").hidden = true; }
     if (year) chart(year); else { $("chart").hidden = $("spans").hidden = $("chartnote").hidden = true; }
     if (lr) results(lr); else $("reslist").innerHTML = '<p class="small">The results could not be loaded.</p>';
-    if (tr) work(tr, surfriderTests(f, lr, await LM.tryGet("record"))); else $("score").textContent = "The record could not be loaded.";   // the long record is the largest file, so it comes last
+    folds();
+    const [rec, cw] = await Promise.all(["record", "county_weekly"].map(LM.tryGet));   // the long record is the largest file, so it comes last
+    if (tr) work(tr, surfriderTests(f, lr, rec)); else $("score").textContent = "The record could not be loaded.";
+    if (rec) { const data = creekMouthTests(rec, cw, lr, year); lastPass(data.tests); if (days) likeBlock(days.slice(0, 5), data); }
     document.body.dataset.ready = "1";
     if (location.hash) { const t = document.querySelector(location.hash); if (t) t.scrollIntoView(); }
   })();

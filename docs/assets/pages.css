@@ -209,3 +209,16 @@ input.sl::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:v
   #read-w{display:flex;border-top:1px solid var(--line);padding-top:12px;flex-direction:column;gap:6px;font-size:13px;min-height:132px} #read-w .rd{font-size:15px} #read-w span{color:var(--muted)} #read-p{display:none}
 }
 @media (min-width:960px) and (max-width:1199px){.side .follow{display:none} .side .map{max-width:520px}}
+
+/* ---- the Forecast page: boxes that open and close, days like today, and the blue box's two notes ---- */
+.fold-b{appearance:none;-webkit-appearance:none;border:0;background:none;font:inherit;color:inherit;letter-spacing:inherit;padding:0;margin:0;width:100%;min-height:32px;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;cursor:pointer}
+.fold-b::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-135deg);margin:5px 5px 0 0}
+.fold-b[aria-expanded=false]::after{transform:rotate(45deg);margin:0 5px 5px 0}
+.fold{display:contents} .fold[hidden]{display:none}
+button.day{appearance:none;-webkit-appearance:none;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;width:calc(100% + 16px);margin:0 -8px;padding:0 8px;border-radius:8px}
+.day[aria-pressed=true]{background:var(--soft)}
+.likechart{border-top:1px solid var(--line);padding-top:10px} .likechart svg{display:block;width:100%;height:auto}
+.key .dot{width:8px;height:8px;border-radius:50%}
+.tag{display:inline-block;padding:2px 8px;border-radius:6px;font-weight:600} .tag.f3{background:#C8102E;color:#fff} .tag.f2{background:#F2A9AD;color:#5C0E18} .tag.f1{background:#FADCDC;color:#7A1422}
+.hero .last{font-family:var(--head);font-size:14px;font-weight:600;color:var(--hero-text)} .hero .last b{font-weight:600;color:#fff}
+.hero .safe{font-family:var(--head);font-size:14px;font-weight:300;font-style:italic;color:var(--hero-text)}
