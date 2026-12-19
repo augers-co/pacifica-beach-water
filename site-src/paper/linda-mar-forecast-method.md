@@ -34,14 +34,16 @@ This paper adds a daily forecast: the chance that a test at the creek mouth woul
 
 **The published method.** The model follows Searcy et al.,[^searcy] the study behind Heal the Bay's NowCast, which issues daily water-quality predictions for California beaches.[^htb-nowcast] That study built statistical models for ten beaches, covering April to October. Each morning, a model made a yes-or-no call for that day: post a warning, or not.[^s-calls] The authors began with over 100 variables per beach, such as rain, tide and wave height, and kept between 2 and 10 in each of their main models.[^s-built] The types of variable listed for their enterococcus models include neither groundwater nor soil moisture.[^s-t3] A model was normally accepted only if it met a pass mark (Section 3.3).
 
+Two of that study's authors later built forecasts one to three days ahead at two California beaches (Searcy and Boehm, 2023).[^sb] Three of the departures listed below follow that later study: forecasting ahead, logistic regression, and judging by a ranking score. The pass mark and the benchmark used here are the 2018 study's.
+
 This model departs from the published method in eight ways.
 
-1. **It forecasts ahead.** Only inputs that can be known in advance are used. The study's call is for the same morning; it names forecasting ahead as future work,[^s-642] and the same authors later built forecasts with lead time at other sites.[^sb]
+1. **It forecasts ahead.** Only inputs that can be known in advance are used. The study's call is for the same morning; it names forecasting ahead as future work,[^s-642] and two of its authors later built forecasts one to three days ahead.[^sb]
 2. **It is built from five years of tests,** those since 2022, because failures at this beach rose sharply around then (Section 2.1). The study had six to nine years for each beach.[^s-t1]
 3. **It runs all year and through storms.** The published models cover April to October and make no prediction while a rain advisory is in effect.[^s-scope] Some of the worst results in this beach's record came with winter storms.
 4. **It gives levels of risk.** The published models give a yes or no. None of the yes-or-no models tested for this beach met the published pass mark in full (Section 3.3).
-5. **It is a logistic regression, used as fitted.** Most of the study's models were linear regressions on the logarithm of the count, with a tuned multiplier; logistic regressions replaced four of them.[^s-types]
-6. **It is tested by hiding each year in turn, and judged mainly by a ranking score** (Section 2.5). The study divided each beach's record into a part to build from and a part kept back, and judged its models by the failures they caught and the false alarms they raised.[^s-built]
+5. **It is a logistic regression, used as fitted.** Most of the study's models were linear regressions on the logarithm of the count, with a tuned multiplier; logistic regressions replaced four of them.[^s-types] Logistic regression was one of four kinds of model in the later study.[^sb]
+6. **It is tested by hiding each year in turn, and judged mainly by a ranking score** (Section 2.5). The study divided each beach's record into a part to build from and a part kept back, and judged its models by the failures they caught and the false alarms they raised.[^s-built] The later study also reported a ranking score, and tested each model on seasons after the ones it was built from.[^sb]
 7. **It pools the tests of two sampling programmes,** one of them run by volunteers.
 8. **Its benchmark allows time for publication.** The study compared its models with the previous sample's result. This paper allows two days for a result to become public, and also reports the comparison with no delay (Section 3.1).
 
