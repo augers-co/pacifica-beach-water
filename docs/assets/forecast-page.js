@@ -258,6 +258,9 @@
         const c = t.fail ? "#D1541B" : "#2B7BB9"; hit += `<circle cx="${X}" cy="${Y}" r="${((wide ? 4.2 : 3.2) * big).toFixed(1)}" fill="${c}" stroke="#fff" stroke-width=".8"/>`;
         ticks += `<line x1="${X}" x2="${X}" y1="${C0 + CH}" y2="${C0 + CH + 4}" stroke="${c}"/>`; G.hits.push({ t, X: +X, Y: +Y });
         if (t === picked) hit += `<circle cx="${X}" cy="${Y}" r="${((wide ? 4.2 : 3.2) * big + 3).toFixed(1)}" fill="none" stroke="#10222E" stroke-width="1.6"/>`; });
+      /* a line down from the chosen test, through that day's rain and ground index */
+      const pi = picked ? between(S0, picked.d) : -1, px = pi >= a && pi < b ? x(pi).toFixed(1) : null;
+      if (px) o += `<line x1="${px}" x2="${px}" y1="${A0}" y2="${C0 + CH}" stroke="#10222E" stroke-width="1"/>`;
       o += `<g fill="#C5D2DB">${grey}</g>${hit}`;
       /* rain, by week */
       const wk = []; rain.forEach((v, i) => { wk[Math.floor(i / 7)] = (wk[Math.floor(i / 7)] || 0) + v; });
@@ -271,6 +274,7 @@
       o += `<rect x="${L}" y="${y1.toFixed(1)}" width="${pw}" height="${Math.max(2, y2 - y1).toFixed(1)}" fill="#8DB6D6" opacity=".4"/>`;
       let d = "", pen = false; const step = n > 900 ? 2 : 1; for (let i = Math.max(0, Math.floor(a)); i < Math.min(N, Math.ceil(b)); i += step) { if (grd[i] == null) { pen = false; continue; } d += (pen ? "L" : "M") + x(i).toFixed(1) + " " + yc(grd[i]).toFixed(1); pen = true; }
       o += `<path d="${d}" fill="none" stroke="#10222E" stroke-width="1.4" stroke-linejoin="round"/>` + T(L - 4, C0 + 8, "wet", { an: "end" }) + T(L - 4, C0 + CH, "dry", { an: "end" }) + ticks;
+      if (px && picked.g != null) o += `<circle cx="${px}" cy="${yc(picked.g).toFixed(1)}" r="3.4" fill="#10222E" stroke="#fff" stroke-width="1.2"/>`;
       const say = `Every test at the creek mouth since 2022, with rain and the ground index. ${st.n ? `The ${st.n} on days like ${st.name} are in colour: ${st.f} failed and ${st.n - st.f} passed.` : `None was on a day like ${st.name}.`} The other days are grey.`;
       if (sel) o += `<rect x="${Math.min(sel[0], sel[1]).toFixed(1)}" y="${A0}" width="${Math.abs(sel[1] - sel[0]).toFixed(1)}" height="${C0 + CH - A0}" fill="#17486F" opacity=".14"/>`;
       el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(say)}">${o}</svg>`;
