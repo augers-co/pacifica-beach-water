@@ -25,6 +25,8 @@ How the page is made
   * Each table is wrapped in a box that scrolls sideways when it is too wide.
   * Each figure becomes a link to the full-size image, with its alt text and the
     paper's own caption.
+  * Each source named in a note, or by author and year in the text, links to its
+    entry in the References (SOURCES, link_sources).
   * The header, navigation, disclaimers and head of the page are fixed text in
     this script (SHELL_TOP, SHELL_BOTTOM) and match the other pages.
 """
@@ -119,6 +121,78 @@ SHELL_BOTTOM = """
 </body>
 </html>
 """
+
+
+# Sources: the words a note or the text uses for a source, and how that source's
+# entry in the References begins. Each note must open with one of these, so a
+# new source has to be added here before the page will build.
+SOURCES = [
+    ("Arnold et al., 2017", "Arnold BF"),
+    ("California Code of Regulations, title 17, § 7958", "California Code of Regulations"),
+    ("Elahi et al., 2025", "Elahi A"),
+    ("Hanley and McNeil, 1982", "Hanley JA"),
+    ("Heal the Bay, 2020", "Heal the Bay. Daily beach"),
+    ("Heal the Bay, Beach Report Card", "Heal the Bay. Beach Report Card"),
+    ("Hersbach et al., 2020", "Hersbach H"),
+    ("Linda Mar Water Quality Coalition, San Pedro Creek Watershed Study", "Linda Mar Water Quality Coalition. San Pedro"),
+    ("Linda Mar Water Quality Coalition, PCR testing web page", "Linda Mar Water Quality Coalition. PCR"),
+    ("Lowry et al., 2025", "Lowry SA"),
+    ("NOAA Climate Prediction Center, 2026", "NOAA Climate Prediction Center"),
+    ("NOAA Integrated Ecosystem Assessment, 2026", "NOAA Integrated Ecosystem Assessment"),
+    ("NOAA National Ocean Service, 2026", "NOAA National Ocean Service"),
+    ("Searcy and Boehm, 2023", "Searcy RT, Boehm AB"),
+    ("Searcy et al., 2018", "Searcy RT, Taggart M"),
+    ("State Water Resources Control Board, 2018", "State Water Resources Control Board"),
+    ("Surfrider Foundation San Mateo County Chapter", "Surfrider Foundation San Mateo County Chapter"),
+    ("Thoe et al., 2015", "Thoe W"),
+    ("U.S. Environmental Protection Agency, 2012", "U.S. Environmental Protection Agency"),
+    ("Zippenfenig, 2023", "Zippenfenig P"),
+]
+
+
+def link_sources(html_body, notes):
+    """Link each named source to its entry in the References.
+
+    Every entry in the References gets an id. Each note's opening words become a
+    link to its entry, and so does an author-and-year mention in the text.
+    """
+    cut = html_body.index('<h2 id="references">')
+    text, refs = html_body[:cut], html_body[cut:]
+    ids = {}
+    for words, start in SOURCES:
+        rid = "ref-" + re.sub(r"[^a-z0-9]+", "-", words.lower()).strip("-")
+        if refs.count("<p>" + start) != 1:
+            sys.exit(f"References: expected one entry beginning '{start}'")
+        refs = refs.replace("<p>" + start, f'<p id="{rid}">' + start)
+        ids[words] = rid
+    if len(re.findall(r"<p>", refs)):
+        sys.exit("References: an entry has no source listed in SOURCES")
+    longest_first = sorted(ids, key=len, reverse=True)
+
+    def note(mm):
+        for words in longest_first:
+            if mm.group(2).startswith(words):
+                return f'{mm.group(1)}<a href="#{ids[words]}">{words}</a>{mm.group(2)[len(words):]}'
+        sys.exit("Notes: no source in SOURCES matches the note: " + mm.group(2)[:80])
+
+    notes, n_notes = re.subn(r'(<li id="fn-\d+">)(.*?)(?=</li>)', note, notes, flags=re.S)
+
+    # In the text: author-and-year mentions only, and never inside a link or heading.
+    dated = [w for w in longest_first if re.search(r", (19|20)\d\d$", w)]
+    out, inside, n_text = [], 0, 0
+    for part in re.split(r"(<[^>]+>)", text):
+        if part.startswith("<"):
+            if re.match(r"<(a|h[1-6])\b", part):
+                inside += 1
+            elif re.match(r"</(a|h[1-6])>", part):
+                inside -= 1
+        elif not inside:
+            for words in dated:
+                if words in part:
+                    n_text += part.count(words)
+                    part = part.replace(words, f'<a href="#{ids[words]}">{words}</a>')
+        out.append(part)
+    return "".join(out) + refs, notes, n_notes, n_text
 
 
 def md_to_html(pypandoc, text):
@@ -266,6 +340,9 @@ def build_page():
         items.append(f'<li id="fn-{n}">{inline_html(pypandoc, defs[key])} {backs}</li>')
     notes = intro_html + '\n<ol class="notes">\n' + "\n".join(items) + "\n</ol>"
 
+    # Sources named in the notes and the text link to the References.
+    html_body, notes, n_notes, n_text = link_sources(html_body, notes)
+
     # Header lines.
     h1 = md_to_html(pypandoc, "# " + h1_md)
     byline = f'<p class="byline">{inline_html(pypandoc, by_md)}</p>'
@@ -279,7 +356,8 @@ def build_page():
             + SHELL_BOTTOM)
     PAGE.write_text(page, encoding="utf-8")
     print(f"wrote {PAGE} ({len(page)} bytes), {len(order)} notes, {sum(uses.values())} uses, "
-          f"{len(figs)} figures, {tcount[0]} tables")
+          f"{len(figs)} figures, {tcount[0]} tables, "
+          f"{n_notes} notes and {n_text} mentions linked to the References")
 
     # The About page links to the paper by its title and draft line, typed by hand.
     about = (ROOT / "docs" / "about" / "index.html").read_text(encoding="utf-8")
@@ -290,7 +368,8 @@ def build_page():
     # The disclaimer must read the same on every page.
     foot = re.search(r"<footer.*?</footer>", SHELL_BOTTOM, re.S).group(0)
     for name in ("index.html", "data/index.html", "about/index.html"):
-        if foot not in (ROOT / "docs" / name).read_text(encoding="utf-8"):
+        there = (ROOT / "docs" / name).read_text(encoding="utf-8").replace('href="about/"', 'href="../about/"')
+        if foot not in there:
             print(f"NOTE: the disclaimer in docs/{name} differs from the one on the paper's page", file=sys.stderr)
 
 
