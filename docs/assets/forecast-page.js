@@ -118,7 +118,7 @@
     $("w-rain").innerHTML = "<strong>Rain:</strong> " + esc(r < NONE ? "none in the last three days, so no push either way."
       : R === "up" ? `${U.rain(r)} over the last three days. Tests fail more often after rain, so this raises the odds.` : `${U.rain(r)} over the last three days, too little to push either way.`);
     const state = g >= 40 && m ? `${w} since ${m}'s storms` : w === "medium" ? "neither wet nor dry" : w;
-    $("w-ground").innerHTML = "<strong>Ground:</strong> " + esc(state + (G === "none" ? ", so it makes little difference today." : `. Tests fail more often when the ground is dry, so this ${G === "down" ? "lowers" : "raises"} the odds.`));
+    $("w-ground").innerHTML = "<strong>Ground:</strong> " + esc(state + (G === "none" ? ", so it makes little difference today." : `. Tests at the creek mouth fail more often when the ground is dry, so this ${G === "down" ? "lowers" : "raises"} the odds.`));
   }
   function chart(year) {
     const box = $("chart"), N = year.rain_mm.length, T = between(year.from, now), day = i => add(year.from, i);
@@ -329,7 +329,7 @@
       st = { rb, gb, set: new Set(m), n: m.length, f, name }; picked = m.length ? m[m.length - 1] : null;
       FOLDS.like.btn.textContent = "Days like " + name;
       $("like-def").innerHTML = `<strong>Days like ${esc(name)}:</strong> ${esc(LM.like.rainWords(rb))}, and ${esc(LM.like.groundWords(gb))}.`;
-      $("like-n").textContent = `Since 2022, ${m.length === 1 ? "1 test was" : m.length ? num(m.length) + " tests were" : "no tests were"} taken on days with similar past rain and ground index levels.`;
+      $("like-n").textContent = `Since 2022, ${m.length === 1 ? "1 test at the creek mouth was" : m.length ? num(m.length) + " tests at the creek mouth were" : "no tests at the creek mouth were"} taken on days with similar past rain and ground index levels.`;
       $("like-f").innerHTML = m.length ? `<strong>${f} of ${m.length} failed.</strong>` : ""; $("like-f").hidden = !m.length;
       document.querySelectorAll("#like .like-day").forEach(e => { e.textContent = "a day like " + name; });
       $("like-link").href = "data/?like=" + d.date;
