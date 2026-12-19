@@ -46,6 +46,9 @@ svg text{font-family:var(--text)}
 .hero .level strong{font-weight:700;color:#fff}
 .hero .bar{height:8px;border-radius:8px;background:var(--hero-track)} .hero .bar>i{background:#fff}
 .hero .why{color:var(--hero-text)} .hero .safe{font-weight:600} .hero .issued{font-size:12px;color:var(--hero-text)}
+/* days further ahead are striped, and the stripes thin out with each day (forecast-page.js) */
+.bar.est>i{background:repeating-linear-gradient(115deg,var(--navy) 0 var(--on),var(--card) var(--on) 9px)}
+.bar.e1>i{--on:7px} .bar.e2>i{--on:6px} .bar.e3>i{--on:5px} .bar.e4>i{--on:4px}
 .day{display:grid;grid-template-columns:62px 1fr 72px;align-items:center;gap:12px;min-height:44px}
 .day+.day{border-top:1px solid var(--line)}
 .day .d{font-weight:600} .day .d span{color:var(--muted);font-weight:400}

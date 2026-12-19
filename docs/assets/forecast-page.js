@@ -50,13 +50,14 @@
     return days;
   }
 
-  /* ---- next 7 days ---- */
+  /* ---- next 5 days: today, then four days that lean more and more on the rain forecast ---- */
   function week(days) {
+    days = days.slice(0, 5);
     const wet = days.find(d => (d.weather && d.weather.rain_day0_mm || 0) >= NONE);
     const rain = !wet ? "No rain is forecast in these days." : wet.date === now ? "Rain is forecast today." : `Rain is forecast from ${fmt.weekday(wet.date)}.`;
-    $("days").innerHTML = days.map(d => { const x = fmt.wd(d.date).split(" ");
-      return `<div class="day" role="listitem"><span class="d">${x[0]} <span>${x[1]}</span></span>${bar(in10(d.level_key) / 10, tenths(d.level_key))}<span class="o" aria-hidden="true">${tenths(d.level_key)}</span></div>`; }).join("");
-    $("weeknote").textContent = rain + " Later days lean on the weather forecast, and how well that works has not been measured yet.";
+    $("days").innerHTML = days.map((d, i) => { const x = fmt.wd(d.date).split(" ");
+      return `<div class="day" role="listitem"><span class="d">${x[0]} <span>${x[1]}</span></span>${bar(in10(d.level_key) / 10, tenths(d.level_key) + (i ? ", depends on the rain forecast" : ""), i ? "est e" + Math.min(i, 4) : "")}<span class="o" aria-hidden="true">${tenths(d.level_key)}</span></div>`; }).join("");
+    $("weeknote").textContent = rain + " Striped days are further ahead, so they depend more on the rain forecast. How well that works has not been measured yet.";
   }
 
   /* ---- beach test results ---- */
