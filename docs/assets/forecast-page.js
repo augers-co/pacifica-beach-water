@@ -103,10 +103,8 @@
     const all = tr.tests.map(t => ({ ...t, who: "County" })).concat(surfrider)
       .filter(t => t.forecasts.lead0).sort((a, b) => b.date.localeCompare(a.date));
     if (!all.length) { $("score").textContent = "No test has come in since the forecast began."; return; }
-    const bad = t => t.compared_to_standard === "over", by = {};
-    all.forEach(t => { const k = t.forecasts.lead0.level_key; (by[k] = by[k] || []).push(t); });
-    $("score").innerHTML = Object.keys(by).sort((a, b) => in10(a) - in10(b)).map((k, i) =>
-      `${i ? "at" : "On days forecast at"} about ${tenths(k)}, <strong>${by[k].filter(bad).length}&nbsp;of&nbsp;${by[k].length}</strong>${i ? "" : by[k].length === 1 ? " test failed" : " tests failed"}`).join("; ") + ".";
+    const bad = t => t.compared_to_standard === "over";
+    $("score").hidden = true;
     $("cards").innerHTML = all.map(t => { const k = t.forecasts.lead0.level_key;
       return `<article><p class="when">${esc(fmt.short(t.date))}</p><div class="said"><p class="kicker">The forecast said</p><p><strong>About ${tenths(k)}</strong> tests fail</p>${bar(in10(k) / 10, tenths(k))}</div>` +
         `<div class="found"><p class="kicker">The test found</p><p><strong>${bad(t) ? "Failed" : "Passed"}</strong></p><p class="tiny">${num(t.result_mpn)} bacteria, limit 104 · ${t.who}</p></div></article>`; }).join("");
