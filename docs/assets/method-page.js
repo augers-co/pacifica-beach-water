@@ -16,3 +16,80 @@
   const later = () => { if (!raf) raf = requestAnimationFrame(mark); };
   addEventListener("scroll", later, { passive: true }); addEventListener("resize", later); mark();
 })();
+
+/* Notes: a card beside the number, with the note and its full reference.
+   Without this script the number still links to the note at the end of the paper. */
+(function () {
+  "use strict";
+  const body = document.querySelector(".body"); if (!body) return;
+  const hover = matchMedia("(hover:hover) and (pointer:fine)");
+  let card = null, owner = null, pinned = false, timer = 0;
+
+  function build(a) {
+    const li = document.getElementById(a.hash.slice(1)); if (!li) return null;
+    const n = a.textContent.trim(), c = document.createElement("span");
+    c.className = "notecard"; c.id = "notecard"; c.tabIndex = -1;
+    c.setAttribute("role", "group"); c.setAttribute("aria-label", "Note " + n);
+    const head = document.createElement("span"); head.className = "nc-head";
+    const title = document.createElement("span"); title.textContent = "Note " + n;
+    const x = document.createElement("button"); x.type = "button"; x.className = "nc-close";
+    x.setAttribute("aria-label", "Close note " + n); x.textContent = "\u00d7"; x.addEventListener("click", () => close(true));
+    head.append(title, x);
+    const note = document.createElement("span"); note.className = "nc-note"; note.innerHTML = li.innerHTML;
+    note.querySelectorAll("a.back").forEach(b => b.remove());
+    c.append(head, note);
+    const src = note.querySelector('a[href^="#ref-"]');
+    if (src) {
+      const ref = document.getElementById(src.hash.slice(1));
+      if (ref) { const r = document.createElement("span"); r.className = "nc-ref"; r.innerHTML = ref.innerHTML; c.append(r); }
+      src.replaceWith(document.createTextNode(src.textContent));
+    }
+    const more = document.createElement("a"); more.className = "nc-more"; more.href = a.hash;
+    more.textContent = "Show in the list of notes"; more.addEventListener("click", () => close(false)); c.append(more);
+    return c;
+  }
+  function place(a) {
+    const b = body.getBoundingClientRect(), r = a.getBoundingClientRect();
+    const w = Math.min(380, b.width); card.style.width = w + "px";
+    card.style.left = Math.max(0, Math.min(r.left - b.left - 24, b.width - w)) + "px";
+    card.style.top = (r.bottom - b.top + 8) + "px";
+    const h = card.offsetHeight;                        // open upwards when there is no room below (72: the phone's tab bar)
+    if (r.bottom + 8 + h > innerHeight - 72 && r.top - 8 - h > 0) card.style.top = (r.top - b.top - 8 - h) + "px";
+  }
+  function open(a, pin) {
+    clearTimeout(timer);
+    if (owner === a) { pinned = pinned || pin; if (pin) card.focus({ preventScroll: true }); return; }
+    close(false);
+    card = build(a); if (!card) return;
+    owner = a; pinned = pin; body.append(card); place(a);
+    a.setAttribute("aria-expanded", "true"); a.setAttribute("aria-controls", "notecard");
+    card.addEventListener("mouseenter", () => clearTimeout(timer));
+    card.addEventListener("mouseleave", leave);
+    if (pin) card.focus({ preventScroll: true });
+  }
+  function close(refocus) {
+    clearTimeout(timer); if (!card) return;
+    const had = card.contains(document.activeElement);
+    card.remove(); owner.removeAttribute("aria-expanded"); owner.removeAttribute("aria-controls");
+    if (refocus || had) owner.focus({ preventScroll: true });
+    card = owner = null; pinned = false;
+  }
+  function leave() { if (!pinned) { clearTimeout(timer); timer = setTimeout(() => close(false), 250); } }
+
+  body.addEventListener("click", e => {
+    const a = e.target.closest("a.fnref");
+    if (a) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault(); if (owner === a && pinned) close(true); else open(a, true); return;
+    }
+    if (card && !card.contains(e.target)) close(false);
+  });
+  body.addEventListener("mouseover", e => {
+    const a = e.target.closest("a.fnref"); if (!a || !hover.matches) return;
+    clearTimeout(timer); if (owner !== a) timer = setTimeout(() => open(a, false), 150);
+  });
+  body.addEventListener("mouseout", e => { if (e.target.closest("a.fnref")) leave(); });
+  document.addEventListener("click", e => { if (card && !body.contains(e.target)) close(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && card) close(true); });
+  addEventListener("resize", () => close(false));
+})();

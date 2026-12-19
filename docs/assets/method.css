@@ -105,3 +105,15 @@ a.back{position:relative; display:inline-block; min-width:28px; text-align:cente
   ol.notes li{break-inside:avoid; margin-bottom:3pt;}
   a.back{display:none;}
 }
+
+/* Notes: the card that opens beside a note number (method-page.js) */
+.body{position:relative;}
+.notecard{position:absolute; z-index:5; display:block; box-sizing:border-box; background:var(--card); border:1px solid var(--line); border-radius:10px; box-shadow:0 8px 28px rgba(16,34,46,.18); padding:10px 14px 12px; font-family:var(--text); font-size:14px; font-weight:400; font-style:normal; line-height:1.45; color:var(--ink); text-align:left; white-space:normal; overflow-wrap:anywhere;}
+.notecard:focus{outline:none;} .notecard:focus-visible{outline:2px solid var(--navy); outline-offset:2px;}
+.nc-head{display:flex; align-items:center; justify-content:space-between; font-family:var(--fhead); font-size:12px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--muted);}
+.nc-close{appearance:none; border:0; background:none; color:var(--muted); font-size:22px; line-height:1; width:36px; height:36px; margin:-6px -10px -4px 0; border-radius:8px; cursor:pointer;}
+.nc-close:hover{color:var(--ink); background:var(--tint);}
+.nc-note{display:block; font-weight:600;}
+.nc-ref{display:block; margin-top:6px; color:var(--muted);}
+.nc-more{display:inline-block; margin-top:8px; font-size:13px;}
+@media print{.notecard{display:none !important;}}
