@@ -83,6 +83,7 @@
   function leave() { if (!pinned) { clearTimeout(timer); timer = setTimeout(() => close(false), 250); } }
 
   body.addEventListener("click", e => {
+    if (e.target.closest(".notecard")) return;          // a link inside the card is an ordinary link
     const a = e.target.closest(SEL);
     if (a && !(card && card.contains(a))) {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
