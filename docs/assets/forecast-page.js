@@ -33,7 +33,7 @@
     }
     const d = days[0], late = f.issue_date !== now;
     el.innerHTML = head +
-      `<p class="level"><strong>About ${tenths(d.level_key)}</strong> tests fail on days like today</p>${bar(in10(d.level_key) / 10, tenths(d.level_key))}` +
+      `<p class="level"><strong>About ${tenths(d.level_key)}</strong> tests fail on <a class="tolike" href="#like">days like today</a></p>${bar(in10(d.level_key) / 10, tenths(d.level_key))}` +
       `<p class="last" id="lastpass" hidden></p>` +
       (d.beyond_experience ? `<p class="why">${/ground/i.test(d.beyond_reason || "") && !/rain over/i.test(d.beyond_reason || "") ? "Ground this wet" : "This much rain"} is beyond what the forecast was built on, so treat this level as a rough guide.</p>` : "") +
       `<p class="safe">Tests fail when bacteria counts are over the state limit. This forecast cannot predict accurately enough to ensure contact is safe.</p>` +
@@ -197,6 +197,10 @@
       FOLDS[sec.id] = { btn, body }; setFold(sec.id, sec.id in saved ? !!saved[sec.id] : !CLOSED[sec.id]);
       btn.addEventListener("click", () => setFold(sec.id, btn.getAttribute("aria-expanded") !== "true", true)); });
   }
+
+  /* "days like today" in the blue box goes to that block, and opens it if it is folded */
+  document.addEventListener("click", e => { if (!e.target.closest || !e.target.closest("a.tolike")) return;
+    if ($("like").hidden) { e.preventDefault(); return; } if (FOLDS.like) setFold("like", true, true); });
 
   /* ---- the tests at the creek mouth since 2022, each with the rain band and ground band of its day ---- */
   function creekMouthTests(rec, cw, lr, year) {
