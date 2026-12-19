@@ -271,8 +271,12 @@
       /* ground index, with the band that counts as "like" shaded */
       const [g0, g1] = LM.like.groundRange(st.gb), y1 = yc(Math.min(g1, gTop)), y2 = yc(Math.max(g0, 1));
       o += T(L, C0 - 6, "Ground index" + note("shaded: " + LM.like.groundShort(st.gb)), { s: ts, w: 600, c: "#10222E" });
-      o += `<rect x="${L}" y="${y1.toFixed(1)}" width="${pw}" height="${Math.max(2, y2 - y1).toFixed(1)}" fill="#8DB6D6" opacity=".4"/>`;
-      let d = "", pen = false; const step = n > 900 ? 2 : 1; for (let i = Math.max(0, Math.floor(a)); i < Math.min(N, Math.ceil(b)); i += step) { if (grd[i] == null) { pen = false; continue; } d += (pen ? "L" : "M") + x(i).toFixed(1) + " " + yc(grd[i]).toFixed(1); pen = true; }
+      /* blue under the line, as on the Data page; the band is grey */
+      let d = "", area = "", pen = false, last = 0; const step = n > 900 ? 2 : 1, floor = (C0 + CH).toFixed(1), shut = () => { if (pen) area += `L${last} ${floor}Z`; };
+      for (let i = Math.max(0, Math.floor(a)); i < Math.min(N, Math.ceil(b)); i += step) { if (grd[i] == null) { shut(); pen = false; continue; } const X = x(i).toFixed(1), Y = yc(grd[i]).toFixed(1);
+        d += (pen ? "L" : "M") + X + " " + Y; area += pen ? `L${X} ${Y}` : `M${X} ${floor}L${X} ${Y}`; pen = true; last = X; }
+      shut();
+      o += `<path d="${area}" fill="#8DB6D6" opacity=".38"/><rect x="${L}" y="${y1.toFixed(1)}" width="${pw}" height="${Math.max(2, y2 - y1).toFixed(1)}" fill="#10222E" opacity=".13"/>`;
       o += `<path d="${d}" fill="none" stroke="#10222E" stroke-width="1.4" stroke-linejoin="round"/>` + T(L - 4, C0 + 8, "wet", { an: "end" }) + T(L - 4, C0 + CH, "dry", { an: "end" }) + ticks;
       if (px && picked.g != null) o += `<circle cx="${px}" cy="${yc(picked.g).toFixed(1)}" r="3.4" fill="#10222E" stroke="#fff" stroke-width="1.2"/>`;
       const say = `Every test at the creek mouth since 2022, with rain and the ground index. ${st.n ? `The ${st.n} on days like ${st.name} are in colour: ${st.f} failed and ${st.n - st.f} passed.` : `None was on a day like ${st.name}.`} The other days are grey.`;
