@@ -60,9 +60,7 @@
       .map(([s, place, who, url, extra]) => { const r = get(s); return r && { ...r, place, who, url, extra }; })
       .filter(Boolean).sort((a, b) => b.date.localeCompare(a.date));
     const over = r => r.compared_to_standard === "over";
-    const line = r => { const mean = r.mean_30d != null && r.mean_30d_limit != null;
-      if (over(r)) return "over the limit" + (mean && r.mean_30d > r.mean_30d_limit ? `, and its 30-day average is ${num(r.mean_30d)}, over the limit of ${r.mean_30d_limit}` : "");
-      return mean ? `its 30-day average is ${num(r.mean_30d)}, and the limit for that is ${r.mean_30d_limit}` : "under the limit for one sample"; };
+    const line = r => over(r) ? "over the limit" : "under the limit";     // the latest sample only; the county's 30-day average is not shown here
     $("reslist").innerHTML = rows.map(r => `<div class="res" data-place="${r.place === "Pump station" ? "pump" : "mouth"}" data-tone="${over(r) ? "f" + (r.result_mpn > 1000 ? 3 : r.result_mpn > 312 ? 2 : 1) : "pass"}"><div class="r1"><strong>${r.place}</strong><span><span class="fig">${num(r.result_mpn)}</span> ${over(r) ? failedTag(r.result_mpn) : "<strong>Passed</strong>"}</span></div>` +
       `<p class="small">${out(r.url, r.who)}${r.extra} · ${esc(fmt.long(r.date))} · ${esc(LM.ago(r.date, now))}</p><p class="small">${esc(line(r))}</p></div>`).join("");
 
