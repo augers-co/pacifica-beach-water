@@ -189,7 +189,7 @@
   }
 
   /* ---- boxes that open and close. The browser remembers which; "How to read it" starts closed ---- */
-  const FOLDS = {}, CLOSED = { read: true };
+  const FOLDS = {}, CLOSED = { read: true, why: true };
   let saved = {}; try { saved = JSON.parse(localStorage.getItem("lm-folds") || "{}") || {}; } catch (e) { /* private window */ }
   function setFold(id, open, keep) {
     const f = FOLDS[id]; if (!f) return; f.btn.setAttribute("aria-expanded", String(open)); f.body.hidden = !open;

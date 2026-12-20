@@ -235,3 +235,8 @@ button.day{appearance:none;-webkit-appearance:none;border:0;background:none;font
 .chart .vline{position:absolute;z-index:4;width:1.5px;background:#10222E;pointer-events:none}
 
 .likechart{position:relative} .grab{display:none;position:absolute;inset:0;z-index:3;touch-action:pan-y} @media (pointer:coarse){.grab{display:block}}
+
+/* today's place in the row of days is a grey ring, so it is not read as a day with a test */
+.strip .dots .now i{border-color:var(--none)}
+/* days like today on a phone: the key on one line where the screen is wide enough for it, and the two notes small and pale */
+@media (max-width:959px){#like .key{gap:4px 10px} #like .key>span{white-space:nowrap} #like-hint,#like-foot{font-size:12px;color:#8C9EA9}}
