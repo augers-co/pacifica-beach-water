@@ -44,8 +44,15 @@
       extra: () => wide() && S.a <= idx("2026-07-01") && S.b >= idx("2026-10-31") && S.b - S.a < 800 ? " The run of failures from July to October came with almost no rain." : "" },
     like: { name: () => "Days like " + (LIKE ? LIKE.name : "today"), on: ["lm5", "surf", "rain", "ground"], range: () => [idx(LM.like.SINCE), N], map: "ocean",
       text: () => LIKE ? `Days like ${LIKE.name}: ${LM.like.rainWords(LIKE.sp)}, and ${LM.like.groundWords(LIKE.sp)}. Since 2022, ${LIKE.n === 1 ? "1 test was" : LIKE.n ? num(LIKE.n) + " tests were" : "no tests were"} taken on days like that${LIKE.n >= LM.like.MIN ? `, and ${num(LIKE.f)} failed` : LIKE.n ? ", which is too few to give a count" : ""}. Those tests are in colour, and the rest are grey.` : "" },
-    dry: { name: "Failures without rain", on: ["lm5", "surf", "rain", "dry"], range: ONE_YEAR, btn: "1y", map: "ocean",
-      text: "Most failed tests came without rain. Since 2022, about 7 in 10 had no rain to speak of in the three days before. A ring marks a test taken more than 30 days after any rain to speak of." },
+    /* the forecast's two patterns, one view each: the tests the pattern is about are in colour and the rest are grey */
+    rain: { name: "After rain", on: ["lm5", "surf", "rain"], range: ONE_YEAR, btn: "1y", map: "ocean", pick: i => r3at(i) >= 1, other: "no rain",
+      groups: [[() => "after " + amt(40) + " or more", p => p.r >= 40], [() => "after less rain than that", p => p.r >= 1 && p.r < 40], [() => "with no rain to speak of", p => p.r < 1]],
+      text: () => { const big = since22(p => p.r >= 40), none = since22(p => p.r < 1);
+        return `At the creek mouth, tests fail most often after rain. Since 2022, ${big.f === big.n ? "all " + num(big.n) : num(big.f) + " of " + num(big.n)} tests taken after ${amt(40)} or more of rain in three days failed. With no rain to speak of, about ${Math.round(none.f / none.n * 10)} in 10 did. Tests taken after rain are in colour, and the rest are grey.`; } },
+    dry: { name: "Dry ground, no rain", on: ["lm5", "surf", "rain", "ground"], range: ONE_YEAR, btn: "1y", map: "ocean", pick: i => r3at(i) < 1, other: "after rain",
+      groups: [[() => "ground index under 15", p => p.r < 1 && p.g < 15], [() => "ground index 15 to 100", p => p.r < 1 && p.g >= 15 && p.g < 100], [() => "ground index 100 or more", p => p.r < 1 && p.g >= 100]],
+      text: () => { const all = since22(() => true), none = since22(p => p.r < 1), dry = since22(p => p.r < 1 && p.g < 6), wet = since22(p => p.r < 1 && p.g >= 100), pc = t => Math.round(t.f / t.n * 100);
+        return `At the creek mouth, most failed tests come without rain: about ${Math.round(none.f / all.f * 10)} in 10 since 2022 had no rain to speak of in the three days before. With no rain, tests fail more often when the ground is dry: ${pc(dry)}% on the driest ground (a ground index under 6), against ${pc(wet)}% on the wettest (100 or more). Tests with no rain are in colour, and the rest are grey.`; } },
     creek: { name: "Along the creek", on: ["LMMS", "ADMS", "PRLT", "SPCM", "rain"], range: () => [idx("2024-07-01"), N], map: "creek",
       text: "The Linda Mar Water Quality Coalition tests four places along the creek on the same morning. In dry weather, counts rise along one stretch, between Sanchez Adobe and Peralta Bridge." },
     pump: { name: "Creek mouth and pump station", on: ["lm5", "lm7", "rain"], range: () => [idx("2026-04-01"), N], map: "ocean",
@@ -55,6 +62,11 @@
     eras: { name: "Three eras", on: ["lm5", "trend"], range: () => [0, N], btn: "all", map: "ocean",
       text: "The beach changed. Of the county's tests at the creek mouth, 9% failed from 2000 to 2013, 35% from 2014 to 2021, and 62% since 2022. The forecast is built only from tests since 2022." }
   };
+  /* rain over three days to a day; the creek-mouth ocean tests since 2022 that pass a check; an amount of rain in words */
+  const r3at = i => (W.rain[i] || 0) + (W.rain[i - 1] || 0) + (W.rain[i - 2] || 0);
+  const tests22 = (a, b) => { const i0 = idx(LM.like.SINCE), o = []; ["lm5", "surf"].forEach(s => pts(s, "ent").forEach(p => { if (p.i >= Math.max(i0, a == null ? 0 : a) && (b == null || p.i <= b) && W.ground[p.i] != null) o.push({ i: p.i, v: p.v, r: r3at(p.i), g: W.ground[p.i], s }); })); return o; };
+  const since22 = ok => tests22().filter(ok).reduce((t, p) => ({ n: t.n + 1, f: t.f + (p.v > 104 ? 1 : 0) }), { n: 0, f: 0 });
+  const amt = mm => LM.U.metric ? mm + " mm" : +(mm / 25.4).toFixed(mm < 2.5 ? 2 : 1) + " inches";
   const ERAS = [["2000-01-01", "2000 to 2013", "9% failed"], ["2014-01-01", "2014 to 2021", "35% failed"], ["2022-01-01", "since 2022", "62% failed"]];
 
   const S = { view: "uses", an: "ent", on: new Set(VIEWS.uses.on), a: 0, b: N, cur: N - 1, map: "ocean", who: "all", open: new Set(GROUPS.filter(g => g[2]).map(g => g[0])) };
@@ -149,8 +161,8 @@
       if (S.on.has("warm")) q += bands(i0, i1, i => W.water[i] != null && W.water[i] >= 14.5 && W.flow[i] <= 5 ? Math.min((W.water[i] - 14.5) / 6 * .4 + .12, .45) : 0, "#E3C77A", top, h);
       q += `<rect x="${L}" y="${top}" width="${pw}" height="${(yl - top).toFixed(1)}" fill="${FAIL}" opacity=".05"/>` + H(yl, INK, ` stroke-width="${big ? 1.5 : 1.2}" stroke-dasharray="5 4"`);
       let count = 0; ks.forEach(k => pts(k, an).forEach(p => { if (p.i >= i0 && p.i <= i1) count++; }));
-      const r = count > 700 ? (big ? 2.2 : 1.5) : count > 250 ? (big ? 3 : 2) : big ? 4 : 3, path = { p: "", f: "" }, likeOn = S.view === "like" && LIKE && id === "ocean" && an === "ent"; let rings = "", grey = "";
-      ks.forEach(k => pts(k, an).forEach(p => { if (p.i < i0 || p.i > i1) return; const X = x(p.i), P = Y(p.v), f = failed(k, an, p.v); if (likeOn && !LIKE.days.has(p.i)) grey += mark(SER[k].sh, X, P, Math.max(1.4, r * .7)); else path[f ? "f" : "p"] += mark(SER[k].sh, X, P, likeOn ? r + .8 : r); G.dots.push({ i: p.i, X, P, r });
+      const r = count > 700 ? (big ? 2.2 : 1.5) : count > 250 ? (big ? 3 : 2) : big ? 4 : 3, path = { p: "", f: "" }, likeOn = S.view === "like" && LIKE && id === "ocean" && an === "ent", sel = likeOn ? i => LIKE.days.has(i) : id === "ocean" && an === "ent" && VIEWS[S.view].pick ? i => i >= idx(LM.like.SINCE) && VIEWS[S.view].pick(i) : null; let rings = "", grey = "";
+      ks.forEach(k => pts(k, an).forEach(p => { if (p.i < i0 || p.i > i1) return; const X = x(p.i), P = Y(p.v), f = failed(k, an, p.v); if (sel && !sel(p.i)) grey += mark(SER[k].sh, X, P, Math.max(1.4, r * .7)); else path[f ? "f" : "p"] += mark(SER[k].sh, X, P, likeOn ? r + .8 : r); G.dots.push({ i: p.i, X, P, r });
         if (S.on.has("dry") && DRY[p.i] > 30) rings += `<circle cx="${X.toFixed(1)}" cy="${P.toFixed(1)}" r="${r + 2.6}" fill="none" stroke="${INK}" stroke-width="1.2"/>`;
         if (S.on.has("spillwin") && NEARSPILL.has(p.i)) rings += `<circle cx="${X.toFixed(1)}" cy="${P.toFixed(1)}" r="${r + 4.6}" fill="none" stroke="${INK}" stroke-width="1.4" stroke-dasharray="3 2.4"/>`; }));
       const op = count > 700 ? ' opacity=".7"' : "";
@@ -216,7 +228,7 @@
     const lp = document.querySelector('#views [data-view="like"]'); if (lp) lp.textContent = LIKE ? LIKE.pill : "Days like today";
     const k = new Set(ks.map(s => SER[s].sh)), ic = (g, t, t2) => `<span><svg width="14" height="14" aria-hidden="true">${g}</svg><span class="wide-in">${t}</span><span class="phone-in">${t2 || t}</span></span>`;
     const ring = dash => `<circle cx="7" cy="7" r="5.5" fill="none" stroke="${INK}" stroke-width="1.4"${dash ? ' stroke-dasharray="3 2.4"' : ""}/>`, dotc = c => `<circle cx="7" cy="7" r="5" fill="${c}"/>`;
-    $("legend").innerHTML = (k.has("c") ? ic(SVG.c, "San Mateo County test", "County") : "") + (k.has("t") ? ic(SVG.t, "Surfrider test", "Surfrider") : "") + (k.has("d") ? ic(SVG.d, "Coalition test", "Coalition") : "") + (ks.length ? ic(dotc(PASS), "passed") + ic(dotc(FAIL), "failed") : "") + (S.view === "like" && LIKE ? ic(dotc("#C5D2DB"), "other days") : "") +
+    $("legend").innerHTML = (k.has("c") ? ic(SVG.c, "San Mateo County test", "County") : "") + (k.has("t") ? ic(SVG.t, "Surfrider test", "Surfrider") : "") + (k.has("d") ? ic(SVG.d, "Coalition test", "Coalition") : "") + (ks.length ? ic(dotc(PASS), "passed") + ic(dotc(FAIL), "failed") : "") + (S.view === "like" && LIKE ? ic(dotc("#C5D2DB"), "other days") : VIEWS[S.view].other && ks.some(s => s === "lm5" || s === "surf") ? ic(dotc("#C5D2DB"), VIEWS[S.view].other + (S.a < idx(LM.like.SINCE) ? ", or before 2022" : "")) : "") +
       (S.on.has("dry") ? ic(ring(), "more than 30 days after rain", "30 days dry") : "") + (S.on.has("spillwin") ? ic(ring(1), "within a week of a spill", "near a spill") : "") + (S.on.has("shadow") ? ic('<rect width="14" height="14" fill="#8DB6D6" opacity=".5"/>', "days after a storm") : "") + (S.on.has("warm") ? ic('<rect width="14" height="14" fill="#E3C77A" opacity=".5"/>', "warm water, no rain") : "") +
       (S.on.has("trend") ? ic(`<path d="M1 10 L5 5 L9 8 L13 3" fill="none" stroke="${INK}" stroke-width="2"/>`, `average of ${S.b - S.a > 1500 ? 51 : 9} tests`) : "") +
       `<span class="wide-in">${fmt.dmy(day(a))} to ${fmt.dmy(day(b))} · drag to zoom, point at a day to read it</span>`;
@@ -233,6 +245,10 @@
       ["lm5", "surf"].filter(s => S.on.has(s)).forEach(s => pts(s, "ent").forEach(p => { if (p.i >= a && p.i <= b && LIKE.days.has(p.i)) { t.n++; if (p.v > 104) t.f++; } }));
       $("stats").innerHTML = cell(num(t.n), "tests in view on days like " + esc(LIKE.name), "s1") + cell(t.n ? `${num(t.f)} of ${num(t.n)}` : "0", t.n ? `failed (${pct(t)}%)` : "failed", "s2");
       said = `${num(t.n)} tests in view were on days like ${LIKE.name}; ${num(t.f)} failed.`; }
+    else if (VIEWS[S.view].groups && ks.some(s => s === "lm5" || s === "surf")) { const T = tests22(a, b).filter(p => S.on.has(p.s));
+      const gs = VIEWS[S.view].groups.map(([lab, ok]) => { const m = T.filter(ok); return { lab: lab(), n: m.length, f: m.filter(p => p.v > 104).length }; });
+      $("stats").innerHTML = gs.map(g => cell(g.n ? `${num(g.f)} of ${num(g.n)}` : "none", g.n ? `${esc(g.lab)}: failed (${pct(g)}%)` : esc(g.lab) + ": no tests in view")).join("");
+      said = "Of the tests in view since 2022: " + gs.map(g => g.n ? `${g.lab}, ${num(g.f)} of ${num(g.n)} failed` : `${g.lab}, none`).join("; ") + "."; }
     else { const t = sum();
       $("stats").innerHTML = cell(num(t.n), kind + " in view", "s1") + cell(t.n ? `${num(t.f)} of ${num(t.n)}` : "0", t.n ? `<span class="phone-in">tests in view </span>failed (${pct(t)}%)` : "failed", "s2") + (cnt.length > 1 ? cnt.map(one).join("") : "");
       said = `${num(t.n)} ${kind} are in view; ${num(t.f)} failed.`; }
