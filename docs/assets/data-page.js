@@ -333,7 +333,10 @@
     const c = $("chart"), px = e => e.clientX - c.getBoundingClientRect().left, py = e => e.clientY - c.getBoundingClientRect().top, at = X => S.a + (X - G.L) / G.s;
     const near = X => { let best = null, d = wide() ? 7 : 9; G.dots.forEach(q => { const k = Math.abs(q.X - X); if (k < d) { d = k; best = q.i; } }); return best == null ? Math.floor(at(X)) : best; };
     const ptr = new Map(); let mode = null, x0 = 0, from = null, pinch = null;
-    c.addEventListener("pointerdown", e => { if (!G || (e.pointerType === "mouse" && e.button)) return; ptr.set(e.pointerId, px(e)); x0 = px(e); from = { a: S.a, b: S.b };
+    /* on a phone a sheet over the chart takes the touches, so a finger is still reported as lifted after the mark under it has been redrawn */
+    c.insertAdjacentHTML("beforeend", '<div class="grab"></div>');
+    c.addEventListener("pointerdown", e => { if (!G || (e.pointerType === "mouse" && e.button)) return; if (e.pointerType !== "mouse" && e.isPrimary) { ptr.clear(); mode = pinch = null; }
+      ptr.set(e.pointerId, px(e)); x0 = px(e); from = { a: S.a, b: S.b };
       if (ptr.size === 2) { const v = [...ptr.values()]; mode = "pinch"; pinch = { d: Math.max(24, Math.abs(v[0] - v[1])), c: at((v[0] + v[1]) / 2), a: S.a, b: S.b }; return; }
       if (e.pointerType === "mouse") { mode = py(e) > G.bottom ? "pan" : "select"; c.setPointerCapture(e.pointerId); } else { mode = "line"; setCur(near(px(e))); } });
     c.addEventListener("pointermove", e => { if (!G) return; const X = px(e); if (!ptr.has(e.pointerId)) { if (e.pointerType === "mouse" && X >= G.L && X <= G.w - G.R) setCur(near(X)); return; } ptr.set(e.pointerId, X);
@@ -341,7 +344,7 @@
       else if (mode === "line") setCur(near(X)); else if (mode === "pan") range(from.a - (X - x0) / G.s, from.b - (X - x0) / G.s);
       else if (mode === "select") { const s = $("sel"), p = Math.max(G.L, Math.min(X, x0)), q = Math.min(G.w - G.R, Math.max(X, x0)); s.setAttribute("x", p); s.setAttribute("width", Math.max(0, q - p)); } });
     const up = e => { if (!ptr.delete(e.pointerId)) return; const X = px(e); if (mode === "select") { $("sel").setAttribute("width", 0); if (e.type === "pointerup" && Math.abs(X - x0) > 8) range(at(Math.min(X, x0)), at(Math.max(X, x0))); else setCur(near(X)); } mode = ptr.size ? "line" : null; };
-    c.addEventListener("pointerup", up); c.addEventListener("pointercancel", up);
+    c.addEventListener("pointerup", up); c.addEventListener("pointercancel", up); window.addEventListener("pointerup", up); window.addEventListener("pointercancel", up);
     c.addEventListener("dblclick", e => zoom(2, at(px(e))));
     c.addEventListener("wheel", e => { if (!G) return; if (e.ctrlKey || e.metaKey) { e.preventDefault(); zoom(Math.exp(Math.max(-60, Math.min(60, e.deltaY)) * .01), at(px(e))); } else if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); range(S.a + e.deltaX / G.s, S.b + e.deltaX / G.s); } }, { passive: false });
     c.addEventListener("touchmove", e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });

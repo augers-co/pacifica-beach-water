@@ -169,15 +169,19 @@
     const press = k => document.querySelectorAll("#spans .btn").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.span === k)));
     const go = (p, q) => { p = Math.max(0, Math.round(p)); q = Math.min(N - 1, Math.round(q)); if (q - p < 6) { const m = (p + q) / 2; p = Math.max(0, Math.round(m - 3)); q = Math.min(N - 1, p + 6); } a = p; b = q; press(""); hide(); draw(); };
     const X = e => e.clientX - box.getBoundingClientRect().left, ptrs = new Map(); let pinch = null, pinched = false;
+    /* On a phone a sheet lies over the chart and takes the touches. The drawing under it is replaced as it moves, and a finger resting on a mark that has been
+       replaced would never be reported as lifted: the chart would go on counting it, take the next single finger for a pinch, and then stop zooming. */
+    box.insertAdjacentHTML("beforeend", '<div class="grab"></div>');
     /* on a phone one finger reads a day and leaves the page free to scroll; two fingers zoom and move the chart. A mouse drags across a stretch to zoom in on it */
-    box.addEventListener("pointerdown", e => { if (e.pointerType === "mouse" && e.button) return; ptrs.set(e.pointerId, X(e)); hide();
+    box.addEventListener("pointerdown", e => { if (e.pointerType === "mouse" && e.button) return; if (e.pointerType !== "mouse" && e.isPrimary) { ptrs.clear(); pinch = sel = null; }          // a first finger: none can be left from before
+      ptrs.set(e.pointerId, X(e)); hide();
       if (ptrs.size === 1) { pinched = false; if (e.pointerType === "mouse") sel = [X(e), X(e)]; else read(Math.max(0, Math.min(W, X(e)))); } else if (ptrs.size === 2) { sel = null; pinched = true; const v = [...ptrs.values()]; pinch = { d: Math.max(20, Math.abs(v[0] - v[1])), c: a + (v[0] + v[1]) / 2 / W * (b - a + 1), a, b }; } });
     box.addEventListener("pointermove", e => { if (!ptrs.has(e.pointerId)) { if (e.pointerType === "mouse") read(X(e)); return; }
       ptrs.set(e.pointerId, X(e)); if (pinch && ptrs.size === 2) { const v = [...ptrs.values()], k = pinch.d / Math.max(20, Math.abs(v[0] - v[1])), n = (pinch.b - pinch.a) * k, f = (v[0] + v[1]) / 2 / W; go(pinch.c - f * n, pinch.c + (1 - f) * n); }
       else if (sel) { if (!box.hasPointerCapture(e.pointerId)) box.setPointerCapture(e.pointerId); sel[1] = Math.max(0, Math.min(W, X(e))); draw(); }
       else if (e.pointerType !== "mouse" && !pinched) read(Math.max(0, Math.min(W, X(e)))); });
     const up = e => { if (!ptrs.delete(e.pointerId)) return; if (sel && e.type === "pointerup") { const [p, q] = [Math.min(...sel), Math.max(...sel)], i = at(p), j = at(q); sel = null; if (q - p > 12) go(i, j); else { draw(); read(X(e)); } } else { sel = null; draw(); if (e.type === "pointerup" && e.pointerType !== "mouse" && !pinched) read(Math.max(0, Math.min(W, X(e)))); } if (ptrs.size < 2) pinch = null; };
-    box.addEventListener("pointerup", up); box.addEventListener("pointercancel", up);
+    box.addEventListener("pointerup", up); box.addEventListener("pointercancel", up); window.addEventListener("pointerup", up); window.addEventListener("pointercancel", up);
     box.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") hide(); });          // a finger's reading stays after it lifts
     box.addEventListener("touchmove", e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
     $("spans").addEventListener("click", e => { const k = e.target.dataset.span; if (!k) return; [a, b] = SPAN[k]; a = Math.max(0, a); press(k); hide(); draw(); });
@@ -288,7 +292,8 @@
       if (px && picked.g != null) o += `<circle cx="${px}" cy="${yc(picked.g).toFixed(1)}" r="3.4" fill="#10222E" stroke="#fff" stroke-width="1.2"/>`;
       const say = `Every test at the creek mouth since 2022, with rain and the ground index. ${st.n ? `The ${st.n} on days like ${st.name} are in colour: ${st.f} failed and ${st.n - st.f} passed.` : `None was on a day like ${st.name}.`} The other days are grey.`;
       if (sel) o += `<rect x="${Math.min(sel[0], sel[1]).toFixed(1)}" y="${A0}" width="${Math.abs(sel[1] - sel[0]).toFixed(1)}" height="${C0 + CH - A0}" fill="#17486F" opacity=".14"/>`;
-      el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(say)}">${o}</svg>`;
+      const was = el.querySelector("svg"); if (was) was.remove();
+      el.insertAdjacentHTML("afterbegin", `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(say)}">${o}</svg>`);
       $("like-all").hidden = n >= N;
     }
     /* the details of one highlighted test, as on the Data page: the newest to begin with, then whichever is pointed at or tapped */
@@ -305,7 +310,9 @@
       if (picked && !inView(picked)) { const m = data.tests.filter(t => st.set.has(t) && inView(t)); if (m.length) picked = m[m.length - 1]; read(); }
       draw(); }
     const X = e => e.clientX - el.getBoundingClientRect().left, Y = e => (e.clientY - el.getBoundingClientRect().top) * (el.querySelector("svg").viewBox.baseVal.height / el.querySelector("svg").clientHeight), ptrs = new Map(); let pinch = null, pan = null, x0 = 0;
-    el.addEventListener("pointerdown", e => { if (!G || (e.pointerType === "mouse" && e.button)) return; ptrs.set(e.pointerId, X(e)); x0 = X(e);
+    el.insertAdjacentHTML("beforeend", '<div class="grab"></div>');          // takes the touches on a phone: see the chart below
+    el.addEventListener("pointerdown", e => { if (!G || (e.pointerType === "mouse" && e.button)) return; if (e.pointerType !== "mouse" && e.isPrimary) { ptrs.clear(); pinch = pan = sel = null; }
+      ptrs.set(e.pointerId, X(e)); x0 = X(e);
       if (ptrs.size === 2) { sel = pan = null; const v = [...ptrs.values()]; pinch = { d: Math.max(20, Math.abs(v[0] - v[1])), c: at((v[0] + v[1]) / 2), a, b }; }
       else if (e.pointerType === "mouse") sel = [X(e), X(e)]; else { pan = true; choose(near(X(e), null, 1e9)); } });
     el.addEventListener("pointermove", e => { if (!ptrs.has(e.pointerId)) { if (G && e.pointerType === "mouse") choose(near(X(e), Y(e), 16)); return; } ptrs.set(e.pointerId, X(e));
@@ -316,7 +323,7 @@
       if (sel) { const p = Math.min(...sel), q = Math.max(...sel); sel = null; if (e.type === "pointerup" && q - p > 12) go(at(p), at(q)); else { draw(); choose(near(X(e), Y(e), 20)); } }
       else if (pan && e.type === "pointerup") choose(near(X(e), null, 1e9));
       if (ptrs.size < 2) pinch = null; if (!ptrs.size) pan = null; };
-    el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
+    el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up); window.addEventListener("pointerup", up); window.addEventListener("pointercancel", up);
     el.addEventListener("dblclick", () => go(0, N));
     /* as on the Data page: pinch on a trackpad (or hold Ctrl or Cmd and scroll) to zoom about the pointer, swipe sideways to move, + and - on the keyboard */
     const zoom = (k, c) => go(c - (c - a) * k, c + (b - c) * k);
