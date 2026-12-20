@@ -322,10 +322,7 @@
   let raf = 0; const later = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); }); };
   const zoom = (k, c) => range(c - (c - S.a) * k, c + (S.b - c) * k);
   const setCur = i => { i = Math.max(Math.floor(S.a), Math.min(Math.ceil(S.b) - 1, i)); if (i === S.cur) return; S.cur = i; cursor(); $("slider").value = i; read(); };
-  function storm() {                                     // the latest wet spell with at least an inch in three days
-    let e = N - 1; const r3 = i => (W.rain[i] || 0) + (W.rain[i - 1] || 0) + (W.rain[i - 2] || 0); while (e > 2 && r3(e) < 25.4) e--; let s = e; while (s > 3 && r3(s - 1) >= 5) s--; return [s - 6, Math.min(N, Math.max(e + 11, s + 24))];
-  }
-  function setTime(t) { if (t === "storm") { const [a, b] = storm(); range(a, b, t); } else if (t === "3m") range(...THREE_MONTHS(), t); else if (t === "1y") range(...ONE_YEAR(), t); else if (t === "5y") range(idx(add(addMonths(END, -60), 1)), N, t); else if (t === "all") range(0, N, t); else { const y = +t; range(idx(y + "-01-01"), Math.min(N, idx(y + 1 + "-01-01")), t); } }
+  function setTime(t) { if (t === "3m") range(...THREE_MONTHS(), t); else if (t === "1y") range(...ONE_YEAR(), t); else if (t === "5y") range(idx(add(addMonths(END, -60), 1)), N, t); else if (t === "all") range(0, N, t); else { const y = +t; range(idx(y + "-01-01"), Math.min(N, idx(y + 1 + "-01-01")), t); } }
   function setView(v, opening) { if (v === "like" && !LIKE && !setLike(END)) v = "uses";
     try { history.replaceState(null, "", v === "like" ? "?like=" + LIKE.date : location.pathname); } catch (e) { /* a file opened from disk */ }
     S.view = v; S.on = new Set(VIEWS[v].on); S.an = "ent"; S.note = ""; S.map = VIEWS[v].map; S.cur = -1; places(); panel();
