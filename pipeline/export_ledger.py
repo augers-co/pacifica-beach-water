@@ -235,6 +235,70 @@ for rec in BEACH:
     if ev is not None and pd.notna(ev):
         rec["ec"] = int(ev) if float(ev).is_integer() else round(float(ev), 1)
 
+# ---- county beach LM7, the pump station (2021-07-12 ->) --------------------
+# The state's CEDEN copy has no station 7. Its BeachWatch copy does, from July
+# 2021 until the state stopped updating San Mateo there in March 2026. From
+# April 2026 the county's weekly tables carry it, and those reach the Data page
+# through docs/api/v1/county_weekly.json, not through this file. Shown on the
+# Data page only; not part of the open-data export. If BeachWatch could not be
+# fetched, the series already published is kept, so the page never loses it.
+def pump_series():
+    try:
+        p = pd.read_sql("""SELECT SampleDate, Parameter, Result, Qualifier FROM beachwatch_raw
+                           WHERE Station_Name LIKE '%#7%'
+                           AND Parameter IN ('Enterococcus', 'E. Coli')""", con)
+    except Exception as e:
+        print(f"pump station: no BeachWatch table ({e})")
+        return None
+    p["date"] = pd.to_datetime(p.SampleDate).dt.normalize()
+    p["v"] = pd.to_numeric(p.Result, errors="coerce")
+    p = p[p.v.notna() & (p.v >= 0)]
+    ent = p[p.Parameter == "Enterococcus"].assign(ndrow=lambda d: d.Qualifier == "<")
+    if ent.empty:
+        return None
+    ent = ent.groupby("date").agg(v=("v", "max"), nd=("ndrow", "all")).sort_index()
+    ec = p[p.Parameter == "E. Coli"].groupby("date").v.max()
+    num = lambda x: int(x) if float(x).is_integer() else round(float(x), 1)
+    out = []
+    for d, r in ent.iterrows():
+        rec = {"d": d.strftime("%Y-%m-%d"), "v": num(r.v), "nd": bool(r.nd)}
+        if d in ec.index:
+            rec["ec"] = num(ec[d])
+        out.append(rec)
+    return out
+
+
+PUMP = pump_series()
+if PUMP is None:
+    PUMP = json.loads(OUT.read_text()).get("pump", []) if OUT.exists() else []
+    print(f"pump station: BeachWatch not available; kept the {len(PUMP)} results already published")
+
+# ---- county beach LM6 (1998-10 -> 2008-09) ---------------------------------
+# A third ocean station the county sampled until 2008, about 350 yards north of
+# the creek mouth and about 200 yards beyond the pump station. It is not the
+# pump station; the Data page shows it as its own series, for the earlier era.
+def north_series():
+    n = pd.read_sql("""SELECT SampleDate, Analyte, Result, ResultQualCode FROM ceden_raw
+                       WHERE StationName LIKE '%#6%'
+                       AND (Analyte LIKE '%Enterococcus%' OR Analyte LIKE '%E. coli%')""", con)
+    n["date"] = pd.to_datetime(n.SampleDate).dt.normalize()
+    n["v"] = pd.to_numeric(n.Result, errors="coerce")
+    n = n[n.v.notna() & (n.v >= 0)]
+    ent = n[n.Analyte.str.contains("Enterococcus")].assign(ndrow=lambda d: d.ResultQualCode == "<")
+    ent = ent.groupby("date").agg(v=("v", "max"), nd=("ndrow", "all")).sort_index()
+    ec = n[n.Analyte.str.contains("E. coli")].groupby("date").v.max()
+    num = lambda x: int(x) if float(x).is_integer() else round(float(x), 1)
+    out = []
+    for d, r in ent.iterrows():
+        rec = {"d": d.strftime("%Y-%m-%d"), "v": num(r.v), "nd": bool(r.nd)}
+        if d in ec.index:
+            rec["ec"] = num(ec[d])
+        out.append(rec)
+    return out
+
+
+NORTH = north_series()
+
 # ---- coalition sites (2024-07 ->) ------------------------------------------
 lm = pd.read_sql("""SELECT date, analyte, site, value FROM lmwq_long
                     WHERE value IS NOT NULL AND (org LIKE '%Coalition%'
@@ -385,12 +449,14 @@ BWTF = sample_rows(bw)
 
 con.close()
 
-data = {"daily": DAILY, "creek": CREEK, "beach": BEACH,
+data = {"daily": DAILY, "creek": CREEK, "beach": BEACH, "pump": PUMP, "north": NORTH,
         "spills": SPILLS, "sites": SITES, "bwtf": BWTF, "geo": GEO,
         "retained": RETAINED, "crosscheck": CROSSCHECK}
 OUT.write_text(json.dumps(data, separators=(",", ":"), allow_nan=False))
 print(f"daily {len(DAILY)} ({DAILY[0]['d']} -> {DAILY[-1]['d']})")
 print(f"creek {len(CREEK)}  beach {len(BEACH)} (nd={sum(1 for b in BEACH if b['nd'])})")
+print(f"station 6 {len(NORTH)}" + (f" ({NORTH[0]['d']} -> {NORTH[-1]['d']})" if NORTH else ""))
+print(f"pump station {len(PUMP)}" + (f" ({PUMP[0]['d']} -> {PUMP[-1]['d']})" if PUMP else ""))
 print(f"spills {len(SPILLS)} ({SPILLS[0]['d']} -> {SPILLS[-1]['d']})  sites {len(SITES)}")
 print(f"creek ent {sum(1 for r in CREEK if 'ent' in r)}  beach ec {sum(1 for r in BEACH if 'ec' in r)}")
 from collections import Counter

@@ -18,15 +18,16 @@
     creek: { lane: "creek", sh: "c", row: "County test, creek", stat: "county creek tests", sea: false },
     lm5: { lane: "ocean", sh: "c", row: "County test", stat: "county tests", sea: true },
     surf: { lane: "ocean", sh: "t", row: "Surfrider test", stat: "Surfrider tests", sea: true },
-    lm7: { lane: "pump", sh: "c", row: "County test, pump station", stat: "pump station tests", sea: true }
+    lm7: { lane: "pump", sh: "c", row: "County test, pump station", stat: "pump station tests", sea: true },
+    lm6: { lane: "north", sh: "c", row: "County test, station 6", stat: "station 6 tests", sea: true }       // sampled to 2008, about 200 yards beyond the pump station
   };
   const LANES = [["LMMS", "Linda Mar Bridge"], ["ADMS", "Sanchez Adobe"], ["PRLT", "Peralta Bridge"], ["SPCM", "Creek mouth, in the creek"], ["avg", "Average of the creek places"],
-    ["creek", "San Pedro Creek, county test"], ["ocean", "Ocean at the creek mouth"], ["pump", "Ocean at the pump station"]];
+    ["creek", "San Pedro Creek, county test"], ["ocean", "Ocean at the creek mouth"], ["pump", "Ocean at the pump station"], ["north", "Ocean north of the pump station (station 6)"]];
   const SVG = { c: '<circle cx="7" cy="7" r="5" fill="#10222E"/>', t: '<path d="M7 2 l5.5 10 h-11 Z" fill="#10222E"/>', d: '<path d="M7 1.4 L12.6 7 L7 12.6 L1.4 7 Z" fill="#10222E"/>',
     bars: '<rect x="2" y="5" width="3" height="8" fill="#1F5F8B"/><rect x="6" y="1" width="3" height="12" fill="#1F5F8B"/><rect x="10" y="8" width="3" height="5" fill="#1F5F8B"/>',
     line: '<path d="M1 11 C5 11 6 3 13 3" fill="none" stroke="#10222E" stroke-width="2"/>' };
   const GROUPS = [
-    ["county", "San Mateo County", true, [["lm5", "Ocean at the creek mouth (LM5)", "c"], ["lm7", "Ocean at the pump station (LM7)", "c"], ["creek", "San Pedro Creek", "c"]]],
+    ["county", "San Mateo County", true, [["lm5", "Ocean at the creek mouth (LM5)", "c"], ["lm7", "Ocean at the pump station (LM7), since 2021", "c"], ["lm6", "Ocean further north (LM6), 2000 to 2008", "c"], ["creek", "San Pedro Creek", "c"]]],
     ["surf", "Surfrider", true, [["surf", "Ocean at the creek mouth, since 2013", "t"]]],
     ["coal", "Linda Mar Water Quality Coalition", false, [["LMMS", "Linda Mar Bridge", "d"], ["ADMS", "Sanchez Adobe", "d"], ["PRLT", "Peralta Bridge", "d"], ["SPCM", "Creek mouth, in the creek", "d"], ["avg", "Average of the creek places", "d"]]],
     ["wx", "Weather and water", true, [["rain", "Rain", "bars"], ["wy", "Rain against a normal year", "line"], ["ground", "Ground index", "line"], ["flow", "Creek flow, estimated", "line"], ["air", "Air temperature", "line"], ["water", "Water temperature, estimated", "line"]]],
@@ -55,8 +56,9 @@
         return `With no rain, tests at the creek mouth fail more often when the ground is dry: ${pc(dry)}% on the driest ground (a ground index under 6), against ${pc(wet)}% on the wettest (100 or more). Tests with no rain are in colour, and the rest are grey.`; } },
     creek: { name: "Along the creek", on: ["LMMS", "ADMS", "PRLT", "SPCM", "rain"], range: () => [idx("2024-07-01"), N], map: "creek",
       text: "The Linda Mar Water Quality Coalition tests four places along the creek on the same morning. In dry weather, counts rise along one stretch, between Sanchez Adobe and Peralta Bridge." },
-    pump: { name: "Creek mouth and pump station", on: ["lm5", "lm7", "rain"], range: () => [idx("2026-04-01"), N], map: "ocean",
-      text: "The county tests a second spot about 200 yards north, in front of the pump station. On the same mornings it failed far less often: 7% against 61%. Its day-by-day record here starts in April 2026." },
+    pump: { name: "Creek mouth and pump station", on: ["lm5", "lm7", "rain"], range: () => [idx("2021-07-01"), N], map: "ocean",
+      text: () => { const t = paired("lm7");
+        return `The county tests a second spot about 200 yards north, in front of the pump station. On the ${num(t.n)} mornings since July 2021 when it tested both, the pump station failed on ${t.other}% and the creek mouth on ${t.mouth}%. From 2000 to 2008 the county tested a spot further north instead; it is under San Mateo County in the list, switched off.`; } },
     both: { name: "Creek and ocean", on: ["SPCM", "lm5", "rain"], range: () => [idx("2024-07-01"), N], map: "creek",
       text: "The counts at the creek mouth and in the ocean beside it rise and fall together, loosely. When the creek's count was above its middle value, 67% of the county's ocean tests failed. When it was below, 48% did." },
     eras: { name: "Three eras", on: ["lm5", "trend"], range: () => [0, N], btn: "all", map: "ocean",
@@ -66,6 +68,9 @@
   const r3at = i => (W.rain[i] || 0) + (W.rain[i - 1] || 0) + (W.rain[i - 2] || 0);
   const tests22 = (a, b) => { const i0 = idx(LM.like.SINCE), o = []; ["lm5", "surf"].forEach(s => pts(s, "ent").forEach(p => { if (p.i >= Math.max(i0, a == null ? 0 : a) && (b == null || p.i <= b) && W.ground[p.i] != null) o.push({ i: p.i, v: p.v, r: r3at(p.i), g: W.ground[p.i], s }); })); return o; };
   const since22 = ok => tests22().filter(ok).reduce((t, p) => ({ n: t.n + 1, f: t.f + (p.v > 104 ? 1 : 0) }), { n: 0, f: 0 });
+  /* the county's tests at the creek mouth and at another ocean station on the same mornings */
+  const paired = s => { const m = new Map(pts("lm5", "ent").map(p => [p.i, p.v])), o = pts(s, "ent").filter(p => m.has(p.i)), pc = k => o.length ? Math.round(k / o.length * 100) : 0;
+    return { n: o.length, other: pc(o.filter(p => p.v > 104).length), mouth: pc(o.filter(p => m.get(p.i) > 104).length) }; };
   const amt = mm => LM.U.metric ? mm + " mm" : +(mm / 25.4).toFixed(mm < 2.5 ? 2 : 1) + " inches";
   const ERAS = [["2000-01-01", "2000 to 2013", "9% failed"], ["2014-01-01", "2014 to 2021", "35% failed"], ["2022-01-01", "since 2022", "62% failed"]];
 
@@ -92,6 +97,8 @@
     }
     const put = (an, s, d, v) => { if (v == null || v < 0 || d < START || d > END) return; const m = D[an][s] || (D[an][s] = new Map()); if (!m.has(d)) m.set(d, v); };
     rec.beach.forEach(r => { put("ent", "lm5", r.d, r.v); put("ec", "lm5", r.d, r.ec); });
+    (rec.pump || []).forEach(r => { put("ent", "lm7", r.d, r.v); put("ec", "lm7", r.d, r.ec); });          // the state's copy, July 2021 to March 2026; the weekly tables below carry on from April 2026
+    (rec.north || []).forEach(r => { put("ent", "lm6", r.d, r.v); put("ec", "lm6", r.d, r.ec); });
     rec.creek.forEach(r => put("ec", "creek", r.d, r.v));
     rec.bwtf.forEach(r => put("ent", "surf", r.d, r.v));
     rec.sites.forEach(r => { if (["LMMS", "ADMS", "PRLT", "SPCM"].includes(r.s)) { put("ent", r.s, r.d, r.ent); put("ec", r.s, r.d, r.ec); } });
@@ -153,7 +160,7 @@
     /* bacteria, one strip for each place (and for each bacteria, when both are on) */
     lanes.forEach(([id, name, an], li) => { const top = y, h = lh, Y = v => top + h - YL(v) * h, ks = PR.filter(k => SER[k.s].lane === id && k.an === an).map(k => k.s), lim = limit(ks[0], an), yl = Y(lim); let q = "";
       const bact = an === "ec" ? "E. coli" : both() ? "Enterococcus" : "Bacteria";
-      const title = !many ? (big ? `${bact} in 100 mL of ${SER[ks[0]].sea ? "seawater" : "creek water"}, ${id === "ocean" ? "at the creek mouth" : id === "pump" ? "at the pump station" : name}` : `${bact} in 100 mL of ${SER[ks[0]].sea ? "seawater" : "creek water"}`)
+      const title = !many ? (big ? `${bact} in 100 mL of ${SER[ks[0]].sea ? "seawater" : "creek water"}, ${id === "ocean" ? "at the creek mouth" : id === "pump" ? "at the pump station" : id === "north" ? "north of the pump station" : name}` : `${bact} in 100 mL of ${SER[ks[0]].sea ? "seawater" : "creek water"}`)
         : both() ? `${name}, ${WORD[an]}${li === 0 && big ? " (count in 100 mL)" : ""}` : li === 0 && big ? `${name} (${bact === "Bacteria" ? "bacteria" : bact} in 100 mL)` : name;
       q += T(L, top - 4, title, { s: ts, w: 600, c: INK });
       (h > 100 ? [10, 100, 1000, 10000] : [10, 1000]).forEach(v => { q += H(Y(v)) + T(L - (big ? 8 : 4), Y(v) + 4, big ? num(v) : v >= 1000 ? v / 1000 + "k" : String(v), { an: "end" }); });
@@ -304,7 +311,7 @@
   }
   function places() {
     const share = s => { const p = (D.ent[s] || []).filter(q => q.i >= idx("2024-07-08")); return Math.round(p.filter(q => q.v > 104).length / p.length * 100) + "%"; };
-    const P = [["Ocean at the creek mouth (LM5)", "County and Surfrider test here", "61%"], ["Ocean at the pump station (LM7)", "County tests here, about 200 yards north", "7%"]];
+    const two = paired("lm7"), P = [["Ocean at the creek mouth (LM5)", "County and Surfrider test here", two.mouth + "%"], ["Ocean at the pump station (LM7)", "County tests here, about 200 yards north", two.other + "%"]];
     if (S.map === "creek") P.push(["Creek mouth, in the creek", "The Coalition tests here", share("SPCM")], ["Peralta Bridge", "The Coalition tests here", share("PRLT")], ["Sanchez Adobe", "The Coalition tests here", share("ADMS")], ["Linda Mar Bridge", "The Coalition tests here", share("LMMS")]);
     $("places").innerHTML = P.map((p, i) => `<li><span class="pn">${i + 1}</span><span class="pt"><span>${p[0]}</span><span class="tiny">${p[1]}</span></span><span class="ps"><strong class="fig">${p[2]}</strong> <span class="tiny">failed</span></span></li>`).join("");
     $("places-note").hidden = S.map !== "creek";
