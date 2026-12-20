@@ -401,11 +401,12 @@ def print_pdf():
                 # Lazy images further down would not load in a print; force them.
                 pg.evaluate("""()=>Promise.all([...document.images].map(i=>{
                     i.loading="eager"; return i.decode();}))""")
-                pg.evaluate("""()=>Promise.all([document.fonts.load("800 20px Figtree"),
-                    document.fonts.load("400 16px 'Source Sans 3'"),
-                    document.fonts.load("600 16px 'Source Sans 3'")])""")
-                ok = pg.evaluate("""()=>[document.fonts.check("800 20px Figtree"),
-                                         document.fonts.check("400 16px 'Source Sans 3'")]""")
+                # the fonts the page uses now; a font the page does not name always "checks" true, so name the right ones
+                pg.evaluate("""()=>Promise.all([document.fonts.load("700 20px 'Space Grotesk'"),
+                    document.fonts.load("400 16px Inter"),
+                    document.fonts.load("600 16px Inter")])""")
+                ok = pg.evaluate("""()=>[document.fonts.check("700 20px 'Space Grotesk'"),
+                                         document.fonts.check("400 16px Inter")]""")
                 if not all(ok):
                     sys.exit("web fonts did not load; not writing a PDF")
                 pg.emulate_media(media="print")
