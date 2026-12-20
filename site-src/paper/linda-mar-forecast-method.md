@@ -4,7 +4,7 @@ Draft for comment · <time datetime="2026-12-12">12 December 2026</time> · J. R
 
 Code and data: [github.com/augers-co/pacifica-beach-water](https://github.com/augers-co/pacifica-beach-water)
 
-> **If you surf or swim here.** Each day the forecast gives the chance that a water test at the creek mouth would fail the state limit. It has four levels, named by how often tests failed on days like it: about 4 in 10, about 6 in 10, about 8 in 10 and about 9 in 10. No level means the water is safe. About 200 yards north, in front of the pump station, the county's tests have failed far less often: on 7% of mornings, against 61% at the creek mouth. The forecast is often wrong, it rests on five years of tests at one spot, and it says nothing about illness. The county's postings are the official word. What the data suggest about where the pollution comes from is in Section 4.3.
+> **If you surf or swim here.** Each day the forecast gives the chance that a water test at the creek mouth would fail the state limit. It has four levels, named by how often tests failed on days like it: about 4 in 10, about 6 in 10, about 8 in 10 and about 9 in 10. No level means the water is safe. About 200 yards north, in front of the pump station, the county's tests have failed far less often: on 11% of mornings, against 63% at the creek mouth. The forecast is often wrong, it rests on five years of tests at one spot, and it says nothing about illness. The county's postings are the official word. What the data suggest about where the pollution comes from is in Section 4.3.
 
 ## Abstract
 
@@ -244,15 +244,15 @@ About 200 yards north of the creek mouth, in front of the pump station, the coun
 
 | | Mornings | Pump station failed | Creek mouth failed |
 |---|---|---|---|
-| All paired mornings | 96 | 7% | 61% |
-| No rain in the three days before | 76 | 3% | 59% |
-| Rain in the three days before (1 mm or more) | 20 | 25% | 70% |
+| All paired mornings | 263 | 11% | 63% |
+| No rain in the three days before | 190 | 3% | 56% |
+| Rain in the three days before (1 mm or more) | 73 | 33% | 81% |
 
-*Table 5. The county's two ocean sampling places on the same mornings, 8 July 2024 to 14 September 2026. Pump-station results are from the Coalition's spreadsheets. One morning, 30 March 2026, is left out because both places are entered with negative counts, which cannot be right.*
+*Table 5. The county's two ocean sampling places on the same mornings, 12 July 2021 to 14 December 2026. Pump-station results are the county's, from the state's BeachWatch database to 2 March 2026 and the county's weekly tables from 1 April 2026.*
 
-On no morning did the pump station fail while the creek mouth passed. The county's weekly tables add eleven paired mornings from 21 September to 7 December 2026. The pump station failed on one of them, 30 November (1,414), when the creek mouth also failed.
+When the creek mouth passed, the pump station nearly always passed too.
 
-Going by this record, moving north to the pump station lowers the odds most on dry days. After rain, the pump station has often failed too. With eight failures in all (seven in the table and one since), it does not yet have enough for a model of its own.
+Going by this record, moving north to the pump station lowers the odds most on dry days. After rain it has often failed too: 24 of its 29 failures came with rain in the three days before. No forecast for the pump station has been built or tested here.
 
 ### 4.3 What the pattern suggests about sources
 
@@ -512,7 +512,7 @@ This winter's sea is unlike any in the fitted record. At San Francisco, the near
 | The first storms after a dry spell | With light rain, tests failed far more often on dry ground than on wet (Appendix B). All thirteen fitted tests with heavier rain on fairly dry ground failed. | More tests in those conditions, and a term for rain and dry ground acting together. |
 | The worst days | The model ranks "far over" days (0.76) using an equation built to predict "fail". | An equation fitted directly to far-over results. |
 | Days ahead | Not yet measured. | The daily log records each forecast as it was issued, up to six days ahead, beside the weather forecast it relied on. |
-| Station 7, and other beaches | Station 7 has eight failures in the records used here (Section 4.2). | More tests at station 7, and the same method applied to other beaches with public records. |
+| Station 7, and other beaches | Station 7 has 29 failures in the records used here (Section 4.2), and no forecast of its own. | More tests at station 7, and the same method applied to other beaches with public records. |
 
 *Table C3. Leads for a better forecast.*
 
