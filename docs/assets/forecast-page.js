@@ -119,10 +119,10 @@
   function chart(year) {
     const box = $("chart"), N = year.rain_mm.length, T = between(year.from, now), day = i => add(year.from, i);
     const SPAN = { "2w": [T - 14, N - 1], "2m": [Math.max(0, between(year.from, LM.addMonths(now, -2))), N - 1], "1y": [0, N - 1] };
-    let a = SPAN["2m"][0], b = SPAN["2m"][1], sel = null, W = 0;
+    let a = SPAN["2m"][0], b = SPAN["2m"][1], sel = null, W = 0, plot = [12, 100];
     const gMax = Math.max(100, ...year.ground_idx);
     function draw() {
-      W = Math.max(260, box.clientWidth); const wide = W > 480, H = wide ? 268 : 168, top = 12, base = H - 42, h = base - top, n = b - a + 1, s = W / n, fs = wide ? 12 : 11;
+      W = Math.max(260, box.clientWidth); const wide = W > 480, H = wide ? 268 : 168, top = 12, base = H - 42, h = base - top, n = b - a + 1, s = W / n, fs = wide ? 12 : 11; plot = [top, h];
       const x = i => (i - a + .5) * s, yg = v => base - v / (gMax * 1.1) * h;
       let rMax = 25.4; for (let i = a; i <= b; i++) rMax = Math.max(rMax, year.rain_mm[i]);
       const yr = v => v / rMax * h * .54, pt = i => x(i).toFixed(1) + "," + yg(year.ground_idx[i]).toFixed(1);
@@ -162,24 +162,25 @@
       box.insertAdjacentHTML("afterbegin", `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(say)}">${o}</svg>`);
     }
     const at = px => Math.max(a, Math.min(b, a + Math.floor(px / W * (b - a + 1))));
-    const tip = $("tip");
-    function read(px) { const i = at(px), r = year.rain_mm[i]; tip.innerHTML = `<b>${esc(fmt.short(day(i)))}</b>Rain ${i > T ? "forecast " : ""}${esc(U.rain(r))}<br>Ground index ${Math.round(year.ground_idx[i])} (${ground(year.ground_idx[i])})`;
+    const tip = $("tip"), vl = document.createElement("div"); vl.className = "vline"; vl.hidden = true; box.appendChild(vl);
+    const hide = () => { tip.hidden = vl.hidden = true; };
+    function read(px) { const i = at(px), r = year.rain_mm[i]; vl.hidden = false; vl.style.left = ((i - a + .5) * W / (b - a + 1) - .75).toFixed(1) + "px"; vl.style.top = plot[0] + "px"; vl.style.height = plot[1] + "px"; tip.innerHTML = `<b>${esc(fmt.short(day(i)))}</b>Rain ${i > T ? "forecast " : ""}${esc(U.rain(r))}<br>Ground index ${Math.round(year.ground_idx[i])} (${ground(year.ground_idx[i])})`;
       tip.hidden = false; const w = tip.offsetWidth; tip.style.left = Math.max(0, Math.min(W - w, px - w / 2)) + "px"; tip.style.top = "-8px"; }
     const press = k => document.querySelectorAll("#spans .btn").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.span === k)));
-    const go = (p, q) => { p = Math.max(0, Math.round(p)); q = Math.min(N - 1, Math.round(q)); if (q - p < 6) { const m = (p + q) / 2; p = Math.max(0, Math.round(m - 3)); q = Math.min(N - 1, p + 6); } a = p; b = q; press(""); draw(); };
+    const go = (p, q) => { p = Math.max(0, Math.round(p)); q = Math.min(N - 1, Math.round(q)); if (q - p < 6) { const m = (p + q) / 2; p = Math.max(0, Math.round(m - 3)); q = Math.min(N - 1, p + 6); } a = p; b = q; press(""); hide(); draw(); };
     const X = e => e.clientX - box.getBoundingClientRect().left, ptrs = new Map(); let pinch = null, pinched = false;
     /* on a phone one finger reads a day and leaves the page free to scroll; two fingers zoom and move the chart. A mouse drags across a stretch to zoom in on it */
-    box.addEventListener("pointerdown", e => { if (e.pointerType === "mouse" && e.button) return; ptrs.set(e.pointerId, X(e)); tip.hidden = true;
-      if (ptrs.size === 1) { pinched = false; if (e.pointerType === "mouse") sel = [X(e), X(e)]; } else if (ptrs.size === 2) { sel = null; pinched = true; const v = [...ptrs.values()]; pinch = { d: Math.max(20, Math.abs(v[0] - v[1])), c: a + (v[0] + v[1]) / 2 / W * (b - a + 1), a, b }; } });
+    box.addEventListener("pointerdown", e => { if (e.pointerType === "mouse" && e.button) return; ptrs.set(e.pointerId, X(e)); hide();
+      if (ptrs.size === 1) { pinched = false; if (e.pointerType === "mouse") sel = [X(e), X(e)]; else read(Math.max(0, Math.min(W, X(e)))); } else if (ptrs.size === 2) { sel = null; pinched = true; const v = [...ptrs.values()]; pinch = { d: Math.max(20, Math.abs(v[0] - v[1])), c: a + (v[0] + v[1]) / 2 / W * (b - a + 1), a, b }; } });
     box.addEventListener("pointermove", e => { if (!ptrs.has(e.pointerId)) { if (e.pointerType === "mouse") read(X(e)); return; }
       ptrs.set(e.pointerId, X(e)); if (pinch && ptrs.size === 2) { const v = [...ptrs.values()], k = pinch.d / Math.max(20, Math.abs(v[0] - v[1])), n = (pinch.b - pinch.a) * k, f = (v[0] + v[1]) / 2 / W; go(pinch.c - f * n, pinch.c + (1 - f) * n); }
       else if (sel) { if (!box.hasPointerCapture(e.pointerId)) box.setPointerCapture(e.pointerId); sel[1] = Math.max(0, Math.min(W, X(e))); draw(); }
       else if (e.pointerType !== "mouse" && !pinched) read(Math.max(0, Math.min(W, X(e)))); });
     const up = e => { if (!ptrs.delete(e.pointerId)) return; if (sel && e.type === "pointerup") { const [p, q] = [Math.min(...sel), Math.max(...sel)], i = at(p), j = at(q); sel = null; if (q - p > 12) go(i, j); else { draw(); read(X(e)); } } else { sel = null; draw(); if (e.type === "pointerup" && e.pointerType !== "mouse" && !pinched) read(Math.max(0, Math.min(W, X(e)))); } if (ptrs.size < 2) pinch = null; };
     box.addEventListener("pointerup", up); box.addEventListener("pointercancel", up);
-    box.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") tip.hidden = true; });          // a finger's reading stays after it lifts
+    box.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") hide(); });          // a finger's reading stays after it lifts
     box.addEventListener("touchmove", e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
-    $("spans").addEventListener("click", e => { const k = e.target.dataset.span; if (!k) return; [a, b] = SPAN[k]; a = Math.max(0, a); press(k); draw(); });
+    $("spans").addEventListener("click", e => { const k = e.target.dataset.span; if (!k) return; [a, b] = SPAN[k]; a = Math.max(0, a); press(k); hide(); draw(); });
     new ResizeObserver(() => { if (Math.abs(box.clientWidth - W) > 1) draw(); }).observe(box); draw();
   }
 
@@ -306,14 +307,14 @@
     const X = e => e.clientX - el.getBoundingClientRect().left, Y = e => (e.clientY - el.getBoundingClientRect().top) * (el.querySelector("svg").viewBox.baseVal.height / el.querySelector("svg").clientHeight), ptrs = new Map(); let pinch = null, pan = null, x0 = 0;
     el.addEventListener("pointerdown", e => { if (!G || (e.pointerType === "mouse" && e.button)) return; ptrs.set(e.pointerId, X(e)); x0 = X(e);
       if (ptrs.size === 2) { sel = pan = null; const v = [...ptrs.values()]; pinch = { d: Math.max(20, Math.abs(v[0] - v[1])), c: at((v[0] + v[1]) / 2), a, b }; }
-      else if (e.pointerType === "mouse") sel = [X(e), X(e)]; else pan = true; });
+      else if (e.pointerType === "mouse") sel = [X(e), X(e)]; else { pan = true; choose(near(X(e), null, 1e9)); } });
     el.addEventListener("pointermove", e => { if (!ptrs.has(e.pointerId)) { if (G && e.pointerType === "mouse") choose(near(X(e), Y(e), 16)); return; } ptrs.set(e.pointerId, X(e));
       if (pinch && ptrs.size === 2) { const v = [...ptrs.values()], k = pinch.d / Math.max(20, Math.abs(v[0] - v[1])), n = (pinch.b - pinch.a) * k, f = ((v[0] + v[1]) / 2 - G.L) / G.pw; go(pinch.c - f * n, pinch.c + (1 - f) * n); }
-      else if (pan) choose(near(X(e), null, 40));          // one finger moves the line, as on the Data page
+      else if (pan) choose(near(X(e), null, 1e9));          // one finger moves the line to the nearest test on a day like this, however far off
       else if (sel) { if (!el.hasPointerCapture(e.pointerId)) el.setPointerCapture(e.pointerId); sel[1] = Math.max(G.L, Math.min(G.L + G.pw, X(e))); draw(); } });
     const up = e => { if (!ptrs.delete(e.pointerId)) return;
       if (sel) { const p = Math.min(...sel), q = Math.max(...sel); sel = null; if (e.type === "pointerup" && q - p > 12) go(at(p), at(q)); else { draw(); choose(near(X(e), Y(e), 20)); } }
-      else if (pan && e.type === "pointerup" && Math.abs(X(e) - x0) < 8) choose(near(X(e), null, 22));
+      else if (pan && e.type === "pointerup") choose(near(X(e), null, 1e9));
       if (ptrs.size < 2) pinch = null; if (!ptrs.size) pan = null; };
     el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
     el.addEventListener("dblclick", () => go(0, N));

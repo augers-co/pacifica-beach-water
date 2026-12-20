@@ -231,3 +231,5 @@ button.day{appearance:none;-webkit-appearance:none;border:0;background:none;font
 @media (min-width:960px){#reslist .res.on{background:var(--page);box-shadow:0 0 0 8px var(--page);border-radius:4px}}
 
 .hero a.tolike{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.55)} .hero a.tolike:hover{text-decoration-color:#fff} #like{scroll-margin-top:12px}
+
+.chart .vline{position:absolute;z-index:4;width:1.5px;background:#10222E;pointer-events:none}
