@@ -209,7 +209,7 @@
   document.addEventListener("click", e => { if (!e.target.closest || !e.target.closest("a.tolike")) return;
     if ($("like").hidden) { e.preventDefault(); return; } if (FOLDS.like) setFold("like", true, true); });
 
-  /* ---- the tests at the creek mouth since 2022, each with the rain band and ground band of its day ---- */
+  /* ---- the tests at the creek mouth since 2022, each with the rain and ground index of its day ---- */
   function creekMouthTests(rec, cw, lr, year) {
     const rain = new Map(), grd = new Map(), from = add(LM.like.SINCE, -3);
     rec.daily.forEach(r => { if (r.d >= from && r.d <= now) { rain.set(r.d, r.mm); grd.set(r.d, r.s); } });
@@ -218,7 +218,7 @@
     const seen = new Set(), tests = [];
     const put = (who, d, v) => { if (v == null || v < 0 || d < LM.like.SINCE || d > now || seen.has(who + d)) return; seen.add(who + d);
       const r3 = (rain.get(d) || 0) + (rain.get(add(d, -1)) || 0) + (rain.get(add(d, -2)) || 0), g = grd.get(d);
-      tests.push({ d, v, who, r3, g, fail: v > 104, rb: LM.like.rainBand(r3), gb: g == null ? -1 : LM.like.groundBand(g) }); };
+      tests.push({ d, v, who, r3, g, fail: v > 104 }); };
     rec.beach.forEach(r => put("c", r.d, r.v)); rec.bwtf.forEach(r => put("s", r.d, r.v));
     if (cw) cw.places.forEach(p => { if (p.key === "lm5") p.rows.forEach(r => put("c", r.date, r.ent)); });
     if (lr) lr.results.forEach(r => { if (r.series === "surfrider_creek_mouth_enterococcus") put("s", r.date, r.result_mpn);
@@ -236,7 +236,7 @@
     el.hidden = false;
   }
 
-  /* ---- days like today: the tests on days in the same rain band and ground band ---- */
+  /* ---- days like today: the tests on days within three times of the day's rain and ground index ---- */
   function likeBlock(days, data) {
     const S0 = LM.like.SINCE, N = between(S0, now) + 1, el = $("like-chart"), rain = [], grd = [];
     for (let i = 0; i < N; i++) { const d = add(S0, i); rain.push(data.rain.get(d) || 0); grd.push(data.grd.get(d)); }
@@ -280,8 +280,8 @@
       wk.forEach((v, k) => { if (v > .5 && seen(k * 7) && k * 7 + 6 < b && k * 7 >= a) { const h = BH * v / top; o += `<rect x="${(x(k * 7 + 3) - bw / 2).toFixed(1)}" y="${(B0 + BH - h).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" fill="#1F5F8B"/>`; } });
       o += `<line x1="${L}" x2="${W - R}" y1="${B0 + BH}" y2="${B0 + BH}" stroke="#D5DDE3"/>`;
       /* ground index, with the band that counts as "like" shaded */
-      const [g0, g1] = LM.like.groundRange(st.gb), y1 = yc(Math.min(g1, gTop)), y2 = yc(Math.max(g0, 1));
-      o += T(L, C0 - 6, "Ground index" + note("shaded: " + LM.like.groundShort(st.gb)), { s: ts, w: 600, c: "#10222E" });
+      const [g0, g1] = LM.like.groundRange(st.sp), y1 = yc(Math.min(g1, gTop)), y2 = yc(Math.max(g0, 1));
+      o += T(L, C0 - 6, "Ground index" + note("shaded: " + LM.like.groundShort(st.sp)), { s: ts, w: 600, c: "#10222E" });
       /* blue under the line, as on the Data page; the band is grey */
       let d = "", area = "", pen = false, last = 0; const step = n > 900 ? 2 : 1, floor = (C0 + CH).toFixed(1), shut = () => { if (pen) area += `L${last} ${floor}Z`; };
       for (let i = Math.max(0, Math.floor(a)); i < Math.min(N, Math.ceil(b)); i += step) { if (grd[i] == null) { shut(); pen = false; continue; } const X = x(i).toFixed(1), Y = yc(grd[i]).toFixed(1);
@@ -336,14 +336,15 @@
     el.addEventListener("keydown", e => { const c = picked ? between(S0, picked.d) + .5 : (a + b) / 2;
       if (e.key === "+" || e.key === "=") { e.preventDefault(); zoom(.6, c); return; } if (e.key === "-") { e.preventDefault(); zoom(1 / .6, c); return; }
       const k = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!k) return; const m = data.tests.filter(t => st.set.has(t)), i = m.indexOf(picked) + k; if (m[i]) { e.preventDefault(); choose(m[i]); const d = between(S0, m[i].d); if (d < a || d >= b) go(d - (b - a) / 2, d + (b - a) / 2); } });
+    const ext = LM.like.extremes(data.tests);
     function pick(k) {
-      cur = k; const d = days[k], rb = LM.like.rainBand(d.inputs.rain3_mm), gb = LM.like.groundBand(d.inputs.ground_idx);
-      const m = data.tests.filter(t => t.rb === rb && t.gb === gb), f = m.filter(t => t.fail).length, name = k ? fmt.weekday(d.date) : "today";
-      st = { rb, gb, set: new Set(m), n: m.length, f, name }; picked = m.length ? m[m.length - 1] : null;
+      cur = k; const d = days[k], sp = LM.like.of(d.inputs.rain3_mm, d.inputs.ground_idx, ext);
+      const m = data.tests.filter(t => LM.like.has(sp, t.r3, t.g)), f = m.filter(t => t.fail).length, name = k ? fmt.weekday(d.date) : "today";
+      st = { sp, set: new Set(m), n: m.length, f, name }; picked = m.length ? m[m.length - 1] : null;
       FOLDS.like.btn.textContent = "Days like " + name;
-      $("like-def").innerHTML = `<strong>Days like ${esc(name)}:</strong> ${esc(LM.like.rainWords(rb))}, and ${esc(LM.like.groundWords(gb))}.`;
+      $("like-def").innerHTML = `<strong>Days like ${esc(name)}:</strong> ${esc(LM.like.rainWords(sp))}, and ${esc(LM.like.groundWords(sp))}.`;
       $("like-n").textContent = `Since 2022, ${m.length === 1 ? "1 test at the creek mouth was" : m.length ? num(m.length) + " tests at the creek mouth were" : "no tests at the creek mouth were"} taken on days with similar past rain and ground index levels.`;
-      $("like-f").innerHTML = m.length ? `<strong>${f} of ${m.length} failed.</strong>` : ""; $("like-f").hidden = !m.length;
+      $("like-f").innerHTML = m.length >= LM.like.MIN ? `<strong>${f} of ${m.length} failed.</strong>` : m.length ? "That is too few to give a count." : ""; $("like-f").hidden = !m.length;
       document.querySelectorAll("#like .like-day").forEach(e => { e.textContent = "a day like " + name; });
       $("like-link").href = "data/?like=" + d.date;
       document.querySelectorAll("#days .day").forEach((b, i) => b.setAttribute("aria-pressed", String(i === k)));

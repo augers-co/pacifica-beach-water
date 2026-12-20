@@ -43,7 +43,7 @@
       text: "Tests fail more often after rain, and more often when the ground is dry.",
       extra: () => wide() && S.a <= idx("2026-07-01") && S.b >= idx("2026-10-31") && S.b - S.a < 800 ? " The run of failures from July to October came with almost no rain." : "" },
     like: { name: () => "Days like " + (LIKE ? LIKE.name : "today"), on: ["lm5", "surf", "rain", "ground"], range: () => [idx(LM.like.SINCE), N], map: "ocean",
-      text: () => LIKE ? `Days like ${LIKE.name}: ${LM.like.rainWords(LIKE.rb)}, and ${LM.like.groundWords(LIKE.gb)}. Since 2022, ${LIKE.n === 1 ? "1 test was" : LIKE.n ? num(LIKE.n) + " tests were" : "no tests were"} taken on days like that${LIKE.n ? `, and ${num(LIKE.f)} failed` : ""}. Those tests are in colour, and the rest are grey.` : "" },
+      text: () => LIKE ? `Days like ${LIKE.name}: ${LM.like.rainWords(LIKE.sp)}, and ${LM.like.groundWords(LIKE.sp)}. Since 2022, ${LIKE.n === 1 ? "1 test was" : LIKE.n ? num(LIKE.n) + " tests were" : "no tests were"} taken on days like that${LIKE.n >= LM.like.MIN ? `, and ${num(LIKE.f)} failed` : LIKE.n ? ", which is too few to give a count" : ""}. Those tests are in colour, and the rest are grey.` : "" },
     dry: { name: "Failures without rain", on: ["lm5", "surf", "rain", "dry"], range: ONE_YEAR, btn: "1y", map: "ocean",
       text: "Most failed tests came without rain. Since 2022, about 7 in 10 had no rain to speak of in the three days before. A ring marks a test taken more than 30 days after any rain to speak of." },
     creek: { name: "Along the creek", on: ["LMMS", "ADMS", "PRLT", "SPCM", "rain"], range: () => [idx("2024-07-01"), N], map: "creek",
@@ -61,7 +61,7 @@
   const D = { ent: {}, ec: {} };                       // D[analyte][series] = [{i, v}] in date order
   const W = { rain: [], ground: [], wy: [], flow: [], air: [], water: [] };
   const DRY = [], SHADE = [], SPILLDAY = new Map(), NEARSPILL = new Set(), FC = new Map(), FCDAY = new Map(); let spills = [];
-  let LIKE = null;                                     // the day the "Days like" view is about, and the days in the same rain band and ground band
+  let LIKE = null;                                     // the day the "Days like" view is about, and the test days within its range of rain and ground index
   /* S.an is "ent", "ec" or "both". With both, each place gets one strip for each bacteria, because their
      limits differ, and their counts are never added together. A pair is one series and one bacteria. */
   const WORD = { ent: "enterococcus", ec: "E.\u00a0coli" }, both = () => S.an === "both", ans = () => both() ? ["ent", "ec"] : [S.an];
@@ -95,16 +95,18 @@
     if (fc && fc.issued_so_far) fc.issued_so_far.forEach(f => FC.set(idx(f.date), f));
     if (fc && fc.days) fc.days.forEach(d => FCDAY.set(d.date, d));
   }
-  /* The "Days like" view: the same rain band and ground band as day d (the paper's bands). For today and the days ahead the
+  /* The "Days like" view: tests on days within three times of day d's rain and ground index (LM.like). For today and the days ahead the
      forecast's own inputs are used, as on the Forecast page; for a past day, the record's. False if d cannot be read. */
   function setLike(d) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || d < LM.like.SINCE) return false;
     const i = idx(d), f = d >= END ? FCDAY.get(d) : null, r3 = i => (W.rain[i] || 0) + (W.rain[i - 1] || 0) + (W.rain[i - 2] || 0);
     if (!f && (i >= N || W.ground[i] == null)) return false;
-    const rb = LM.like.rainBand(f ? f.inputs.rain3_mm : r3(i)), gb = LM.like.groundBand(f ? f.inputs.ground_idx : W.ground[i]), days = new Set(), i0 = idx(LM.like.SINCE);
+    const days = new Set(), i0 = idx(LM.like.SINCE), tests = [];
+    ["lm5", "surf"].forEach(s => pts(s, "ent").forEach(p => { if (p.i >= i0 && W.ground[p.i] != null) tests.push({ i: p.i, v: p.v, r3: r3(p.i), g: W.ground[p.i] }); }));
+    const sp = LM.like.of(f ? f.inputs.rain3_mm : r3(i), f ? f.inputs.ground_idx : W.ground[i], LM.like.extremes(tests));
     let n = 0, bad = 0;
-    ["lm5", "surf"].forEach(s => pts(s, "ent").forEach(p => { if (p.i < i0 || W.ground[p.i] == null || LM.like.rainBand(r3(p.i)) !== rb || LM.like.groundBand(W.ground[p.i]) !== gb) return; days.add(p.i); n++; if (p.v > 104) bad++; }));
-    LIKE = { date: d, rb, gb, days, n, f: bad, name: d === END ? "today" : d.slice(0, 4) === END.slice(0, 4) ? fmt.long(d) : fmt.full(d), pill: d === END ? "Days like today" : "Days like " + fmt.dm(d) };
+    tests.forEach(p => { if (!LM.like.has(sp, p.r3, p.g)) return; days.add(p.i); n++; if (p.v > 104) bad++; });
+    LIKE = { date: d, sp, days, n, f: bad, name: d === END ? "today" : d.slice(0, 4) === END.slice(0, 4) ? fmt.long(d) : fmt.full(d), pill: d === END ? "Days like today" : "Days like " + fmt.dm(d) };
     return true;
   }
 
@@ -176,8 +178,8 @@
       return q; });
     strip("wy", "Rain since October, % of a normal year", small, (top, h) => { const Y = v => top + h - Math.min(v, 300) / 300 * h; return H(top + h, "#D5DDE3") + H(Y(100), INK, ' stroke-dasharray="2 3"') + [0, 100, 300].map(v => T(L - (big ? 8 : 4), Y(v) + 4, v + "%", { an: "end" })).join("") + line(W.wy, Y); });
     const likeG = S.view === "like" && LIKE;
-    strip("ground", (big ? "Ground index: how wet the ground is" : "Ground index") + (likeG ? " · shaded: " + LM.like.groundShort(LIKE.gb) : ""), small, (top, h) => { const m = Math.max(120, maxIn(W.ground)) * 1.04, Y = v => top + h - v / m * h;
-      const [g0, g1] = likeG ? LM.like.groundRange(LIKE.gb) : [0, 0], y1 = Y(Math.min(g1, m)), y2 = Y(Math.min(g0, m));
+    strip("ground", (big ? "Ground index: how wet the ground is" : "Ground index") + (likeG ? " · shaded: " + LM.like.groundShort(LIKE.sp) : ""), small, (top, h) => { const m = Math.max(120, maxIn(W.ground)) * 1.04, Y = v => top + h - v / m * h;
+      const [g0, g1] = likeG ? LM.like.groundRange(LIKE.sp) : [0, 0], y1 = Y(Math.min(g1, m)), y2 = Y(Math.min(g0, m));
       return line(W.ground, Y, { fill: (top + h).toFixed(1) }) + (likeG ? `<rect x="${L}" y="${y1.toFixed(1)}" width="${pw}" height="${Math.max(2, y2 - y1).toFixed(1)}" fill="#10222E" opacity=".13"/>` : "") + H(top + h, "#D5DDE3") + T(L - (big ? 8 : 4), top + 10, "wet", { an: "end" }) + T(L - (big ? 8 : 4), top + h, "dry", { an: "end" }); });
     strip("flow", "Creek flow, estimated from rain (an index)", small, (top, h) => { const m = Math.max(20, maxIn(W.flow)), Y = v => top + h - Math.sqrt(Math.max(0, v) / m) * h; return line(W.flow, Y, { fill: (top + h).toFixed(1) }) + H(top + h, "#D5DDE3") + T(L - (big ? 8 : 4), top + 10, "high", { an: "end" }) + T(L - (big ? 8 : 4), top + h, "low", { an: "end" }); });
     const temp = (id, name) => strip(id, `${name}, ${U.metric ? "°C" : "°F"}`, small, (top, h) => { const lo = U.metric ? 5 : 40, hi = U.metric ? 25 : 80, mid = U.metric ? 15 : 60, Y = c => { const v = U.tempVal(c); return top + h - Math.max(0, Math.min(1, (v - lo) / (hi - lo))) * h; };

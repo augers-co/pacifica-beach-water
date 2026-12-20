@@ -69,18 +69,25 @@ window.LM = (function () {
   const chance = (mm, g) => 1 / (1 + Math.exp(-(2.066 + 0.628 * Math.log(1 + mm) - 1.239 * Math.log10(Math.max(g, 1)))));
   const levelOf = c => c >= 0.85 ? "very_high" : c >= 0.7 ? "high" : c >= 0.5 ? "usual" : "lower";
 
-  /* ---- days like a given day: the same rain band and the same ground band.
-     The bands are the paper's (Tables B1 and B2). Rain is the day's own and the two before. ---- */
-  const RAIN_EDGES = [0.05, 1, 5, 15, 40], GROUND_EDGES = [6, 15, 40, 100];
-  const bandOf = (v, edges) => { const k = edges.findIndex(e => v < e); return k < 0 ? edges.length : k; };
+  /* ---- days like a given day: a ground index within three times of the day's, either way, and rain over three days (the day's own
+     and the two before) within three times of the day's. Under 1 mm counts as no rain to speak of, and matches only other such days.
+     Three times is the width that came closest to what happened when it was tried on years held back (review of 20 December 2026):
+     narrower ranges left too few tests to count, and wider ones matched days that were not alike. Under MIN tests, no count is given. ---- */
   const like = {
-    SINCE: "2022-01-01",
-    rainBand: mm => bandOf(mm, RAIN_EDGES), groundBand: g => bandOf(g, GROUND_EDGES),
-    groundRange: k => [k ? GROUND_EDGES[k - 1] : 0, k < GROUND_EDGES.length ? GROUND_EDGES[k] : Infinity],
-    rainWords(k) { const e = units === "metric" ? ["1", "5", "15", "40"] : ["0.04", "0.2", "0.6", "1.6"], w = units === "metric" ? "mm" : "inches";
-      return k === 0 ? "no rain over three days" : k === 1 ? `under ${e[0]} ${w} of rain over three days` : k === 5 ? `${e[3]} ${w} of rain or more over three days` : `${e[k - 2]} to ${e[k - 1]} ${w} of rain over three days`; },
-    groundShort: k => k === 0 ? "under 6" : k === GROUND_EDGES.length ? "100 or more" : `${GROUND_EDGES[k - 1]} to ${GROUND_EDGES[k]}`,
-    groundWords(k) { return (k === 0 ? "a ground index " : "a ground index of ") + like.groundShort(k); }
+    SINCE: "2022-01-01", MIN: 10,
+    /* the range for a day. ext holds the extremes of the tests on record, so that an end beyond them reads "or more" or "or less" */
+    of(mm, g, ext) { const dry = mm < 1, G = Math.max(g, 1); return { dry, r0: dry ? 0 : Math.max(1, mm / 3), r1: dry ? 1 : mm * 3, g0: G / 3, g1: G * 3, ext: ext || {} }; },
+    has(s, mm, g) { if (g == null || mm == null) return false; const G = Math.max(g, 1);
+      return G >= s.g0 - 1e-9 && G <= s.g1 + 1e-9 && (s.dry ? mm < 1 : mm >= s.r0 - 1e-9 && mm <= s.r1 + 1e-9); },
+    extremes(tests) { const g = tests.map(t => t.g).filter(v => v != null), r = tests.map(t => t.r3).filter(v => v != null);
+      return g.length ? { gLo: Math.min(...g), gHi: Math.max(...g), rHi: Math.max(...r) } : {}; },
+    groundRange: s => [s.g0, s.g1],
+    rainWords(s) { const m = units === "metric", w = m ? "mm" : "inches", a = v => { const x = m ? v : v / 25.4; return m ? String(x < 10 ? +x.toFixed(1) : Math.round(x)) : x < 0.095 ? String(+x.toFixed(2)) : x < 10 ? x.toFixed(1) : String(Math.round(x)); };
+      if (s.dry) return `no rain to speak of over three days (under ${a(1)} ${w})`;
+      return s.ext.rHi != null && s.r1 >= s.ext.rHi ? `${a(s.r0)} ${w} of rain or more over three days` : `${a(s.r0)} to ${a(s.r1)} ${w} of rain over three days`; },
+    groundShort(s) { const lo = Math.round(s.g0), hi = Math.round(s.g1), top = s.ext.gHi != null && s.g1 >= s.ext.gHi, bottom = s.ext.gLo != null && s.g0 <= s.ext.gLo;
+      return top && bottom ? "any" : top ? `${lo} or more` : bottom ? `${hi} or less` : `${lo} to ${hi}`; },
+    groundWords(s) { const t = like.groundShort(s); return t === "any" ? "any ground index" : "a ground index of " + t; }
   };
 
   /* ---- small pieces of page ---- */
