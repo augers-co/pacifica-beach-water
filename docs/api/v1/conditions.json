@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-21T20:27:55Z",
+  "generated_at": "2026-12-21T21:47:07Z",
   "rule_version": "0.2",
   "as_of": "2026-12-21",
   "source": "Open-Meteo forecast API (best match, model not named in response); Open-Meteo marine API; ERA5 archive for past days",
@@ -157,7 +157,7 @@
       "flow_idx": 20.7,
       "ground_idx": 106.232,
       "rain_shadow": 7.68,
-      "air_temp_mean_c": 8.7,
+      "air_temp_mean_c": 8.8,
       "water_temp_est_c": 9.1
     },
     {
@@ -1000,7 +1000,7 @@
       104.0
     ]
   },
-  "water_temp_trend": "falling",
+  "water_temp_trend": "steady",
   "flow_trend": "rising",
   "gauge": {
     "source": "CoCoRaHS volunteer gauges via NOAA ACIS; automated gauges from CDEC, OneShoreline and NOAA ACIS",
@@ -1078,43 +1078,6 @@
           {
             "date": "2026-12-21",
             "inches": 0.63
-          }
-        ]
-      },
-      {
-        "sid": "PLD",
-        "name": "Pilarcitos Dam",
-        "kind": "automated",
-        "operator": "San Francisco Public Utilities Commission",
-        "note": "Calendar-day totals.",
-        "daily": [
-          {
-            "date": "2026-12-15",
-            "inches": 0.0
-          },
-          {
-            "date": "2026-12-16",
-            "inches": 0.0
-          },
-          {
-            "date": "2026-12-17",
-            "inches": 0.0
-          },
-          {
-            "date": "2026-12-18",
-            "inches": 0.0
-          },
-          {
-            "date": "2026-12-19",
-            "inches": 0.0
-          },
-          {
-            "date": "2026-12-20",
-            "inches": 0.73
-          },
-          {
-            "date": "2026-12-21",
-            "inches": null
           }
         ]
       },
