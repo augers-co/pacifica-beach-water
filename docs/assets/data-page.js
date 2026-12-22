@@ -385,6 +385,7 @@
     c.addEventListener("pointerup", up); c.addEventListener("pointercancel", up); window.addEventListener("pointerup", up); window.addEventListener("pointercancel", up);
     c.addEventListener("dblclick", e => zoom(2, at(px(e))));
     c.addEventListener("wheel", e => { if (!G) return; if (e.ctrlKey || e.metaKey) { e.preventDefault(); zoom(Math.exp(Math.max(-60, Math.min(60, e.deltaY)) * .01), at(px(e))); } else if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); range(S.a + e.deltaX / G.s, S.b + e.deltaX / G.s); } }, { passive: false });
+    LM.trackpadPinch(c, () => !G || ptr.size > 0, (k, e) => zoom(k, at(px(e))));
     c.addEventListener("touchmove", e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
     c.addEventListener("keydown", e => { const step = e.shiftKey ? 7 : 1, K = { ArrowLeft: -step, ArrowRight: step, PageUp: 30, PageDown: -30 }[e.key];
       if (K) setCur(S.cur + K); else if (e.key === "Home") setCur(Math.floor(S.a)); else if (e.key === "End") setCur(Math.ceil(S.b) - 1); else if (e.key === "+" || e.key === "=") zoom(.6, S.cur + .5); else if (e.key === "-") zoom(1 / .6, S.cur + .5); else return; e.preventDefault(); });

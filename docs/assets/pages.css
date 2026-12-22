@@ -136,6 +136,8 @@ input.sl::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:v
 #year option{color:var(--ink);background:#fff}
 #legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--muted);align-items:center}
 #legend>span{display:inline-flex;align-items:center;gap:4px} #legend>.wide-in{display:none}
+/* Safari sends all of a pinch or swipe to whatever was under the pointer when it began. The drawing is replaced as the chart moves, so the box around it takes them. */
+#chart svg,.likechart svg{pointer-events:none}
 #chart{cursor:crosshair} #chart svg{overflow:visible}
 .rd{font-weight:600;font-size:14px}
 .read{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:4px;font-size:13px}

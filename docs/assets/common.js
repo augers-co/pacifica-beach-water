@@ -106,5 +106,13 @@ window.LM = (function () {
       if (keep && keep !== document.body && document.contains(keep)) keep.focus({ preventScroll: true }); };
     mq.addEventListener("change", run); run();
   }
-  return { DOCS, $, esc, get, tryGet, add, addMonths, between, today, fmt, ago, clock, num, in10, U, ground, chance, levelOf, like, out, bar, arrange };
+  /* A pinch on a trackpad reaches Chrome and Firefox as Ctrl and the wheel. Safari sends gesture events of its own instead. Phones send them as well, but there
+     the charts follow the fingers themselves, so nothing is done while busy() says a finger is down. zoom(k, e) gets the change since the last event. */
+  function trackpadPinch(el, busy, zoom) {
+    let last = 0;
+    el.addEventListener("gesturestart", e => { if (busy()) return; e.preventDefault(); last = e.scale || 1; }, { passive: false });
+    el.addEventListener("gesturechange", e => { if (!last || busy()) return; e.preventDefault(); if (e.scale > 0) { zoom(last / e.scale, e); last = e.scale; } }, { passive: false });
+    el.addEventListener("gestureend", e => { if (!last) return; e.preventDefault(); last = 0; }, { passive: false });
+  }
+  return { DOCS, trackpadPinch, $, esc, get, tryGet, add, addMonths, between, today, fmt, ago, clock, num, in10, U, ground, chance, levelOf, like, out, bar, arrange };
 })();

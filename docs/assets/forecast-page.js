@@ -234,7 +234,7 @@
     function draw() {
       W = Math.max(260, el.clientWidth); const wide = W > 480, L = wide ? 50 : 30, R = 6, pw = W - L - R, fs = wide ? 12 : 10, ts = wide ? 13 : 11;
       const A0 = 16, AH = wide ? 180 : 118, B0 = A0 + AH + 28, BH = wide ? 46 : 34, C0 = B0 + BH + 28, CH = wide ? 66 : 54, H = C0 + CH + 24;
-      const n = b - a, x = i => L + pw * (i + .5 - a) / n, edge = i => L + pw * (i - a) / n, seen = i => i >= a - 1 && i <= b, lo = Math.log10(5); G = { L, pw, hits: [] };
+      const n = b - a, x = i => L + pw * (i + .5 - a) / n, edge = i => L + pw * (i - a) / n, seen = i => i >= a - 1 && i <= b, lo = Math.log10(5); G = { L, pw, bottom: C0 + CH, hits: [] };
       const hi = Math.log10(30000), ya = v => A0 + AH * (1 - (Math.log10(Math.max(v, 5)) - lo) / (hi - lo));
       const yc = g => C0 + CH * (1 - Math.log10(Math.max(g, 1)) / Math.log10(gTop));
       const T = (X, Y, t, o = {}) => `<text x="${X.toFixed(1)}" y="${Y.toFixed(1)}" font-size="${o.s || fs}" font-weight="${o.w || 400}" fill="${o.c || "#4D5E69"}" text-anchor="${o.an || "start"}">${t}</text>`;
@@ -291,36 +291,39 @@
       box.innerHTML = `<p class="tiny">${t === latestLike() ? "Latest test on a day like " : "A past test on a day like "}${esc(st.name)}</p><p class="rd">${esc(fmt.full(t.d))}</p><div class="rg">` + row(t.who === "s" ? "Surfrider test" : "County test", `${num(t.v)}, ${t.fail ? "failed" : "passed"}`) +
         row("Rain, 3 days", U.rain(t.r3)) + row("Ground index", `${Math.round(t.g)} (${ground(t.g)})`) + "</div>"; }
     function latestLike() { const m = data.tests.filter(t => st.set.has(t)); return m[m.length - 1]; }
-    function choose(t) { if (!t || t === picked) return; picked = t; draw(); read(); }
+    let raf = 0; const later = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); }); };          // one drawing per frame, however fast the pointer moves
+    function choose(t) { if (!t || t === picked) return; picked = t; later(); read(); }
     const near = (px, py, reach) => { let best = null, d = reach; G.hits.forEach(h => { const k = Math.hypot(h.X - px, py == null ? 0 : (h.Y - py) * .5); if (k < d) { d = k; best = h.t; } }); return best; };
     /* moving about: on a phone one finger moves the line and leaves the page free to scroll, and two fingers zoom and move the chart; a mouse drags across a stretch to zoom in on it */
     const MINDAYS = 45, at = px => a + (px - G.L) / G.pw * (b - a);
     function go(p, q) { const n = Math.max(MINDAYS, Math.min(N, q - p)), m = (p + q) / 2; p = Math.max(0, Math.min(N - n, q - p < MINDAYS ? m - n / 2 : p)); a = p; b = p + n;
       const inView = t => { const i = between(S0, t.d); return i >= a && i < b; };          // keep the details on a test that is in view
       if (picked && !inView(picked)) { const m = data.tests.filter(t => st.set.has(t) && inView(t)); if (m.length) picked = m[m.length - 1]; read(); }
-      draw(); }
-    const X = e => e.clientX - el.getBoundingClientRect().left, Y = e => (e.clientY - el.getBoundingClientRect().top) * (el.querySelector("svg").viewBox.baseVal.height / el.querySelector("svg").clientHeight), ptrs = new Map(); let pinch = null, pan = null, x0 = 0;
+      later(); }
+    const X = e => e.clientX - el.getBoundingClientRect().left, Y = e => (e.clientY - el.getBoundingClientRect().top) * (el.querySelector("svg").viewBox.baseVal.height / el.querySelector("svg").clientHeight), ptrs = new Map(); let pinch = null, pan = null, slide = null;
     el.insertAdjacentHTML("beforeend", '<div class="grab"></div>');          // takes the touches on a phone: see the chart below
-    el.addEventListener("pointerdown", e => { if (!G || (e.pointerType === "mouse" && e.button)) return; if (e.pointerType !== "mouse" && e.isPrimary) { ptrs.clear(); pinch = pan = sel = null; }
-      ptrs.set(e.pointerId, X(e)); x0 = X(e);
+    el.addEventListener("pointerdown", e => { if (!G || (e.pointerType === "mouse" && e.button)) return; if (e.pointerType !== "mouse" && e.isPrimary) { ptrs.clear(); pinch = pan = sel = slide = null; }
+      ptrs.set(e.pointerId, X(e));
       if (ptrs.size === 2) { sel = pan = null; const v = [...ptrs.values()]; pinch = { d: Math.max(20, Math.abs(v[0] - v[1])), c: at((v[0] + v[1]) / 2), a, b }; }
-      else if (e.pointerType === "mouse") sel = [X(e), X(e)]; else { pan = true; choose(near(X(e), null, 1e9)); } });
-    el.addEventListener("pointermove", e => { if (!ptrs.has(e.pointerId)) { if (G && e.pointerType === "mouse") choose(near(X(e), Y(e), 16)); return; } ptrs.set(e.pointerId, X(e));
+      else if (e.pointerType === "mouse") { if (Y(e) > G.bottom) slide = { x: X(e), a, b }; else sel = [X(e), X(e)]; el.setPointerCapture(e.pointerId); } else { pan = true; choose(near(X(e), null, 1e9)); } });          // a mouse on the years slides the chart, as on the Data page
+    el.addEventListener("pointermove", e => { if (!ptrs.has(e.pointerId)) { if (G && e.pointerType === "mouse") choose(near(X(e), null, 1e9)); return; } ptrs.set(e.pointerId, X(e));
       if (pinch && ptrs.size === 2) { const v = [...ptrs.values()], k = pinch.d / Math.max(20, Math.abs(v[0] - v[1])), n = (pinch.b - pinch.a) * k, f = ((v[0] + v[1]) / 2 - G.L) / G.pw; go(pinch.c - f * n, pinch.c + (1 - f) * n); }
       else if (pan) choose(near(X(e), null, 1e9));          // one finger moves the line to the nearest test on a day like this, however far off
-      else if (sel) { if (!el.hasPointerCapture(e.pointerId)) el.setPointerCapture(e.pointerId); sel[1] = Math.max(G.L, Math.min(G.L + G.pw, X(e))); draw(); } });
+      else if (slide) { const dx = (X(e) - slide.x) / G.pw * (slide.b - slide.a); go(slide.a - dx, slide.b - dx); }
+      else if (sel) { sel[1] = Math.max(G.L, Math.min(G.L + G.pw, X(e))); later(); } });
     const up = e => { if (!ptrs.delete(e.pointerId)) return;
-      if (sel) { const p = Math.min(...sel), q = Math.max(...sel); sel = null; if (e.type === "pointerup" && q - p > 12) go(at(p), at(q)); else { draw(); choose(near(X(e), Y(e), 20)); } }
+      if (sel) { const p = Math.min(...sel), q = Math.max(...sel); sel = null; if (e.type === "pointerup" && q - p > 12) go(at(p), at(q)); else { later(); choose(near(X(e), null, 1e9)); } }
       else if (pan && e.type === "pointerup") choose(near(X(e), null, 1e9));
-      if (ptrs.size < 2) pinch = null; if (!ptrs.size) pan = null; };
+      if (ptrs.size < 2) pinch = null; if (!ptrs.size) pan = slide = null; };
     el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up); window.addEventListener("pointerup", up); window.addEventListener("pointercancel", up);
-    el.addEventListener("dblclick", () => go(0, N));
     /* as on the Data page: pinch on a trackpad (or hold Ctrl or Cmd and scroll) to zoom about the pointer, swipe sideways to move, + and - on the keyboard */
     const zoom = (k, c) => go(c - (c - a) * k, c + (b - c) * k);
+    el.addEventListener("dblclick", e => zoom(2, at(X(e))));
     el.addEventListener("wheel", e => { if (!G) return;
       if (e.ctrlKey || e.metaKey) { e.preventDefault(); zoom(Math.exp(Math.max(-60, Math.min(60, e.deltaY)) * .01), Math.max(a, Math.min(b, at(X(e))))); }
       else if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); const dx = e.deltaX / G.pw * (b - a); go(a + dx, b + dx); } }, { passive: false });
     el.addEventListener("touchmove", e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+    LM.trackpadPinch(el, () => !G || ptrs.size > 0, (k, e) => zoom(k, Math.max(a, Math.min(b, at(X(e))))));
     $("like-all").addEventListener("click", () => go(0, N));
     el.tabIndex = 0; el.setAttribute("aria-label", "Tests on days like this. Left and right arrows step through them, plus and minus zoom.");
     el.addEventListener("keydown", e => { const c = picked ? between(S0, picked.d) + .5 : (a + b) / 2;
