@@ -180,7 +180,7 @@ input.sl::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:v
 }
 @media (min-width:960px){
   .phone-in{display:none} .wide-cell{display:table-cell} #legend>.wide-in{display:inline}
-  .data main{max-width:1600px;padding:20px 32px 40px;gap:16px}
+  .data{--wide:1600px} .data main{max-width:1600px;padding:20px 32px 40px;gap:16px}
   .data .pagehead h1{font-size:26px} .data .pagehead .small{font-size:14px}
   .data .card{padding:20px;gap:12px} .data .card h2{font-size:20px}
   .scroller{flex-wrap:wrap;margin:0;padding:0;overflow:visible} .pill{padding:0 16px;border-radius:20px;font-size:14px} #times{gap:6px} .data #times .btn{padding:0 10px} #year{padding:0 24px 0 10px}

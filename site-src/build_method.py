@@ -97,7 +97,7 @@ SHELL_TOP = """<!doctype html>
 <body>
 <a class="skip" href="#main">Skip to the paper</a>
 <header class="top">
-  <div class="id"><span class="name"><a href="../">Linda Mar</a></span><span class="sub">Ocean at the mouth of San Pedro Creek, Pacifica</span></div>
+  <div class="id"><span class="name"><a href="../">Linda Mar Water Quality</a></span><span class="sub">An experimental forecast for ocean water quality at the San Pedro Creek mouth in Pacifica</span></div>
   <nav class="nav" aria-label="Sections">
     <a href="../"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 15c3-3 6 3 9 0s6 3 9 0 M3 9c3-3 6 3 9 0s6 3 9 0"/></svg>Forecast</a>
     <a href="../data/"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20V10 M10 20V4 M16 20v-7 M22 20H2"/></svg>Data</a>

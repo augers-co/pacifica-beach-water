@@ -60,7 +60,7 @@ a.back{position:relative; display:inline-block; min-width:28px; text-align:cente
 
 /* full screen: the contents sit in a column on the left and stay in view, as on the About page */
 @media screen and (min-width:960px){
-  .paper,.back-about,.sitefoot{max-width:1018px;padding-left:32px;padding-right:32px;}
+  body{--wide:1018px} .paper,.back-about,.sitefoot{max-width:1018px;padding-left:32px;padding-right:32px;}
   .paper{display:grid; grid-template-columns:220px minmax(0,1fr); column-gap:48px; grid-template-areas:"toc top" "toc body" "toc end"; align-items:start;}
   .papertop{grid-area:top; margin-bottom:24px;} .body{grid-area:body; min-width:0;} .dlend{grid-area:end; align-self:start;}
   .sitefoot{padding-left:300px;}

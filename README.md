@@ -1,6 +1,6 @@
 # Pacifica Beach Water
 
-**▶ The live site: [Linda Mar Experimental Water Quality Forecast](https://augers-co.github.io/pacifica-beach-water/)**. It has three pages: the daily [forecast](https://augers-co.github.io/pacifica-beach-water/), the [data](https://augers-co.github.io/pacifica-beach-water/data/) (every public water test since 2000, with the rain and how wet the ground was), and [about](https://augers-co.github.io/pacifica-beach-water/about/) (how the forecast works and how far to trust it).
+**▶ The live site: [Linda Mar Water Quality](https://augers-co.github.io/pacifica-beach-water/)**. It has three pages: the daily [forecast](https://augers-co.github.io/pacifica-beach-water/), the [data](https://augers-co.github.io/pacifica-beach-water/data/) (every public water test since 2000, with the rain and how wet the ground was), and [about](https://augers-co.github.io/pacifica-beach-water/about/) (how the forecast works and how far to trust it).
 
 Creek and beach water quality at Linda Mar (Pacifica State Beach) in Pacifica, CA — San Pedro Creek, its outflow, and the surf zone it reaches.
 
