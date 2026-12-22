@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#F2F5F7">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:ital,wght@0,300;0,500;0,600;0,700&amp;display=swap">
-<link rel="stylesheet" href="assets/base.css?v=20261220f">
-<link rel="stylesheet" href="assets/pages.css?v=20261220f">
+<link rel="stylesheet" href="assets/base.css?v=20261221a">
+<link rel="stylesheet" href="assets/pages.css?v=20261221a">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
@@ -30,10 +30,11 @@
 <div id="days" role="group" aria-label="The next five days. Choose a day to see past days like it."></div>
 <p class="small" id="weeknote"></p></section>
 
-<section class="card" id="like" hidden><h2 id="like-h">Days like today</h2>
+<section class="card" id="like" hidden><h2 id="like-h">Past days like today</h2>
 <p id="like-def"></p>
 <p id="like-n"></p>
 <p id="like-f"></p>
+<p class="tiny" id="like-span"></p>
 <div class="likechart" id="like-chart"></div>
 <div class="key"><span><i class="dot" style="background:#D1541B"></i>failed<span class="wide-in">, <span class="like-day">a day like today</span></span></span><span><i class="dot" style="background:#2B7BB9"></i>passed, <span class="like-day">a day like today</span></span><span><i class="dot" style="background:#C5D2DB"></i>other days</span></div>
 <p class="tiny phone-only" id="like-hint">Use two fingers to zoom or scroll</p>
@@ -45,18 +46,17 @@
 <section class="card" id="results"><h2>The latest beach test results</h2>
 <p>Counts are enterococcus bacteria in 100 mL of seawater. The limit for one sample is 104.</p>
 <div class="map wide-only"><img src="assets/map-ocean.svg" width="320" height="220" alt="Street map of the south end of Linda Mar beach. The creek mouth test site is where San Pedro Creek meets the ocean. The pump station test site is about 200 yards north."><svg viewBox="0 0 320 220" aria-hidden="true"><g class="pin" data-place="mouth"><circle class="ring" cx="65.6" cy="116.6" r="15"/><circle cx="65.6" cy="116.6" r="9" fill="#10222E" stroke="#fff" stroke-width="2"/><text x="65.6" y="119.8" font-size="9" font-weight="600" fill="#fff" text-anchor="middle">1</text><text x="79.6" y="120.0" font-size="10" font-weight="600" fill="#10222E" stroke="#fff" stroke-width="3" paint-order="stroke">Creek mouth</text></g><g class="pin" data-place="pump"><circle class="ring" cx="96.5" cy="87.0" r="15"/><circle cx="96.5" cy="87.0" r="9" fill="#10222E" stroke="#fff" stroke-width="2"/><text x="96.5" y="90.2" font-size="9" font-weight="600" fill="#fff" text-anchor="middle">2</text><text x="110.5" y="90.4" font-size="10" font-weight="600" fill="#10222E" stroke="#fff" stroke-width="3" paint-order="stroke">Pump station</text></g></svg><a class="osm" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></div>
-<div class="strip" id="strip" role="img" aria-label=""></div>
 <div id="reslist"></div>
 <a class="more" href="data/">Explore every test result, with the weather</a></section>
 
 <section class="card" id="read"><h2>How to read it</h2>
 <p>Each level is named for how often tests failed on past days like it.</p>
-<div class="stack" style="gap:12px"><div class="lev"><div class="r1"><span>About 4 in 10</span><span class="bar" role="img" aria-label="4 in 10"><i style="width:40%"></i></span></div><p class="small">The lowest level. Still not a clean bill.</p></div><div class="lev"><div class="r1"><span>About 6 in 10</span><span class="bar" role="img" aria-label="6 in 10"><i style="width:60%"></i></span></div><p class="small">About average for this beach.</p></div><div class="lev"><div class="r1"><span>About 8 in 10</span><span class="bar" role="img" aria-label="8 in 10"><i style="width:80%"></i></span></div><p class="small">Most tests fail.</p></div><div class="lev"><div class="r1"><span>About 9 in 10</span><span class="bar" role="img" aria-label="9 in 10"><i style="width:90%"></i></span></div><p class="small">Nearly all tests fail, often far over the limit.</p></div></div>
+<div class="stack" style="gap:12px"><div class="lev"><div class="r1"><span>About 4 in 10</span><span class="bar" role="img" aria-label="4 in 10"><i style="width:40%"></i></span></div><p class="small">The lowest level. Even at this level, about 4 in 10 tests fail.</p></div><div class="lev"><div class="r1"><span>About 6 in 10</span><span class="bar" role="img" aria-label="6 in 10"><i style="width:60%"></i></span></div><p class="small">About average for this beach.</p></div><div class="lev"><div class="r1"><span>About 8 in 10</span><span class="bar" role="img" aria-label="8 in 10"><i style="width:80%"></i></span></div><p class="small">Most tests fail.</p></div><div class="lev"><div class="r1"><span>About 9 in 10</span><span class="bar" role="img" aria-label="9 in 10"><i style="width:90%"></i></span></div><p class="small">Nearly all tests fail, often far over the limit.</p></div></div>
 <p>A test <strong>fails</strong> when it finds more than 104 enterococcus bacteria in 100 mL of water, the state limit.</p>
 <div class="inset"><h3 style="margin:0;font-size:15px">Is it better north of the creek?</h3><p>About 200 yards north, in front of the pump station, tests failed on 11% of mornings, against 63% at the creek mouth.</p></div></section>
 
 <section class="card" id="why"><h2>What goes into the forecast</h2>
-<p>The forecast uses two variables: rain over the last three days, and how wet the ground is.</p>
+<p>The forecast uses two variables: rain over three days, counting today, and how wet the ground is.</p>
 <div class="key"><span><i style="width:14px;height:2px;background:#10222E;vertical-align:3px"></i>ground index</span><span><i style="width:6px;height:10px;background:#1F5F8B;vertical-align:-1px"></i>rain each day</span><span><i style="width:6px;height:10px;background:#1F5F8B;opacity:.45;vertical-align:-1px"></i>rain forecast</span></div>
 <div class="chart" id="chart"><div class="tip" id="tip" hidden></div></div>
 <div class="seg" id="spans" role="group" aria-label="How far back the chart goes"><button type="button" class="btn" data-span="2w" aria-pressed="false">2 weeks</button><button type="button" class="btn" data-span="2m" aria-pressed="true">2 months</button><button type="button" class="btn" data-span="1y" aria-pressed="false">1 year</button></div>
@@ -68,7 +68,7 @@
 <a class="more" href="data/">Explore the data</a></section>
 
 <section class="card" id="work"><h2>Does the forecast work?</h2>
-<p>Each forecast is saved before the test. When the result comes in, the two go side by side. <span class="phone-only">Swipe for older ones.</span><span class="wide-in">The two newest are shown; scroll back for older ones.</span></p>
+<p>Recent forecasts beside the test results. <span class="phone-only">Swipe for older ones.</span><span class="wide-in">The two newest are shown; scroll back for older ones.</span></p>
 <p id="score"></p>
 <div class="cards hs" id="cards" tabindex="0" role="group" aria-label="Forecasts beside the tests, newest first"></div>
 <a class="more" href="about/#well">How well it works on five years of tests</a></section>
@@ -80,11 +80,11 @@
 </div>
 </main>
 <footer id="disclaimer" class="sitefoot">
-  <div>This forecast is an estimate from past test results and weather. It is not a measurement, an official advisory or medical advice. Official beach postings come from San Mateo County Environmental Health.</div>
+  <div>This forecast is an estimate from past test results and weather. It is not a measurement, an official advisory or medical advice. Official beach postings come from <a class="ext" href="https://smchealth.org/division/divisions/environmental-health-services/permits-business-services/water-protection-and-land-use/beach-creek-monitoring-program/">San Mateo County Environmental Health<span class="out" aria-hidden="true">&nbsp;↗</span><span class="vh"> (opens another site)</span></a>.</div>
   <div>The method builds on two published studies of California beaches: <a class="ext" href="https://doi.org/10.1016/j.jenvman.2018.06.058">Searcy and others, 2018<span class="out" aria-hidden="true">&nbsp;↗</span><span class="vh"> (opens another site)</span></a>, and <a class="ext" href="https://doi.org/10.1021/acs.est.2c05972">Searcy and Boehm, 2023<span class="out" aria-hidden="true">&nbsp;↗</span><span class="vh"> (opens another site)</span></a>. Their authors had no part in this project. The <a href="about/">About page</a> explains how this forecast works and where it falls short.</div>
   <div>This is an independent, experimental project for education and advocacy. It is not affiliated with or endorsed by San Mateo County, the City of Pacifica, any other public agency or the Linda Mar Water Quality Coalition, and naming a group here does not mean that group endorses it. The forecast never indicates that the water is safe. It comes with no guarantee of accuracy, and the decision to enter the water is your own. Test results are shown as published by their sources, with the dates the samples were taken.</div>
 </footer>
-<script src="assets/common.js?v=20261220f"></script>
-<script src="assets/forecast-page.js?v=20261220f"></script>
+<script src="assets/common.js?v=20261221a"></script>
+<script src="assets/forecast-page.js?v=20261221a"></script>
 </body>
 </html>

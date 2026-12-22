@@ -19,49 +19,51 @@
     lm5: { lane: "ocean", sh: "c", row: "County test", stat: "county tests", sea: true },
     surf: { lane: "ocean", sh: "t", row: "Surfrider test", stat: "Surfrider tests", sea: true },
     lm7: { lane: "pump", sh: "c", row: "County test, pump station", stat: "pump station tests", sea: true },
-    lm6: { lane: "north", sh: "c", row: "County test, station 6", stat: "station 6 tests", sea: true }       // sampled to 2008, about 200 yards beyond the pump station
+    lm6: { lane: "pump", sh: "c", row: "County test, north of the creek", stat: "earlier tests, further north,", sea: true }       // sampled to 2008, about 200 yards beyond the pump station; shares the pump station's switch and strip
   };
   const LANES = [["LMMS", "Linda Mar Bridge"], ["ADMS", "Sanchez Adobe"], ["PRLT", "Peralta Bridge"], ["SPCM", "Creek mouth, in the creek"], ["avg", "Average of the creek places"],
-    ["creek", "San Pedro Creek, county test"], ["ocean", "Ocean at the creek mouth"], ["pump", "Ocean at the pump station"], ["north", "Ocean north of the pump station (station 6)"]];
+    ["creek", "San Pedro Creek, county test"], ["ocean", "Ocean at the creek mouth"], ["pump", "Ocean north of the creek"]];
   const SVG = { c: '<circle cx="7" cy="7" r="5" fill="#10222E"/>', t: '<path d="M7 2 l5.5 10 h-11 Z" fill="#10222E"/>', d: '<path d="M7 1.4 L12.6 7 L7 12.6 L1.4 7 Z" fill="#10222E"/>',
     bars: '<rect x="2" y="5" width="3" height="8" fill="#1F5F8B"/><rect x="6" y="1" width="3" height="12" fill="#1F5F8B"/><rect x="10" y="8" width="3" height="5" fill="#1F5F8B"/>',
     line: '<path d="M1 11 C5 11 6 3 13 3" fill="none" stroke="#10222E" stroke-width="2"/>' };
+  /* by place, with the group that does the testing named under each switch. [key, name, mark, who]; a line of one string is a heading */
+  const CO = "San Mateo County", LMC = "Linda Mar Water Quality Coalition", CREEK4 = ["LMMS", "ADMS", "PRLT", "SPCM"];
   const GROUPS = [
-    ["county", "San Mateo County", true, [["lm5", "Ocean at the creek mouth (LM5)", "c"], ["lm7", "Ocean at the pump station (LM7), since 2021", "c"], ["lm6", "Ocean further north (LM6), 2000 to 2008", "c"], ["creek", "San Pedro Creek", "c"]]],
-    ["surf", "Surfrider", true, [["surf", "Ocean at the creek mouth, since 2013", "t"]]],
-    ["coal", "Linda Mar Water Quality Coalition", false, [["LMMS", "Linda Mar Bridge", "d"], ["ADMS", "Sanchez Adobe", "d"], ["PRLT", "Peralta Bridge", "d"], ["SPCM", "Creek mouth, in the creek", "d"], ["avg", "Average of the creek places", "d"]]],
-    ["wx", "Weather and water", true, [["rain", "Rain", "bars"], ["wy", "Rain against a normal year", "line"], ["ground", "Ground index", "line"], ["flow", "Creek flow, estimated", "line"], ["air", "Air temperature", "line"], ["water", "Water temperature, estimated", "line"]]],
-    ["other", "Other records", false, [["spills", "Sewer spills", "bars"], ["works", "Construction", "bars"]]],
-    ["marks", "Markings on the chart", false, [["shadow", "Days after a storm"], ["warm", "Warm water, no rain"], ["dry", "Tests after 30 days without rain"], ["spillwin", "Tests within a week of a spill"], ["trend", "Trend lines"]]]
+    ["ocean", "Ocean", true, [["lm5", "Creek mouth", "c", CO], ["surf", "Creek mouth", "t", "Surfrider"], ["lm7", "North of the creek", "c", CO + ", at the pump station"]]],
+    ["creek", "Creek", false, [["Tested by the " + LMC, "", "credit"], ["LMMS", "Linda Mar Bridge", "d"], ["ADMS", "Sanchez Adobe", "d"], ["PRLT", "Peralta Bridge", "d"], ["SPCM", "Creek mouth, in the creek", "d"]]],
+    ["wx", "Weather", true, [["rain", "Rain", "bars"], ["ground", "Ground index", "line"]]],
+    ["more", "More", false, [["Tests"], ["creek", "San Pedro Creek", "c", CO], ["avg", "Average of the four creek places", "d", LMC],
+      ["Weather and water"], ["flow", "Creek flow, estimated", "line"], ["air", "Air temperature", "line"], ["water", "Water temperature, estimated", "line"],
+      ["Other records"], ["spills", "Reported sewage spills", "bars"], ["works", "Construction", "bars"],
+      ["Extra lines and shading"], ["trend", "Trend lines"], ["shadow", "Days after a storm"], ["warm", "Warm water, no rain"], ["dry", "Tests after 30 days without rain"], ["spillwin", "Tests within a week of a reported sewage spill"]]]
   ];
   const WORKS = [["2001-06-01", "2003-09-30", "Creek mouth and flood control"], ["2003-11-01", "2004-04-30", "Capistrano fish passage"], ["2014-06-20", "2015-10-31", "Highway 1 bridge"],
     ["2017-07-01", "2020-06-30", "Sewer storage basin"], ["2026-04-01", "2026-08-14", "Adobe Drive culvert"]];
 
-  /* ---- the views: six fixed ones, and "Days like", which a link can open for any day. Findings are the paper's, in its words or nearly ---- */
+  /* ---- the findings. The heading and sentence over the chart follow what is on it (finding(), below): a highlight first, then the places, then the
+     length of time. Findings are the paper's, in its words or nearly ---- */
   const ONE_YEAR = () => [idx(add(addMonths(END, -12), 1)), N], THREE_MONTHS = () => [idx(add(addMonths(END, -3), 1)), N];
   const VIEWS = {
     uses: { name: "What the forecast uses", on: ["lm5", "surf", "rain", "ground"], range: ONE_YEAR, btn: "1y", map: "ocean",
       text: "Tests fail more often after rain, and more often when the ground is dry.",
       extra: () => wide() && S.a <= idx("2026-07-01") && S.b >= idx("2026-10-31") && S.b - S.a < 800 ? " The run of failures from July to October came with almost no rain." : "" },
     like: { name: () => "Days like " + (LIKE ? LIKE.name : "today"), on: ["lm5", "surf", "rain", "ground"], range: () => [idx(LM.like.SINCE), N], map: "ocean",
-      text: () => LIKE ? `Days like ${LIKE.name}: ${LM.like.rainWords(LIKE.sp)}, and ${LM.like.groundWords(LIKE.sp)}. Since 2022, ${LIKE.n === 1 ? "1 test was" : LIKE.n ? num(LIKE.n) + " tests were" : "no tests were"} taken on days like that${LIKE.n >= LM.like.MIN ? `, and ${num(LIKE.f)} failed` : LIKE.n ? ", which is too few to give a count" : ""}. Those tests are in colour, and the rest are grey.` : "" },
+      text: () => LIKE ? `Days like ${LIKE.name}: ${LM.like.rainWords(LIKE.sp)}, and ${LM.like.groundWords(LIKE.sp)}. Since 2022, ${LIKE.n === 1 ? "1 test was" : LIKE.n ? num(LIKE.n) + " tests were" : "no tests were"} taken on days like that${LIKE.n >= LM.like.MIN ? `, and ${num(LIKE.f)} failed` : LIKE.n ? ", which is too few to give a count" : ""}. Those tests are in color, and the rest are gray.` : "" },
     /* the forecast's two patterns, one view each: the tests the pattern is about are in colour and the rest are grey */
     rain: { name: "After rain", on: ["lm5", "surf", "rain"], range: ONE_YEAR, btn: "1y", map: "ocean", pick: i => r3at(i) >= 1, other: "no rain",
-      groups: [[() => "after " + amt(40) + " or more", p => p.r >= 40], [() => "after less rain than that", p => p.r >= 1 && p.r < 40], [() => "with no rain to speak of", p => p.r < 1]],
+      groups: [[() => "after " + amt(40) + " or more", p => p.r >= 40], [() => "after less rain than that", p => p.r >= 1 && p.r < 40], [() => "with almost no rain", p => p.r < 1]],
       text: () => { const big = since22(p => p.r >= 40), none = since22(p => p.r < 1);
-        return `At the creek mouth, tests fail most often after rain. Since 2022, ${big.f === big.n ? "all " + num(big.n) : num(big.f) + " of " + num(big.n)} tests taken after ${amt(40)} or more of rain in three days failed. With no rain to speak of, about ${Math.round(none.f / none.n * 10)} in 10 did. Tests taken after rain are in colour, and the rest are grey.`; } },
-    dry: { name: "Dry ground, no rain", on: ["lm5", "surf", "rain", "ground"], range: ONE_YEAR, btn: "1y", map: "ocean", pick: i => r3at(i) < 1, other: "after rain",
+        return `At the creek mouth, tests fail most often after rain. Since 2022, ${big.f === big.n ? "all " + num(big.n) : num(big.f) + " of " + num(big.n)} tests taken after ${amt(40)} or more of rain in three days failed. With almost no rain, about ${Math.round(none.f / none.n * 10)} in 10 did. Tests taken after rain are in color, and the rest are gray.`; } },
+    dry: { name: "Dry ground", on: ["lm5", "surf", "rain", "ground"], range: ONE_YEAR, btn: "1y", map: "ocean", pick: i => r3at(i) < 1, other: "after rain",
       groups: [[() => "ground index under 15", p => p.r < 1 && p.g < 15], [() => "ground index 15 to 100", p => p.r < 1 && p.g >= 15 && p.g < 100], [() => "ground index 100 or more", p => p.r < 1 && p.g >= 100]],
       text: () => { const dry = since22(p => p.r < 1 && p.g < 6), wet = since22(p => p.r < 1 && p.g >= 100), pc = t => Math.round(t.f / t.n * 100);
-        return `With no rain, tests at the creek mouth fail more often when the ground is dry: ${pc(dry)}% on the driest ground (a ground index under 6), against ${pc(wet)}% on the wettest (100 or more). Tests with no rain are in colour, and the rest are grey.`; } },
+        return `With almost no rain, tests at the creek mouth fail more often when the ground is dry: ${pc(dry)}% on the driest ground (a ground index under 6), against ${pc(wet)}% on the wettest (100 or more). Those tests are in color, and the rest are gray.`; } },
     creek: { name: "Along the creek", on: ["LMMS", "ADMS", "PRLT", "SPCM", "rain"], range: () => [idx("2024-07-01"), N], map: "creek",
       text: "The Linda Mar Water Quality Coalition tests four places along the creek on the same morning. In dry weather, counts rise along one stretch, between Sanchez Adobe and Peralta Bridge." },
-    pump: { name: "Creek mouth and pump station", on: ["lm5", "lm7", "rain"], range: () => [idx("2021-07-01"), N], map: "ocean",
+    pump: { name: "North of the creek", on: ["lm5", "lm7", "rain"], range: () => [idx("2021-07-01"), N], map: "ocean",
       text: () => { const t = paired("lm7");
-        return `The county tests a second spot about 200 yards north, in front of the pump station. On the ${num(t.n)} mornings since July 2021 when it tested both, the pump station failed on ${t.other}% and the creek mouth on ${t.mouth}%. From 2000 to 2008 the county tested a spot further north instead; it is under San Mateo County in the list, switched off.`; } },
-    both: { name: "Creek and ocean", on: ["SPCM", "lm5", "rain"], range: () => [idx("2024-07-01"), N], map: "creek",
-      text: "The counts at the creek mouth and in the ocean beside it rise and fall together, loosely. When the creek's count was above its middle value, 67% of the county's ocean tests failed. When it was below, 48% did." },
-    eras: { name: "Three eras", on: ["lm5", "trend"], range: () => [0, N], btn: "all", map: "ocean",
+        return `The county also tests about 200 yards north of the creek mouth, in front of the pump station. On the ${num(t.n)} mornings since July 2021 when it tested both spots, the pump station failed on ${t.other}% and the creek mouth on ${t.mouth}%.`; } },
+    eras: { name: "Since 2000", on: ["lm5", "trend"], range: () => [0, N], btn: "all", map: "ocean",
       text: "The beach changed. Of the county's tests at the creek mouth, 9% failed from 2000 to 2013, 35% from 2014 to 2021, and 62% since 2022. The forecast is built only from tests since 2022." }
   };
   /* rain over three days to a day; the creek-mouth ocean tests since 2022 that pass a check; an amount of rain in words */
@@ -74,11 +76,18 @@
   const amt = mm => LM.U.metric ? mm + " mm" : +(mm / 25.4).toFixed(mm < 2.5 ? 2 : 1) + " inches";
   const ERAS = [["2000-01-01", "2000 to 2013", "9% failed"], ["2014-01-01", "2014 to 2021", "35% failed"], ["2022-01-01", "since 2022", "62% failed"]];
 
-  const S = { view: "uses", an: "ent", on: new Set(VIEWS.uses.on), a: 0, b: N, cur: N - 1, map: "ocean", who: "all", open: new Set(GROUPS.filter(g => g[2]).map(g => g[0])) };
+  const S = { view: "uses", hl: "", last: "", an: "ent", on: new Set(VIEWS.uses.on), a: 0, b: N, cur: N - 1, map: "ocean", who: "all", open: new Set(GROUPS.filter(g => g[2]).map(g => g[0])) };
   const D = { ent: {}, ec: {} };                       // D[analyte][series] = [{i, v}] in date order
-  const W = { rain: [], ground: [], wy: [], flow: [], air: [], water: [] };
+  const W = { rain: [], ground: [], flow: [], air: [], water: [] };
   const DRY = [], SHADE = [], SPILLDAY = new Map(), NEARSPILL = new Set(), FC = new Map(), FCDAY = new Map(); let spills = [];
   let LIKE = null;                                     // the day the "Days like" view is about, and the test days within its range of rain and ground index
+  /* which finding goes with what is on the chart */
+  function finding() {
+    if (S.hl) return S.hl;
+    const creek = CREEK4.some(k => S.on.has(k)), pump = S.on.has("lm7");
+    if (creek && !(pump && S.last === "pump")) return "creek"; if (pump) return "pump";
+    return S.on.has("lm5") && S.a < idx("2014-01-01") && S.b > idx("2022-06-01") ? "eras" : "uses";
+  }
   /* S.an is "ent", "ec" or "both". With both, each place gets one strip for each bacteria, because their
      limits differ, and their counts are never added together. A pair is one series and one bacteria. */
   const WORD = { ent: "enterococcus", ec: "E.\u00a0coli" }, both = () => S.an === "both", ans = () => both() ? ["ent", "ec"] : [S.an];
@@ -90,7 +99,7 @@
   const failed = (s, an, v) => v > limit(s, an);
 
   function load(rec, cw, cond, fc, lr) {
-    rec.daily.forEach(r => { const i = idx(r.d); if (i < 0 || i >= N) return; W.rain[i] = r.mm; W.ground[i] = r.s; W.wy[i] = r.wy; W.flow[i] = r.f; W.air[i] = r.t; W.water[i] = r.wt; });
+    rec.daily.forEach(r => { const i = idx(r.d); if (i < 0 || i >= N) return; W.rain[i] = r.mm; W.ground[i] = r.s; W.flow[i] = r.f; W.air[i] = r.t; W.water[i] = r.wt; });
     if (cond) {                                         // the daily file is newer than the weekly one
       if (cond.year) cond.year.rain_mm.forEach((v, k) => { const i = idx(cond.year.from) + k; if (i < N) { W.rain[i] = v; if (W.ground[i] == null) W.ground[i] = cond.year.ground_idx[k]; } });   // the daily file's ground index is only right near its end
       cond.days.forEach(r => { const i = idx(r.date); if (i < N) { W.flow[i] = r.flow_idx; W.air[i] = r.air_temp_mean_c; W.water[i] = r.water_temp_est_c; } });
@@ -147,7 +156,7 @@
   function trend(pts, span) { const k = span > 1500 ? 25 : 4; return pts.length < 2 * k + 1 ? [] : pts.map((p, j) => j < k || j >= pts.length - k ? null : { i: p.i, v: geo(pts.slice(j - k, j + k + 1).map(q => q.v)) }).filter(Boolean); }
 
   function draw() {
-    const box = $("chart"), w = box.clientWidth; if (!w) return;
+    const box = $("chart"), w = box.clientWidth; if (!w) return; S.view = finding();
     const big = w > 500, L = big ? 46 : 30, R = big ? 14 : 6, pw = w - L - R, { a, b } = S, n = b - a, s = pw / n;
     const x = i => L + (i + .5 - a) * s, fs = big ? 11 : 10, ts = big ? 12 : 11, i0 = Math.max(0, Math.floor(a)), i1 = Math.min(N - 1, Math.ceil(b) - 1);
     const T = (X, Y, t, o = {}) => `<text x="${X.toFixed(1)}" y="${Y.toFixed(1)}" font-size="${o.s || fs}" font-weight="${o.w || 400}" fill="${o.c || MUTED}" text-anchor="${o.an || "start"}"${o.halo ? ' stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke"' : ""}>${esc(t)}</text>`;
@@ -160,7 +169,7 @@
     /* bacteria, one strip for each place (and for each bacteria, when both are on) */
     lanes.forEach(([id, name, an], li) => { const top = y, h = lh, Y = v => top + h - YL(v) * h, ks = PR.filter(k => SER[k.s].lane === id && k.an === an).map(k => k.s), lim = limit(ks[0], an), yl = Y(lim); let q = "";
       const bact = an === "ec" ? "E. coli" : both() ? "Enterococcus" : "Bacteria";
-      const title = !many ? (big ? `${bact} in 100 mL of ${SER[ks[0]].sea ? "seawater" : "creek water"}, ${id === "ocean" ? "at the creek mouth" : id === "pump" ? "at the pump station" : id === "north" ? "north of the pump station" : name}` : `${bact} in 100 mL of ${SER[ks[0]].sea ? "seawater" : "creek water"}`)
+      const title = !many ? (big ? `${bact} in 100 mL of ${SER[ks[0]].sea ? "seawater" : "creek water"}, ${id === "ocean" ? "at the creek mouth" : id === "pump" ? "north of the creek" : name}` : `${bact} in 100 mL of ${SER[ks[0]].sea ? "seawater" : "creek water"}`)
         : both() ? `${name}, ${WORD[an]}${li === 0 && big ? " (count in 100 mL)" : ""}` : li === 0 && big ? `${name} (${bact === "Bacteria" ? "bacteria" : bact} in 100 mL)` : name;
       q += T(L, top - 4, title, { s: ts, w: 600, c: INK });
       (h > 100 ? [10, 100, 1000, 10000] : [10, 1000]).forEach(v => { q += H(Y(v)) + T(L - (big ? 8 : 4), Y(v) + 4, big ? num(v) : v >= 1000 ? v / 1000 + "k" : String(v), { an: "end" }); });
@@ -174,12 +183,13 @@
         if (S.on.has("spillwin") && NEARSPILL.has(p.i)) rings += `<circle cx="${X.toFixed(1)}" cy="${P.toFixed(1)}" r="${r + 4.6}" fill="none" stroke="${INK}" stroke-width="1.4" stroke-dasharray="3 2.4"/>`; }));
       const op = count > 700 ? ' opacity=".7"' : "";
       q += (grey ? `<path d="${grey}" fill="#C5D2DB"/>` : "") + `<path d="${path.p}" fill="${PASS}"${op}/><path d="${path.f}" fill="${FAIL}"${op}/>${rings}`;
-      if (S.on.has("trend")) ks.forEach(k => { const t = trend(pts(k, an), n).filter(p => p.i >= i0 - 60 && p.i <= i1 + 60); if (t.length < 2) return; const d = "M" + t.map(p => x(p.i).toFixed(1) + " " + Y(p.v).toFixed(1)).join("L");
+      if (S.on.has("trend") || S.view === "eras") ks.filter(k => S.on.has("trend") || k === "lm5").forEach(k => { const t = trend(pts(k, an), n).filter(p => p.i >= i0 - 60 && p.i <= i1 + 60); if (t.length < 2) return; const d = "M" + t.map(p => x(p.i).toFixed(1) + " " + Y(p.v).toFixed(1)).join("L");
         q += `<g clip-path="url(#plot)"><path d="${d}" fill="none" stroke="#fff" stroke-width="5" opacity=".9"/><path d="${d}" fill="none" stroke="${INK}" stroke-width="2"${ks.indexOf(k) ? ' stroke-dasharray="6 3"' : ""}/></g>`; });
       if (S.view === "eras" && id === "ocean" && an === "ent" && S.on.has("lm5")) ERAS.forEach(([d, nm, sh], k) => { const e = idx(d), z = k < 2 ? idx(ERAS[k + 1][0]) : N, p = Math.max(x(e), L), z1 = Math.min(x(z), w - R); if (z1 - p < 50) return;
         if (k && e > a) q += `<line x1="${p.toFixed(1)}" x2="${p.toFixed(1)}" y1="${top}" y2="${top + h}" stroke="${INK}" stroke-dasharray="2 3"/>`;
         const tight = z1 - p < 80, X = tight ? z1 - 4 : p + 5, anc = tight ? "end" : "start", t2 = tight ? sh.replace(" failed", "") : sh;
         q += T(X, top + 13, z1 - p > 95 ? nm : nm.replace(" to ", "–"), { halo: 1, c: INK, an: anc }) + T(X, top + 27, t2, { w: 600, c: INK, halo: 1, s: ts, an: anc }); });
+      if (id === "pump" && an === "ent" && ks.includes("lm6") && a < idx("2008-09-29")) { const e = Math.max(L, x(idx("2008-10-01"))); q += T(e + 6, top + 13, big ? "To 2008: tested 200 yards further north" : "to 2008: 200 yards", { halo: 1 }) + (big ? "" : T(e + 6, top + 26, "further north", { halo: 1 })); }
       q += T(L + 4, yl - 6, "limit " + lim, { w: 600, c: INK, halo: 1 });
       body.push(q); y += h + gap - (many ? 6 : 0); });
 
@@ -195,7 +205,6 @@
           if (s > 18 && W.rain[i] >= 1) q += T(x(i), top + h - z - 3, U.rainVal(W.rain[i]).toFixed(U.metric ? 0 : 1), { an: "middle", s: 10, halo: 1 }); } }
       else { let px = -1, mx = 0, d = ""; const put = () => { if (mx > 0) d += `M${(px + .5).toFixed(1)} ${top + h}V${Y(mx).toFixed(1)}`; }; for (let i = i0; i <= i1; i++) { const p = Math.floor(x(i)); if (p !== px) { put(); px = p; mx = 0; } mx = Math.max(mx, W.rain[i] || 0); } put(); q += `<path d="${d}" stroke="#1F5F8B" stroke-width="1" fill="none"/>`; }
       return q; });
-    strip("wy", "Rain since October, % of a normal year", small, (top, h) => { const Y = v => top + h - Math.min(v, 300) / 300 * h; return H(top + h, "#D5DDE3") + H(Y(100), INK, ' stroke-dasharray="2 3"') + [0, 100, 300].map(v => T(L - (big ? 8 : 4), Y(v) + 4, v + "%", { an: "end" })).join("") + line(W.wy, Y); });
     const likeG = S.view === "like" && LIKE;
     strip("ground", (big ? "Ground index: how wet the ground is" : "Ground index") + (likeG ? " · shaded: " + LM.like.groundShort(LIKE.sp) : ""), small, (top, h) => { const m = Math.max(120, maxIn(W.ground)) * 1.04, Y = v => top + h - v / m * h;
       const [g0, g1] = likeG ? LM.like.groundRange(LIKE.sp) : [0, 0], y1 = Y(Math.min(g1, m)), y2 = Y(Math.min(g0, m));
@@ -204,7 +213,7 @@
     const temp = (id, name) => strip(id, `${name}, ${U.metric ? "°C" : "°F"}`, small, (top, h) => { const lo = U.metric ? 5 : 40, hi = U.metric ? 25 : 80, mid = U.metric ? 15 : 60, Y = c => { const v = U.tempVal(c); return top + h - Math.max(0, Math.min(1, (v - lo) / (hi - lo))) * h; };
       const yy = v => top + h - (v - lo) / (hi - lo) * h; return [lo, mid, hi].map(v => H(yy(v), v === lo ? "#D5DDE3" : "") + T(L - (big ? 8 : 4), yy(v) + 4, String(v), { an: "end" })).join("") + line(W[id], Y); });
     temp("air", "Air temperature"); temp("water", big ? "Creek water temperature, estimated from the air" : "Creek water temperature, estimated");
-    strip("spills", "Sewer spills reported", 16, (top, h) => H(top + h, "#D5DDE3") + spills.filter(p => p.i >= i0 && p.i <= i1).map(p => `<rect x="${(x(p.i) - 1.5).toFixed(1)}" y="${top}" width="3" height="${h}" fill="${INK}"/>`).join(""));
+    strip("spills", "Reported sewage spills", 16, (top, h) => H(top + h, "#D5DDE3") + spills.filter(p => p.i >= i0 && p.i <= i1).map(p => `<rect x="${(x(p.i) - 1.5).toFixed(1)}" y="${top}" width="3" height="${h}" fill="${INK}"/>`).join(""));
     strip("works", "Construction by the creek", big ? 18 : 30, (top, h) => { let k = 0; return H(top + h, "#D5DDE3") + WORKS.map(([d0, d1, nm]) => { const p = Math.max(L, x(idx(d0))), z = Math.min(w - R, x(Math.min(N - 1, idx(d1)))); if (z < L || p > w - R) return ""; const ry = big ? 0 : 14 * (k++ % 2), W2 = Math.max(3, z - p), fits = nm.length * 5.6 < W2 + 60 || big;
       return `<rect x="${p.toFixed(1)}" y="${top + ry}" width="${W2.toFixed(1)}" height="${big ? 16 : 12}" rx="3" fill="#C5D2DB"/>` + (fits ? T(p + 4 + nm.length * 5.6 > w - R ? w - R : p + 4, top + ry + (big ? 12 : 10), nm, { c: INK, s: 10, halo: 1, an: p + 4 + nm.length * 5.6 > w - R ? "end" : "start" }) : ""); }).join(""); });
 
@@ -232,12 +241,13 @@
     const v = VIEWS[S.view], a = Math.max(0, Math.floor(S.a)), b = Math.min(N - 1, Math.ceil(S.b) - 1), ks = shown();
     const val = t => typeof t === "function" ? t() : t;
     $("v-name").textContent = val(v.name); $("v-text").textContent = val(v.text) + (v.extra ? v.extra() : "");
-    const lp = document.querySelector('#views [data-view="like"]'); if (lp) lp.textContent = LIKE ? LIKE.pill : "Days like today";
+    const lp = $("hl-like"); lp.hidden = !LIKE; if (LIKE) lp.textContent = LIKE.pill;
+    document.querySelectorAll("#marks [data-hl]").forEach(p => p.setAttribute("aria-pressed", String(p.dataset.hl === S.hl)));
     const k = new Set(ks.map(s => SER[s].sh)), ic = (g, t, t2) => `<span><svg width="14" height="14" aria-hidden="true">${g}</svg><span class="wide-in">${t}</span><span class="phone-in">${t2 || t}</span></span>`;
     const ring = dash => `<circle cx="7" cy="7" r="5.5" fill="none" stroke="${INK}" stroke-width="1.4"${dash ? ' stroke-dasharray="3 2.4"' : ""}/>`, dotc = c => `<circle cx="7" cy="7" r="5" fill="${c}"/>`;
     $("legend").innerHTML = (k.has("c") ? ic(SVG.c, "San Mateo County test", "County") : "") + (k.has("t") ? ic(SVG.t, "Surfrider test", "Surfrider") : "") + (k.has("d") ? ic(SVG.d, "Coalition test", "Coalition") : "") + (ks.length ? ic(dotc(PASS), "passed") + ic(dotc(FAIL), "failed") : "") + (S.view === "like" && LIKE ? ic(dotc("#C5D2DB"), "other days") : VIEWS[S.view].other && ks.some(s => s === "lm5" || s === "surf") ? ic(dotc("#C5D2DB"), VIEWS[S.view].other + (S.a < idx(LM.like.SINCE) ? ", or before 2022" : "")) : "") +
-      (S.on.has("dry") ? ic(ring(), "more than 30 days after rain", "30 days dry") : "") + (S.on.has("spillwin") ? ic(ring(1), "within a week of a spill", "near a spill") : "") + (S.on.has("shadow") ? ic('<rect width="14" height="14" fill="#8DB6D6" opacity=".5"/>', "days after a storm") : "") + (S.on.has("warm") ? ic('<rect width="14" height="14" fill="#E3C77A" opacity=".5"/>', "warm water, no rain") : "") +
-      (S.on.has("trend") ? ic(`<path d="M1 10 L5 5 L9 8 L13 3" fill="none" stroke="${INK}" stroke-width="2"/>`, `average of ${S.b - S.a > 1500 ? 51 : 9} tests`) : "") +
+      (S.on.has("dry") ? ic(ring(), "more than 30 days after rain", "30 days dry") : "") + (S.on.has("spillwin") ? ic(ring(1), "within a week of a reported sewage spill", "near a spill") : "") + (S.on.has("shadow") ? ic('<rect width="14" height="14" fill="#8DB6D6" opacity=".5"/>', "days after a storm") : "") + (S.on.has("warm") ? ic('<rect width="14" height="14" fill="#E3C77A" opacity=".5"/>', "warm water, no rain") : "") +
+      (S.on.has("trend") || S.view === "eras" ? ic(`<path d="M1 10 L5 5 L9 8 L13 3" fill="none" stroke="${INK}" stroke-width="2"/>`, `average of ${S.b - S.a > 1500 ? 51 : 9} tests`) : "") +
       `<span class="wide-in">${fmt.dmy(day(a))} to ${fmt.dmy(day(b))} · drag to zoom, point at a day to read it</span>`;
     /* counts for what is in view */
     const cnt = pairs().filter(k => k.s !== "avg" || ks.length === 1).map(k => { const p = pts(k.s, k.an).filter(q => q.i >= a && q.i <= b); return { ...k, n: p.length, f: p.filter(q => failed(k.s, k.an, q.v)).length }; }).filter(c => c.n);
@@ -261,7 +271,6 @@
       said = `${num(t.n)} ${kind} are in view; ${num(t.f)} failed.`; }
     $("summary").textContent = `The chart runs from ${fmt.dmy(day(a))} to ${fmt.dmy(day(b))}. ${said}`;
     const sl = $("slider"); sl.min = a; sl.max = b; sl.value = S.cur; $("sl-a").textContent = fmt.my(day(a)); $("sl-b").textContent = b === N - 1 ? "Today" : fmt.my(day(b));
-    document.querySelectorAll("#views .pill").forEach(p => p.setAttribute("aria-pressed", String(p.dataset.view === S.view)));
     document.querySelectorAll("#times .btn[data-t]").forEach(p => p.setAttribute("aria-pressed", String(p.dataset.t === S.btn)));
     const yr = $("year"); yr.value = S.btn && /^\d{4}$/.test(S.btn) ? S.btn : ""; yr.classList.toggle("sel", !!yr.value);
     read();
@@ -276,11 +285,10 @@
     add2("Rain, that day and two before", U.rain(r3), "Rain, 3 days");
     if (g != null) add2("Ground index", `${Math.round(g)} (${ground(g)})`, "Ground index", ground(g));
     add2("Forecast that morning", f ? `about ${in10(f.level_key)} in 10` : "none yet", "Forecast", f ? `${in10(f.level_key)} in 10` : "none yet");
-    if (S.on.has("wy") && W.wy[i] != null) add2("Rain since October", `${num(W.wy[i])}% of normal`, "Season’s rain", `${num(W.wy[i])}%`);
     if (S.on.has("flow") && W.flow[i] != null) add2("Creek flow, estimated", `index ${num(W.flow[i])}`, "Flow index", num(W.flow[i]));
     if (S.on.has("air") && W.air[i] != null) add2("Air temperature", U.temp(W.air[i]), "Air");
     if (S.on.has("water") && W.water[i] != null) add2("Creek water, estimated", U.temp(W.water[i]), "Water, est.");
-    if (S.on.has("spills") && SPILLDAY.has(i)) add2("Sewer spill reported", num(SPILLDAY.get(i)) + " gallons", "Sewer spill", num(SPILLDAY.get(i)) + " gal");
+    if (S.on.has("spills") && SPILLDAY.has(i)) add2("Reported sewage spill", num(SPILLDAY.get(i)) + " gallons", "Sewage spill", num(SPILLDAY.get(i)) + " gal");
     const row = r => `<div><span>${esc(r[0])}</span><strong>${esc(r[1])}</strong></div>`, d = esc(fmt.full(day(i)));
     $("read-w").innerHTML = `<p class="rd">${d}</p>` + rows.map(row).join(""); $("read-p").innerHTML = `<p class="rd">${d}</p><div class="rg${both() ? " one" : ""}">${short.map(row).join("")}</div>`; $("sl-day").textContent = fmt.full(day(i));
     const c = $("chart"); c.setAttribute("aria-valuemin", Math.floor(S.a)); c.setAttribute("aria-valuemax", Math.ceil(S.b) - 1); c.setAttribute("aria-valuenow", i);
@@ -311,7 +319,7 @@
   }
   function places() {
     const share = s => { const p = (D.ent[s] || []).filter(q => q.i >= idx("2024-07-08")); return Math.round(p.filter(q => q.v > 104).length / p.length * 100) + "%"; };
-    const two = paired("lm7"), P = [["Ocean at the creek mouth (LM5)", "County and Surfrider test here", two.mouth + "%"], ["Ocean at the pump station (LM7)", "County tests here, about 200 yards north", two.other + "%"]];
+    const two = paired("lm7"), P = [["Ocean at the creek mouth", "County and Surfrider test here", two.mouth + "%"], ["Ocean at the pump station", "County tests here, about 200 yards north", two.other + "%"]];
     if (S.map === "creek") P.push(["Creek mouth, in the creek", "The Coalition tests here", share("SPCM")], ["Peralta Bridge", "The Coalition tests here", share("PRLT")], ["Sanchez Adobe", "The Coalition tests here", share("ADMS")], ["Linda Mar Bridge", "The Coalition tests here", share("LMMS")]);
     $("places").innerHTML = P.map((p, i) => `<li><span class="pn">${i + 1}</span><span class="pt"><span>${p[0]}</span><span class="tiny">${p[1]}</span></span><span class="ps"><strong class="fig">${p[2]}</strong> <span class="tiny">failed</span></span></li>`).join("");
     $("places-note").hidden = S.map !== "creek";
@@ -323,11 +331,12 @@
   function panel() {
     const seg = (id, opts, cur) => opts.map(([v, t]) => `<button type="button" data-${id}="${v}" aria-pressed="${v === cur}">${t}</button>`).join("");
     $("seg-an").innerHTML = seg("an", [["ent", "Enterococcus"], ["ec", "E. coli"], ["both", "Both"]], S.an); $("seg-un").innerHTML = seg("un", [["us", "inches, °F"], ["metric", "mm, °C"]], U.metric ? "metric" : "us");
+    $("picks").hidden = !S.open.has("more");
     const usable = k => !SER[k] || has(k);
-    $("groups").innerHTML = GROUPS.map(([id, name, , items]) => { const on = items.filter(i => S.on.has(i[0]) && usable(i[0])).length, open = S.open.has(id);
-      return `<button type="button" class="gh" data-g="${id}" aria-expanded="${open}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="${open ? "M2.5 4.5 L6 8 L9.5 4.5" : "M4.5 2.5 L8 6 L4.5 9.5"}" fill="none" stroke="#10222E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${name}</span><small>${open || on ? `${on} of ${items.length} on` : items.length}</small></button>` +
-        (open ? items.map(([k, t, g]) => { const u = usable(k), o = S.on.has(k) && u; return `<button type="button" class="ly" role="switch" data-k="${k}" aria-checked="${o}"${S.note === k ? ' aria-describedby="ly-note"' : ""}><svg width="14" height="14" aria-hidden="true">${o && g ? SVG[g] : ""}</svg><span>${t}${u ? "" : `<small> (tested for ${S.an === "ent" ? "E. coli" : "enterococcus"})</small>`}</span><i aria-hidden="true"></i></button>${S.note === k ? `<p class="ly-note" id="ly-note">${NOTE[k]}</p>` : ""}`; }).join("") : ""); }).join("");
-    const n = [...S.on].filter(usable).length; $("opensheet").textContent = `What to show · ${n} layer${n === 1 ? "" : "s"} on`;
+    $("groups").innerHTML = GROUPS.map(([id, name, , items]) => { const real = items.filter(i => i[1]), on = real.filter(i => S.on.has(i[0]) && usable(i[0])).length, open = S.open.has(id);
+      return `<button type="button" class="gh" data-g="${id}" aria-expanded="${open}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="${open ? "M2.5 4.5 L6 8 L9.5 4.5" : "M4.5 2.5 L8 6 L4.5 9.5"}" fill="none" stroke="#10222E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${name}</span><small>${on ? on + " on" : ""}</small></button>` +
+        (open ? items.map(([k, t, g, by]) => { if (!t) return `<p class="${g || "sub"}">${k}</p>`; const u = usable(k), o = S.on.has(k) && u; return `<button type="button" class="ly" role="switch" data-k="${k}" aria-checked="${o}"${S.note === k ? ' aria-describedby="ly-note"' : ""}><svg width="14" height="14" aria-hidden="true">${o && g ? SVG[g] : ""}</svg><span>${t}${by ? `<small class="by">${by}</small>` : ""}${u ? "" : `<small> (tested for ${S.an === "ent" ? "E. coli" : "enterococcus"})</small>`}</span><i aria-hidden="true"></i></button>${S.note === k ? `<p class="ly-note" id="ly-note">${NOTE[k]}</p>` : ""}`; }).join("") : ""); }).join("");
+    $("opensheet").textContent = "Choose what to show";
   }
 
   /* ---- the latest results ---- */
@@ -346,10 +355,17 @@
   const zoom = (k, c) => range(c - (c - S.a) * k, c + (S.b - c) * k);
   const setCur = i => { i = Math.max(Math.floor(S.a), Math.min(Math.ceil(S.b) - 1, i)); if (i === S.cur) return; S.cur = i; cursor(); $("slider").value = i; read(); };
   function setTime(t) { if (t === "3m") range(...THREE_MONTHS(), t); else if (t === "1y") range(...ONE_YEAR(), t); else if (t === "5y") range(idx(add(addMonths(END, -60), 1)), N, t); else if (t === "all") range(0, N, t); else { const y = +t; range(idx(y + "-01-01"), Math.min(N, idx(y + 1 + "-01-01")), t); } }
-  function setView(v, opening) { if (v === "like" && !LIKE && !setLike(END)) v = "uses";
-    try { history.replaceState(null, "", v === "like" ? "?like=" + LIKE.date : location.pathname); } catch (e) { /* a file opened from disk */ }
-    S.view = v; S.on = new Set(VIEWS[v].on); S.an = "ent"; S.note = ""; S.map = VIEWS[v].map; S.cur = -1; places(); panel();
-    if (opening && !wide() && v !== "like") range(...THREE_MONTHS(), "3m"); else range(...VIEWS[v].range(), VIEWS[v].btn); }
+  function url() { try { history.replaceState(null, "", S.hl === "like" ? "?like=" + LIKE.date : location.pathname); } catch (e) { /* a file opened from disk */ } }
+  function start(like) { S.hl = like ? "like" : ""; S.cur = -1; S.view = finding(); url(); places(); panel();
+    if (like) range(...VIEWS.like.range()); else if (wide()) range(...ONE_YEAR(), "1y"); else range(...THREE_MONTHS(), "3m"); }
+  /* a highlight colors some of the creek-mouth tests and turns the rest gray; choosing it again takes it off */
+  function highlight(v) { S.hl = S.hl === v ? "" : v; if (S.hl) { S.an = "ent"; ["lm5", "surf", "rain"].concat(v === "rain" ? [] : ["ground"]).forEach(k => S.on.add(k)); }
+    url(); panel(); if (v === "like" && S.hl) range(...VIEWS.like.range()); else if (S.hl && S.b - S.a < 360) range(...ONE_YEAR(), "1y"); else draw(); }
+  function toggle(k) {
+    const on = S.on.has(k); (k === "lm7" ? ["lm7", "lm6"] : [k]).forEach(c => on ? S.on.delete(c) : S.on.add(c));
+    const creek = CREEK4.some(c => S.on.has(c)), isCreek = CREEK4.includes(k);
+    if (isCreek || k === "lm7") { S.last = isCreek ? "creek" : "pump"; if (S.hl) { S.hl = ""; url(); } const m = creek ? "creek" : "ocean"; if (m !== S.map) { S.map = m; places(); } }
+  }
 
   function wire() {
     const c = $("chart"), px = e => e.clientX - c.getBoundingClientRect().left, py = e => e.clientY - c.getBoundingClientRect().top, at = X => S.a + (X - G.L) / G.s;
@@ -373,7 +389,7 @@
     c.addEventListener("keydown", e => { const step = e.shiftKey ? 7 : 1, K = { ArrowLeft: -step, ArrowRight: step, PageUp: 30, PageDown: -30 }[e.key];
       if (K) setCur(S.cur + K); else if (e.key === "Home") setCur(Math.floor(S.a)); else if (e.key === "End") setCur(Math.ceil(S.b) - 1); else if (e.key === "+" || e.key === "=") zoom(.6, S.cur + .5); else if (e.key === "-") zoom(1 / .6, S.cur + .5); else return; e.preventDefault(); });
     $("slider").addEventListener("input", e => setCur(+e.target.value));
-    $("views").addEventListener("click", e => { const b = e.target.closest("[data-view]"); if (b) { setView(b.dataset.view); b.scrollIntoView({ block: "nearest", inline: "center" }); } });
+    $("marks").addEventListener("click", e => { const b = e.target.closest("[data-hl]"); if (b) highlight(b.dataset.hl); });
     $("times").addEventListener("click", e => { const b = e.target.closest("[data-t]"); if (b) setTime(b.dataset.t); });
     $("year").addEventListener("change", e => { if (e.target.value) setTime(e.target.value); });
     $("maptabs").addEventListener("click", e => { const b = e.target.closest("[data-map]"); if (b) { S.map = b.dataset.map; places(); map(); } });
@@ -382,7 +398,7 @@
     $("panel").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const d = b.dataset, flip = d.k && SER[d.k] && !has(d.k); S.note = flip ? d.k : "";
       if (flip) keep(`[data-k=${d.k}]`, () => { S.an = "both"; S.on.add(d.k); panel(); draw(); });
       else if (d.an) keep(`[data-an=${d.an}]`, () => { S.an = d.an; panel(); draw(); }); else if (d.un) keep(`[data-un=${d.un}]`, () => { U.set(d.un); panel(); draw(); });
-      else if (d.g) keep(`[data-g=${d.g}]`, () => { S.open.has(d.g) ? S.open.delete(d.g) : S.open.add(d.g); panel(); }); else if (d.k) keep(`[data-k=${d.k}]`, () => { S.on.has(d.k) ? S.on.delete(d.k) : S.on.add(d.k); panel(); draw(); }); });
+      else if (d.g) keep(`[data-g=${d.g}]`, () => { S.open.has(d.g) ? S.open.delete(d.g) : S.open.add(d.g); panel(); }); else if (d.k) keep(`[data-k=${d.k}]`, () => { toggle(d.k); panel(); draw(); }); });
     /* the phone's sheet: the chart stays in view above it */
     const sheet = on => { document.body.classList.toggle("sheet", on); $("opensheet").setAttribute("aria-expanded", String(on)); if (on) { sheet.y = scrollY; $("legend").scrollIntoView({ block: "start", behavior: "instant" }); $("done").focus({ preventScroll: true }); } else { scrollTo({ top: sheet.y || 0, behavior: "instant" }); $("opensheet").focus({ preventScroll: true }); } };
     $("opensheet").addEventListener("click", () => sheet(true)); $("done").addEventListener("click", () => sheet(false));
@@ -397,6 +413,6 @@
     load(rec, cw, cond, fc, lr);
     $("year").insertAdjacentHTML("beforeend", Array.from({ length: +END.slice(0, 4) - 1999 }, (_, k) => `<option>${+END.slice(0, 4) - k}</option>`).join(""));
     const asked = new URLSearchParams(location.search).get("like");          // a link from the Forecast page: ?like=2026-12-19
-    wire(); setView(asked && setLike(asked) ? "like" : "uses", true); latest(); document.body.dataset.ready = "1";
+    wire(); start(!!asked && setLike(asked)); latest(); document.body.dataset.ready = "1";
   })();
 })();

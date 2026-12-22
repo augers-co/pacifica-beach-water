@@ -10,6 +10,7 @@
   // a failed result: paler near the limit, mid when far over (more than three times the limit), brightest over 1,000
   const failedTag = v => `<strong class="tag f${v > 1000 ? 3 : v > 312 ? 2 : 1}">Failed</strong>`;
 
+
   LM.arrange($("flow"), [{ cls: "two", items: [
     { cls: "stack", items: ["today", "week", "like", "why", "work"] }, { cls: "stack", items: ["results", "read", "who"] }] }]);
 
@@ -60,9 +61,8 @@
       .map(([s, place, who, url, extra]) => { const r = get(s); return r && { ...r, place, who, url, extra }; })
       .filter(Boolean).sort((a, b) => b.date.localeCompare(a.date));
     const over = r => r.compared_to_standard === "over";
-    const line = r => over(r) ? "over the limit" : "under the limit";     // the latest sample only; the county's 30-day average is not shown here
     $("reslist").innerHTML = rows.map(r => `<div class="res" data-place="${r.place === "Pump station" ? "pump" : "mouth"}" data-tone="${over(r) ? "f" + (r.result_mpn > 1000 ? 3 : r.result_mpn > 312 ? 2 : 1) : "pass"}"><div class="r1"><strong>${r.place}</strong><span><span class="fig">${num(r.result_mpn)}</span> ${over(r) ? failedTag(r.result_mpn) : "<strong>Passed</strong>"}</span></div>` +
-      `<p class="small">${out(r.url, r.who)}${r.extra} · ${esc(fmt.long(r.date))} · ${esc(LM.ago(r.date, now))}</p><p class="small">${esc(line(r))}</p></div>`).join("");
+      `<p class="small">${out(r.url, r.who)}${r.extra} · ${esc(fmt.long(r.date))} · ${esc(LM.ago(r.date, now))}</p></div>`).join("");
 
     /* on a full screen, a result and its place on the map light up together */
     // the marker takes the colour of the result pointed at; pointing at the marker itself uses that place's newest result
@@ -74,18 +74,6 @@
     if (!results.wired) { results.wired = true; [$("reslist"), document.querySelector("#results .map svg")].forEach(el => { if (!el) return;
       el.addEventListener("pointerover", e => light(placeOf(e), toneOf(e))); el.addEventListener("pointerleave", () => light(null));
       el.addEventListener("focusin", e => light(placeOf(e), toneOf(e))); el.addEventListener("focusout", () => light(null)); }); }
-
-    /* the date strip: the latest sampling days, and today */
-    const marks = []; rows.forEach(r => { const who = r.who === "Surfrider" ? "Surfrider" : "County", m = marks.find(x => x.date === r.date);
-      if (!m) marks.push({ date: r.date, who: [who] }); else if (!m.who.includes(who)) m.who.push(who); });
-    marks.sort((a, b) => a.date.localeCompare(b.date));
-    const first = marks[0].date, n = Math.min(between(first, now), 27), from = add(now, -n);
-    const named = marks.map(m => [m.who.sort().join(" and "), m.date]);
-    let dots = ""; for (let i = 0; i <= n; i++) { const d = add(from, i), on = marks.some(m => m.date === d), is = d === now;
-      dots += `<span class="${is ? "now on" : on ? "on" : ""}"><i></i>${n <= 13 || on || is ? fmt.weekday(d)[0] : ""}</span>`; }
-    const labs = named.filter(x => x[1] !== now).map(x => `<span>${x[0]}, ${fmt.wd(x[1])}</span>`).concat("<span>Today</span>");
-    $("strip").setAttribute("aria-label", named.map(x => `${x[0]} sampled on ${fmt.long(x[1])}, ${LM.ago(x[1], now)}.`).join(" "));
-    $("strip").innerHTML = `<div class="lab">${labs.join("")}</div><div class="dots">${dots}</div>`;
 
   }
 
@@ -110,9 +98,9 @@
 
   /* ---- why today is at this level ---- */
   function whyText(d, year) {
-    const r = d.inputs.rain3_mm, g = d.inputs.ground_idx, w = ground(g), m = monthOfRain(year), R = d.push && d.push.rain3.direction, G = dirOf(d, "ground");
-    $("w-rain").innerHTML = "<strong>Rain:</strong> " + esc(r < NONE ? "none in the last three days, so no push either way."
-      : R === "up" ? `${U.rain(r)} over the last three days. Tests fail more often after rain, so this raises the odds.` : `${U.rain(r)} over the last three days, too little to push either way.`);
+    const r = d.inputs.rain3_mm, g = d.inputs.ground_idx, w = ground(g), m = monthOfRain(year), R = d.push && d.push.rain3.direction, G = dirOf(d, "ground"), ahead = d.weather && d.weather.rain_day0_src === "forecast" && d.weather.rain_day0_mm >= NONE ? ", counting rain forecast for today" : "";
+    $("w-rain").innerHTML = "<strong>Rain:</strong> " + esc(r < NONE ? "none in three days, counting today, so it does not change the odds."
+      : R === "up" ? `${U.rain(r)} over three days${ahead}. Tests fail more often after rain, so this raises the odds.` : `${U.rain(r)} over three days${ahead}, too little to change the odds.`);
     const state = g >= 40 && m ? `${w} since ${m}'s storms` : w === "medium" ? "neither wet nor dry" : w;
     $("w-ground").innerHTML = "<strong>Ground:</strong> " + esc(state + (G === "none" ? ", so it makes little difference today." : `. Tests at the creek mouth fail more often when the ground is dry, so this ${G === "down" ? "lowers" : "raises"} the odds.`));
   }
@@ -281,7 +269,7 @@
       o += `<line x1="${L}" x2="${W - R}" y1="${B0 + BH}" y2="${B0 + BH}" stroke="#D5DDE3"/>`;
       /* ground index, with the band that counts as "like" shaded */
       const [g0, g1] = LM.like.groundRange(st.sp), y1 = yc(Math.min(g1, gTop)), y2 = yc(Math.max(g0, 1));
-      o += T(L, C0 - 6, "Ground index" + note("shaded: " + LM.like.groundShort(st.sp)), { s: ts, w: 600, c: "#10222E" });
+      o += T(L, C0 - 6, "How wet the ground is" + note("shaded: days like " + st.name), { s: ts, w: 600, c: "#10222E" });
       /* blue under the line, as on the Data page; the band is grey */
       let d = "", area = "", pen = false, last = 0; const step = n > 900 ? 2 : 1, floor = (C0 + CH).toFixed(1), shut = () => { if (pen) area += `L${last} ${floor}Z`; };
       for (let i = Math.max(0, Math.floor(a)); i < Math.min(N, Math.ceil(b)); i += step) { if (grd[i] == null) { shut(); pen = false; continue; } const X = x(i).toFixed(1), Y = yc(grd[i]).toFixed(1);
@@ -290,7 +278,8 @@
       o += `<path d="${area}" fill="#8DB6D6" opacity=".38"/><rect x="${L}" y="${y1.toFixed(1)}" width="${pw}" height="${Math.max(2, y2 - y1).toFixed(1)}" fill="#10222E" opacity=".13"/>`;
       o += `<path d="${d}" fill="none" stroke="#10222E" stroke-width="1.4" stroke-linejoin="round"/>` + T(L - 4, C0 + 8, "wet", { an: "end" }) + T(L - 4, C0 + CH, "dry", { an: "end" }) + ticks;
       if (px && picked.g != null) o += `<circle cx="${px}" cy="${yc(picked.g).toFixed(1)}" r="3.4" fill="#10222E" stroke="#fff" stroke-width="1.2"/>`;
-      const say = `Every test at the creek mouth since 2022, with rain and the ground index. ${st.n ? `The ${st.n} on days like ${st.name} are in colour: ${st.f} failed and ${st.n - st.f} passed.` : `None was on a day like ${st.name}.`} The other days are grey.`;
+      $("like-span").textContent = `${fmt.dmy(add(S0, a))} to ${b >= N ? "today" : fmt.dmy(add(S0, b - 1))}`;      // the days in view, so the end of the chart needs no mark
+      const say = `Every test at the creek mouth since 2022, with rain and the ground index. ${st.n ? `The ${st.n} on days like ${st.name} are in color: ${st.f} failed and ${st.n - st.f} passed.` : `None was on a day like ${st.name}.`} The other days are gray. The chart ends today.`;
       if (sel) o += `<rect x="${Math.min(sel[0], sel[1]).toFixed(1)}" y="${A0}" width="${Math.abs(sel[1] - sel[0]).toFixed(1)}" height="${C0 + CH - A0}" fill="#17486F" opacity=".14"/>`;
       const was = el.querySelector("svg"); if (was) was.remove();
       el.insertAdjacentHTML("afterbegin", `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(say)}">${o}</svg>`);
@@ -299,8 +288,9 @@
     /* the details of one highlighted test, as on the Data page: the newest to begin with, then whichever is pointed at or tapped */
     function read() { const box = $("like-read"), t = picked; box.hidden = !t; if (!t) return;
       const row = (k, v) => `<div><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`;
-      box.innerHTML = `<p class="rd">${esc(fmt.full(t.d))}</p><div class="rg">` + row(t.who === "s" ? "Surfrider test" : "County test", `${num(t.v)}, ${t.fail ? "failed" : "passed"}`) +
+      box.innerHTML = `<p class="tiny">${t === latestLike() ? "Latest test on a day like " : "A past test on a day like "}${esc(st.name)}</p><p class="rd">${esc(fmt.full(t.d))}</p><div class="rg">` + row(t.who === "s" ? "Surfrider test" : "County test", `${num(t.v)}, ${t.fail ? "failed" : "passed"}`) +
         row("Rain, 3 days", U.rain(t.r3)) + row("Ground index", `${Math.round(t.g)} (${ground(t.g)})`) + "</div>"; }
+    function latestLike() { const m = data.tests.filter(t => st.set.has(t)); return m[m.length - 1]; }
     function choose(t) { if (!t || t === picked) return; picked = t; draw(); read(); }
     const near = (px, py, reach) => { let best = null, d = reach; G.hits.forEach(h => { const k = Math.hypot(h.X - px, py == null ? 0 : (h.Y - py) * .5); if (k < d) { d = k; best = h.t; } }); return best; };
     /* moving about: on a phone one finger moves the line and leaves the page free to scroll, and two fingers zoom and move the chart; a mouse drags across a stretch to zoom in on it */
@@ -341,9 +331,9 @@
       cur = k; const d = days[k], sp = LM.like.of(d.inputs.rain3_mm, d.inputs.ground_idx, ext);
       const m = data.tests.filter(t => LM.like.has(sp, t.r3, t.g)), f = m.filter(t => t.fail).length, name = k ? fmt.weekday(d.date) : "today";
       st = { sp, set: new Set(m), n: m.length, f, name }; picked = m.length ? m[m.length - 1] : null;
-      FOLDS.like.btn.textContent = "Days like " + name;
-      $("like-def").innerHTML = `<strong>Days like ${esc(name)}:</strong> ${esc(LM.like.rainWords(sp))}, and ${esc(LM.like.groundWords(sp))}.`;
-      $("like-n").textContent = `Since 2022, ${m.length === 1 ? "1 test at the creek mouth was" : m.length ? num(m.length) + " tests at the creek mouth were" : "no tests at the creek mouth were"} taken on days with similar past rain and ground index levels.`;
+      FOLDS.like.btn.textContent = "Past days like " + name;
+      $("like-def").innerHTML = `<strong>What counts as a day like ${esc(name)}:</strong> ${esc(LM.like.rainWords(sp))}, and ${esc(LM.like.groundPlain(d.inputs.ground_idx))}.`;
+      $("like-n").textContent = `Since 2022, ${m.length === 1 ? "1 test at the creek mouth was" : m.length ? num(m.length) + " tests at the creek mouth were" : "no tests at the creek mouth were"} taken on days like that.`;
       $("like-f").innerHTML = m.length >= LM.like.MIN ? `<strong>${f} of ${m.length} failed.</strong>` : m.length ? "That is too few to give a count." : ""; $("like-f").hidden = !m.length;
       document.querySelectorAll("#like .like-day").forEach(e => { e.textContent = "a day like " + name; });
       $("like-link").href = "data/?like=" + d.date;

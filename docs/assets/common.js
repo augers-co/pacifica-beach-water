@@ -83,10 +83,11 @@ window.LM = (function () {
       return g.length ? { gLo: Math.min(...g), gHi: Math.max(...g), rHi: Math.max(...r) } : {}; },
     groundRange: s => [s.g0, s.g1],
     rainWords(s) { const m = units === "metric", w = m ? "mm" : "inches", a = v => { const x = m ? v : v / 25.4; return m ? String(x < 10 ? +x.toFixed(1) : Math.round(x)) : x < 0.095 ? String(+x.toFixed(2)) : x < 10 ? x.toFixed(1) : String(Math.round(x)); };
-      if (s.dry) return `no rain to speak of over three days (under ${a(1)} ${w})`;
+      if (s.dry) return `almost no rain over three days (under ${a(1)} ${w})`;
       return s.ext.rHi != null && s.r1 >= s.ext.rHi ? `${a(s.r0)} ${w} of rain or more over three days` : `${a(s.r0)} to ${a(s.r1)} ${w} of rain over three days`; },
     groundShort(s) { const lo = Math.round(s.g0), hi = Math.round(s.g1), top = s.ext.gHi != null && s.g1 >= s.ext.gHi, bottom = s.ext.gLo != null && s.g0 <= s.ext.gLo;
       return top && bottom ? "any" : top ? `${lo} or more` : bottom ? `${hi} or less` : `${lo} to ${hi}`; },
+    groundPlain: g => { const w = ground(g); return w === "medium" ? "ground that was neither wet nor dry" : w + " ground"; },
     groundWords(s) { const t = like.groundShort(s); return t === "any" ? "any ground index" : "a ground index of " + t; }
   };
 

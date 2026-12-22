@@ -3,7 +3,7 @@
 (function () {
   "use strict";
   const { $, esc, U, in10 } = LM;
-  LM.arrange($("flow"), [{ cls: "pair", items: ["short", "cannot"] }, "works", "patterns", "well",
+  LM.arrange($("flow"), ["short", "works", "patterns", "well",
     { cls: "pair", items: ["odds", "north"] }, { cls: "pair", items: ["source", "dna"] }, "health", { cls: "pair p57", items: ["paper", "who"] }]);
   if (U.metric) document.querySelectorAll("[data-mm]").forEach(e => { e.textContent = e.dataset.mm; });
 
