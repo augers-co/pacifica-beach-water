@@ -89,10 +89,18 @@ surf_col = next(c for c in new_cols if "SURFACE" in c.upper() and "VOL" in c.upp
 new = pd.read_sql(f'SELECT ESTIMATED_SPILL_START_DATE_AND_TIME sd, '
                   f'"{surf_col}" surf, '
                   f'"ESTIMATED_TOTAL_SPILL_VOLUME_EXITING_THE_SYSTEM_(GAL)" tot, '
-                  f'SPILL_LOCATION_NAME loc FROM sso_pacifica_new', con)
+                  f'SPILL_LOCATION_NAME loc, LATITUDE lat, LONGITUDE lon, '
+                  f'"NAME_OF_RECEIVING_WATER_BODY(S)" water FROM sso_pacifica_new', con)
 new["d"] = pd.to_datetime(new.sd, errors="coerce")
 new["gal"] = pd.to_numeric(new.surf, errors="coerce").fillna(
     pd.to_numeric(new.tot, errors="coerce"))
+# A report can name the creek or ocean a spill reached and still enter 0 gallons
+# for it (Brooks Creek, 8 October 2026): use the total spilled, so it is kept.
+reached = (new.gal == 0) & new.water.fillna("").astype(str).str.strip().ne("")
+new.loc[reached, "gal"] = pd.to_numeric(new.tot, errors="coerce")
+# One spill can be entered once for each place it surfaced: same start, volume
+# and coordinates is one spill.
+new = new.drop_duplicates(subset=["d", "gal", "lat", "lon"])
 sp = pd.concat([old[["d", "gal", "loc"]], new[["d", "gal", "loc"]]], ignore_index=True)
 # Spill locations are free text typed into a state system and shown on a public
 # page: drop markup characters, control characters, and invisible Unicode
