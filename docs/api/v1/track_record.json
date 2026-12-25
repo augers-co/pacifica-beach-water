@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-18T01:21:34Z",
+  "generated_at": "2026-12-25T08:04:24Z",
   "rule_version": "0.2",
   "note": "Each county test that had a forecast logged for it. A result marked provisional comes from the county's weekly results file and is replaced by the state's copy when that arrives. Each forecast keeps the chance and level name it was issued with; the summary groups versions by level, since their cut-offs are the same. The stated shares come from the 2022-2026 record; with few tests, the shares here will swing a lot.",
   "tests": [
@@ -135,6 +135,39 @@
       "gauge_72h_inches": null,
       "gauge_name": null,
       "provisional": true
+    },
+    {
+      "date": "2026-12-21",
+      "result_mpn": 1014,
+      "compared_to_standard": "over",
+      "far_over": true,
+      "forecasts": {
+        "lead0": {
+          "level": "about 8 in 10",
+          "level_key": "high",
+          "chance": 0.814,
+          "rule_version": "0.2"
+        },
+        "lead1": {
+          "level": "about 6 in 10",
+          "level_key": "usual",
+          "chance": 0.648,
+          "rule_version": "0.2"
+        },
+        "lead3": {
+          "level": "about 8 in 10",
+          "level_key": "high",
+          "chance": 0.781,
+          "rule_version": "0.2"
+        }
+      },
+      "rain_assumed_mm": 20.5,
+      "rain_recorded_mm": 15.3,
+      "level_with_recorded_rain": "about 8 in 10",
+      "level_key_with_recorded_rain": "high",
+      "gauge_72h_inches": null,
+      "gauge_name": null,
+      "provisional": true
     }
   ],
   "summary": [
@@ -162,8 +195,8 @@
       "lead_days": 0,
       "level": "about 8 in 10",
       "level_key": "high",
-      "tests": 2,
-      "over": 2,
+      "tests": 3,
+      "over": 3,
       "over_share": 1.0,
       "stated_fail_share": 0.778,
       "stated_tests": 153
@@ -192,9 +225,9 @@
       "lead_days": 1,
       "level": "about 6 in 10",
       "level_key": "usual",
-      "tests": 0,
-      "over": 0,
-      "over_share": null,
+      "tests": 1,
+      "over": 1,
+      "over_share": 1.0,
       "stated_fail_share": 0.59,
       "stated_tests": 122
     },
@@ -242,8 +275,8 @@
       "lead_days": 3,
       "level": "about 8 in 10",
       "level_key": "high",
-      "tests": 1,
-      "over": 1,
+      "tests": 2,
+      "over": 2,
       "over_share": 1.0,
       "stated_fail_share": 0.778,
       "stated_tests": 153
