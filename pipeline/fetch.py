@@ -17,6 +17,8 @@ from pathlib import Path
 import pandas as pd
 import requests
 
+from open_meteo import get_archive
+
 ROOT = Path(__file__).resolve().parent.parent
 DB = ROOT / "data" / "pacifica.db"
 CKAN = "https://data.ca.gov/api/3/action/datastore_search"
@@ -102,20 +104,16 @@ def fetch_beachwatch(con):
 
 
 def fetch_weather(con):
-    r = requests.get(
-        "https://archive-api.open-meteo.com/v1/archive",
-        params={
+    d = get_archive(
+        {
             "latitude": WX_LAT,
             "longitude": WX_LON,
             "start_date": "1998-01-01",
             "end_date": pd.Timestamp.now().strftime("%Y-%m-%d"),
             "daily": "precipitation_sum",
             "timezone": "America/Los_Angeles",
-        },
-        timeout=180,
-    )
-    r.raise_for_status()
-    d = r.json()["daily"]
+        }
+    )["daily"]
     df = pd.DataFrame({"date": d["time"], "precip_mm": d["precipitation_sum"]})
     df.to_sql("weather_daily", con, if_exists="replace", index=False)
     print(f"weather_daily: {len(df)} rows ({df['date'].min()} .. {df['date'].max()})")
@@ -125,20 +123,16 @@ def fetch_wx_extra(con):
     """Daily temperature + solar (the ledger's warmth signal and the inferred
     water temperature both derive from temp_mean). Originally a one-off pull;
     promoted into the chain when the CI cold rebuild exposed it as an orphan."""
-    r = requests.get(
-        "https://archive-api.open-meteo.com/v1/archive",
-        params={
+    d = get_archive(
+        {
             "latitude": WX_LAT,
             "longitude": WX_LON,
             "start_date": "2000-01-01",
             "end_date": pd.Timestamp.now().strftime("%Y-%m-%d"),
             "daily": "temperature_2m_mean,temperature_2m_max,shortwave_radiation_sum",
             "timezone": "America/Los_Angeles",
-        },
-        timeout=180,
-    )
-    r.raise_for_status()
-    d = r.json()["daily"]
+        }
+    )["daily"]
     df = pd.DataFrame({"date": pd.to_datetime(d["time"]), "temp_mean": d["temperature_2m_mean"],
                        "solar_mj": d["shortwave_radiation_sum"], "temp_max": d["temperature_2m_max"]})
     df.to_sql("wx_extra_daily", con, if_exists="replace", index=False)
