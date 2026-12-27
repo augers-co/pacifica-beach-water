@@ -7,6 +7,7 @@ stage/height classification.
 """
 
 import sqlite3
+import sys
 import time
 from pathlib import Path
 
@@ -44,19 +45,37 @@ def fetch_tide(con):
     tide.to_sql("tide_hourly", con, if_exists="replace", index=False)
 
 
+# Open-Meteo normally answers in a few seconds but sometimes stalls (seven failed
+# refreshes, 23-26 December 2026, each after one 300-second wait). Give up on a
+# stalled request sooner and ask again, pausing longer each time. If every
+# attempt fails, the error still stops the refresh.
+RAIN_TIMEOUT = 60
+RAIN_PAUSES = (15, 30, 60, 120)  # seconds between the five attempts
+
+
+def get_rain_json(params):
+    for attempt in range(len(RAIN_PAUSES) + 1):
+        try:
+            r = requests.get("https://archive-api.open-meteo.com/v1/archive",
+                             params=params, timeout=RAIN_TIMEOUT)
+            r.raise_for_status()
+            return r.json()
+        except (requests.RequestException, ValueError) as e:
+            if attempt == len(RAIN_PAUSES):
+                raise
+            print(f"    retry {attempt + 1} after {e}", file=sys.stderr)
+            time.sleep(RAIN_PAUSES[attempt])
+
+
 def fetch_hourly_rain(con):
-    r = requests.get(
-        "https://archive-api.open-meteo.com/v1/archive",
-        params={
+    d = get_rain_json(
+        {
             "latitude": 37.585, "longitude": -122.47,
             "start_date": "2015-01-01",
             "end_date": pd.Timestamp.now().strftime("%Y-%m-%d"),
             "hourly": "precipitation", "timezone": "America/Los_Angeles",
-        },
-        timeout=300,
-    )
-    r.raise_for_status()
-    d = r.json()["hourly"]
+        }
+    )["hourly"]
     df = pd.DataFrame({"dt": d["time"], "precip_mm": d["precipitation"]})
     df.to_sql("rain_hourly", con, if_exists="replace", index=False)
     print(f"  rain_hourly: {len(df)} rows")
