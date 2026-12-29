@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T18:45:56Z",
+  "generated_at": "2026-12-29T16:19:32Z",
   "rule_version": "0.2",
-  "issue_date": "2026-12-28",
-  "issued_at_utc": "2026-12-28T18:45:54Z",
+  "issue_date": "2026-12-29",
+  "issued_at_utc": "2026-12-29T16:19:31Z",
   "stale": false,
   "caveats": [
     "This forecast is experimental.",
@@ -18,115 +18,57 @@
   },
   "days": [
     {
-      "date": "2026-12-28",
+      "date": "2026-12-29",
       "lead_days": 0,
       "level": "about 9 in 10",
       "level_key": "very_high",
-      "chance": 0.914,
+      "chance": 0.891,
       "fail_share": 0.873,
       "far_over_share": 0.691,
       "inputs": {
-        "rain3_mm": 86.8,
-        "rain3_forecast_mm": 59.5,
-        "ground_idx": 105.844
+        "rain3_mm": 57.6,
+        "rain3_forecast_mm": 45.5,
+        "ground_idx": 107.796
       },
       "weather": {
-        "rain_day0_mm": 59.5,
-        "rain_day1_mm": 0.1,
-        "rain_day2_mm": 27.2,
+        "rain_day0_mm": 45.5,
+        "rain_day1_mm": 12.0,
+        "rain_day2_mm": 0.1,
         "rain_day0_src": "forecast",
         "rain_day1_src": "archive",
         "rain_day2_src": "archive",
-        "rain_prob_max_pct": 87,
-        "temp_mean_c": 11.8,
-        "temp_max_c": 14.5,
-        "temp_min_c": 9.9,
-        "sun_mj_m2": 2.96,
-        "wind_max_kmh": 34.5,
-        "wind_dir_deg": 194,
-        "wave_height_max_m": 2.66,
-        "wave_period_max_s": 11.6,
-        "wave_dir_deg": 256,
-        "sea_temp_c": 15.9,
-        "sea_lat": 37.75,
-        "sea_lon": -122.5,
-        "weather_source": "Open-Meteo forecast API (best match, model not named in response); Open-Meteo marine API"
-      },
-      "beyond_experience": true,
-      "beyond_reason": "Rain over three days (86.8 mm) is more than in any of the 448 tests the rule was fitted on (most was 80.9 mm).",
-      "push": {
-        "rain3": {
-          "points": 52.3,
-          "direction": "up",
-          "size": "clear"
-        },
-        "ground": {
-          "points": -3.8,
-          "direction": "down",
-          "size": "a_little"
-        }
-      },
-      "ground_normal": {
-        "normal_idx": 70.891,
-        "pct_of_normal": 149.3,
-        "compared_to_normal": "above",
-        "years": 28,
-        "normal_from": "1998-10-01",
-        "normal_to": "2026-12-27"
-      }
-    },
-    {
-      "date": "2026-12-29",
-      "lead_days": 1,
-      "level": "about 9 in 10",
-      "level_key": "very_high",
-      "chance": 0.934,
-      "fail_share": 0.873,
-      "far_over_share": 0.691,
-      "inputs": {
-        "rain3_mm": 141.7,
-        "rain3_forecast_mm": 141.6,
-        "ground_idx": 110.171
-      },
-      "weather": {
-        "rain_day0_mm": 82.1,
-        "rain_day1_mm": 59.5,
-        "rain_day2_mm": 0.1,
-        "rain_day0_src": "forecast",
-        "rain_day1_src": "forecast",
-        "rain_day2_src": "archive",
         "rain_prob_max_pct": 100,
-        "temp_mean_c": 11.4,
-        "temp_max_c": 14.3,
-        "temp_min_c": 9.6,
-        "sun_mj_m2": 4.88,
-        "wind_max_kmh": 57.8,
-        "wind_dir_deg": 200,
-        "wave_height_max_m": 3.4,
-        "wave_period_max_s": 12.8,
-        "wave_dir_deg": 250,
+        "temp_mean_c": 11.3,
+        "temp_max_c": 13.0,
+        "temp_min_c": 9.8,
+        "sun_mj_m2": 1.85,
+        "wind_max_kmh": 50.6,
+        "wind_dir_deg": 192,
+        "wave_height_max_m": 3.46,
+        "wave_period_max_s": 12.7,
+        "wave_dir_deg": 249,
         "sea_temp_c": 15.7,
         "sea_lat": 37.75,
         "sea_lon": -122.5,
         "weather_source": "Open-Meteo forecast API (best match, model not named in response); Open-Meteo marine API"
       },
-      "beyond_experience": true,
-      "beyond_reason": "Rain over three days (141.7 mm) is more than in any of the 448 tests the rule was fitted on (most was 80.9 mm).",
+      "beyond_experience": false,
+      "beyond_reason": null,
       "push": {
         "rain3": {
-          "points": 54.8,
+          "points": 50.3,
           "direction": "up",
           "size": "clear"
         },
         "ground": {
-          "points": -3.1,
+          "points": -4.9,
           "direction": "down",
           "size": "a_little"
         }
       },
       "ground_normal": {
         "normal_idx": 72.138,
-        "pct_of_normal": 152.7,
+        "pct_of_normal": 149.4,
         "compared_to_normal": "above",
         "years": 28,
         "normal_from": "1998-10-01",
@@ -135,56 +77,56 @@
     },
     {
       "date": "2026-12-30",
-      "lead_days": 2,
+      "lead_days": 1,
       "level": "about 9 in 10",
       "level_key": "very_high",
-      "chance": 0.934,
+      "chance": 0.895,
       "fail_share": 0.873,
       "far_over_share": 0.691,
       "inputs": {
-        "rain3_mm": 153.03,
-        "rain3_forecast_mm": 153.03,
-        "ground_idx": 120.699
+        "rain3_mm": 63.0,
+        "rain3_forecast_mm": 51.0,
+        "ground_idx": 112.053
       },
       "weather": {
-        "rain_day0_mm": 11.43,
-        "rain_day1_mm": 82.1,
-        "rain_day2_mm": 59.5,
+        "rain_day0_mm": 5.5,
+        "rain_day1_mm": 45.5,
+        "rain_day2_mm": 12.0,
         "rain_day0_src": "forecast",
         "rain_day1_src": "forecast",
-        "rain_day2_src": "forecast",
-        "rain_prob_max_pct": 100,
-        "temp_mean_c": 12.5,
-        "temp_max_c": 14.8,
+        "rain_day2_src": "archive",
+        "rain_prob_max_pct": 84,
+        "temp_mean_c": 11.5,
+        "temp_max_c": 13.0,
         "temp_min_c": 9.9,
-        "sun_mj_m2": 1.94,
-        "wind_max_kmh": 42.1,
-        "wind_dir_deg": 220,
-        "wave_height_max_m": 3.3,
-        "wave_period_max_s": 11.0,
-        "wave_dir_deg": 245,
+        "sun_mj_m2": 2.29,
+        "wind_max_kmh": 45.8,
+        "wind_dir_deg": 226,
+        "wave_height_max_m": 3.42,
+        "wave_period_max_s": 11.2,
+        "wave_dir_deg": 243,
         "sea_temp_c": 15.5,
         "sea_lat": 37.75,
         "sea_lon": -122.5,
         "weather_source": "Open-Meteo forecast API (best match, model not named in response); Open-Meteo marine API"
       },
-      "beyond_experience": true,
-      "beyond_reason": "Rain over three days (153.0 mm) is more than in any of the 448 tests the rule was fitted on (most was 80.9 mm).",
+      "beyond_experience": false,
+      "beyond_reason": null,
       "push": {
         "rain3": {
-          "points": 56.0,
+          "points": 51.1,
           "direction": "up",
           "size": "clear"
         },
         "ground": {
-          "points": -3.2,
+          "points": -4.8,
           "direction": "down",
           "size": "a_little"
         }
       },
       "ground_normal": {
         "normal_idx": 73.524,
-        "pct_of_normal": 164.2,
+        "pct_of_normal": 152.4,
         "compared_to_normal": "above",
         "years": 28,
         "normal_from": "1998-10-01",
@@ -193,56 +135,56 @@
     },
     {
       "date": "2026-12-31",
-      "lead_days": 3,
+      "lead_days": 2,
       "level": "about 9 in 10",
       "level_key": "very_high",
-      "chance": 0.918,
+      "chance": 0.887,
       "fail_share": 0.873,
       "far_over_share": 0.691,
       "inputs": {
-        "rain3_mm": 116.23,
-        "rain3_forecast_mm": 116.23,
-        "ground_idx": 134.204
+        "rain3_mm": 58.2,
+        "rain3_forecast_mm": 58.2,
+        "ground_idx": 117.983
       },
       "weather": {
-        "rain_day0_mm": 22.7,
-        "rain_day1_mm": 11.43,
-        "rain_day2_mm": 82.1,
+        "rain_day0_mm": 7.2,
+        "rain_day1_mm": 5.5,
+        "rain_day2_mm": 45.5,
         "rain_day0_src": "forecast",
         "rain_day1_src": "forecast",
         "rain_day2_src": "forecast",
-        "rain_prob_max_pct": 94,
-        "temp_mean_c": 9.9,
-        "temp_max_c": 10.9,
-        "temp_min_c": 8.5,
-        "sun_mj_m2": 0.62,
-        "wind_max_kmh": 16.7,
-        "wind_dir_deg": 216,
-        "wave_height_max_m": 3.04,
-        "wave_period_max_s": 13.8,
-        "wave_dir_deg": 259,
+        "rain_prob_max_pct": 100,
+        "temp_mean_c": 10.7,
+        "temp_max_c": 12.2,
+        "temp_min_c": 9.0,
+        "sun_mj_m2": 2.97,
+        "wind_max_kmh": 28.5,
+        "wind_dir_deg": 204,
+        "wave_height_max_m": 3.18,
+        "wave_period_max_s": 13.9,
+        "wave_dir_deg": 261,
         "sea_temp_c": 15.4,
         "sea_lat": 37.75,
         "sea_lon": -122.5,
         "weather_source": "Open-Meteo forecast API (best match, model not named in response); Open-Meteo marine API"
       },
-      "beyond_experience": true,
-      "beyond_reason": "Rain over three days (116.2 mm) is more than in any of the 448 tests the rule was fitted on (most was 80.9 mm).",
+      "beyond_experience": false,
+      "beyond_reason": null,
       "push": {
         "rain3": {
-          "points": 55.7,
+          "points": 51.0,
           "direction": "up",
           "size": "clear"
         },
         "ground": {
-          "points": -4.2,
+          "points": -5.3,
           "direction": "down",
           "size": "a_little"
         }
       },
       "ground_normal": {
         "normal_idx": 74.927,
-        "pct_of_normal": 179.1,
+        "pct_of_normal": 157.5,
         "compared_to_normal": "above",
         "years": 28,
         "normal_from": "1998-10-01",
@@ -251,34 +193,34 @@
     },
     {
       "date": "2027-01-01",
-      "lead_days": 4,
-      "level": "about 9 in 10",
-      "level_key": "very_high",
-      "chance": 0.856,
-      "fail_share": 0.873,
-      "far_over_share": 0.691,
+      "lead_days": 3,
+      "level": "about 8 in 10",
+      "level_key": "high",
+      "chance": 0.836,
+      "fail_share": 0.778,
+      "far_over_share": 0.359,
       "inputs": {
-        "rain3_mm": 45.03,
-        "rain3_forecast_mm": 45.03,
-        "ground_idx": 147.298
+        "rain3_mm": 29.7,
+        "rain3_forecast_mm": 29.7,
+        "ground_idx": 123.44
       },
       "weather": {
-        "rain_day0_mm": 10.9,
-        "rain_day1_mm": 22.7,
-        "rain_day2_mm": 11.43,
+        "rain_day0_mm": 17.0,
+        "rain_day1_mm": 7.2,
+        "rain_day2_mm": 5.5,
         "rain_day0_src": "forecast",
         "rain_day1_src": "forecast",
         "rain_day2_src": "forecast",
-        "rain_prob_max_pct": 89,
-        "temp_mean_c": 9.7,
-        "temp_max_c": 12.1,
-        "temp_min_c": 8.3,
-        "sun_mj_m2": 7.07,
-        "wind_max_kmh": 19.7,
-        "wind_dir_deg": 26,
-        "wave_height_max_m": 2.74,
-        "wave_period_max_s": 14.3,
-        "wave_dir_deg": 272,
+        "rain_prob_max_pct": 91,
+        "temp_mean_c": 10.9,
+        "temp_max_c": 13.0,
+        "temp_min_c": 9.5,
+        "sun_mj_m2": 1.2,
+        "wind_max_kmh": 20.6,
+        "wind_dir_deg": 68,
+        "wave_height_max_m": 3.16,
+        "wave_period_max_s": 14.1,
+        "wave_dir_deg": 261,
         "sea_temp_c": 15.3,
         "sea_lat": 37.75,
         "sea_lon": -122.5,
@@ -288,7 +230,181 @@
       "beyond_reason": null,
       "push": {
         "rain3": {
-          "points": 50.7,
+          "points": 46.4,
+          "direction": "up",
+          "size": "clear"
+        },
+        "ground": {
+          "points": -7.7,
+          "direction": "down",
+          "size": "a_little"
+        }
+      },
+      "ground_normal": {
+        "normal_idx": 75.822,
+        "pct_of_normal": 162.8,
+        "compared_to_normal": "above",
+        "years": 35,
+        "normal_from": "1998-10-01",
+        "normal_to": "2026-12-27"
+      }
+    },
+    {
+      "date": "2027-01-02",
+      "lead_days": 4,
+      "level": "about 8 in 10",
+      "level_key": "high",
+      "chance": 0.815,
+      "fail_share": 0.778,
+      "far_over_share": 0.359,
+      "inputs": {
+        "rain3_mm": 24.4,
+        "rain3_forecast_mm": 24.4,
+        "ground_idx": 129.045
+      },
+      "weather": {
+        "rain_day0_mm": 0.2,
+        "rain_day1_mm": 17.0,
+        "rain_day2_mm": 7.2,
+        "rain_day0_src": "forecast",
+        "rain_day1_src": "forecast",
+        "rain_day2_src": "forecast",
+        "rain_prob_max_pct": 57,
+        "temp_mean_c": 10.6,
+        "temp_max_c": 11.9,
+        "temp_min_c": 9.2,
+        "sun_mj_m2": 3.43,
+        "wind_max_kmh": 36.2,
+        "wind_dir_deg": 299,
+        "wave_height_max_m": 3.56,
+        "wave_period_max_s": 11.2,
+        "wave_dir_deg": 284,
+        "sea_temp_c": 15.2,
+        "sea_lat": 37.75,
+        "sea_lon": -122.5,
+        "weather_source": "Open-Meteo forecast API (best match, model not named in response); Open-Meteo marine API"
+      },
+      "beyond_experience": false,
+      "beyond_reason": null,
+      "push": {
+        "rain3": {
+          "points": 44.9,
+          "direction": "up",
+          "size": "clear"
+        },
+        "ground": {
+          "points": -8.8,
+          "direction": "down",
+          "size": "a_little"
+        }
+      },
+      "ground_normal": {
+        "normal_idx": 78.378,
+        "pct_of_normal": 164.6,
+        "compared_to_normal": "above",
+        "years": 28,
+        "normal_from": "1998-10-01",
+        "normal_to": "2026-12-27"
+      }
+    },
+    {
+      "date": "2027-01-03",
+      "lead_days": 5,
+      "level": "about 9 in 10",
+      "level_key": "very_high",
+      "chance": 0.879,
+      "fail_share": 0.873,
+      "far_over_share": 0.691,
+      "inputs": {
+        "rain3_mm": 57.2,
+        "rain3_forecast_mm": 57.2,
+        "ground_idx": 134.41
+      },
+      "weather": {
+        "rain_day0_mm": 40.0,
+        "rain_day1_mm": 0.2,
+        "rain_day2_mm": 17.0,
+        "rain_day0_src": "forecast",
+        "rain_day1_src": "forecast",
+        "rain_day2_src": "forecast",
+        "rain_prob_max_pct": 93,
+        "temp_mean_c": 12.3,
+        "temp_max_c": 13.8,
+        "temp_min_c": 10.7,
+        "sun_mj_m2": 0.92,
+        "wind_max_kmh": 45.7,
+        "wind_dir_deg": 195,
+        "wave_height_max_m": 2.36,
+        "wave_period_max_s": 10.2,
+        "wave_dir_deg": 249,
+        "sea_temp_c": 15.1,
+        "sea_lat": 37.75,
+        "sea_lon": -122.5,
+        "weather_source": "Open-Meteo forecast API (best match, model not named in response); Open-Meteo marine API"
+      },
+      "beyond_experience": false,
+      "beyond_reason": null,
+      "push": {
+        "rain3": {
+          "points": 51.8,
+          "direction": "up",
+          "size": "clear"
+        },
+        "ground": {
+          "points": -6.1,
+          "direction": "down",
+          "size": "a_little"
+        }
+      },
+      "ground_normal": {
+        "normal_idx": 79.889,
+        "pct_of_normal": 168.2,
+        "compared_to_normal": "above",
+        "years": 28,
+        "normal_from": "1998-10-01",
+        "normal_to": "2026-12-27"
+      }
+    },
+    {
+      "date": "2027-01-04",
+      "lead_days": 6,
+      "level": "about 9 in 10",
+      "level_key": "very_high",
+      "chance": 0.851,
+      "fail_share": 0.873,
+      "far_over_share": 0.691,
+      "inputs": {
+        "rain3_mm": 40.4,
+        "rain3_forecast_mm": 40.4,
+        "ground_idx": 140.701
+      },
+      "weather": {
+        "rain_day0_mm": 0.2,
+        "rain_day1_mm": 40.0,
+        "rain_day2_mm": 0.2,
+        "rain_day0_src": "forecast",
+        "rain_day1_src": "forecast",
+        "rain_day2_src": "forecast",
+        "rain_prob_max_pct": 71,
+        "temp_mean_c": 10.4,
+        "temp_max_c": 12.7,
+        "temp_min_c": 8.5,
+        "sun_mj_m2": 8.22,
+        "wind_max_kmh": 20.1,
+        "wind_dir_deg": 8,
+        "wave_height_max_m": 2.24,
+        "wave_period_max_s": 12.3,
+        "wave_dir_deg": 268,
+        "sea_temp_c": 14.9,
+        "sea_lat": 37.75,
+        "sea_lon": -122.5,
+        "weather_source": "Open-Meteo forecast API (best match, model not named in response); Open-Meteo marine API"
+      },
+      "beyond_experience": false,
+      "beyond_reason": null,
+      "push": {
+        "rain3": {
+          "points": 49.6,
           "direction": "up",
           "size": "clear"
         },
@@ -299,124 +415,8 @@
         }
       },
       "ground_normal": {
-        "normal_idx": 75.822,
-        "pct_of_normal": 194.3,
-        "compared_to_normal": "above",
-        "years": 35,
-        "normal_from": "1998-10-01",
-        "normal_to": "2026-12-27"
-      }
-    },
-    {
-      "date": "2027-01-02",
-      "lead_days": 5,
-      "level": "about 8 in 10",
-      "level_key": "high",
-      "chance": 0.826,
-      "fail_share": 0.778,
-      "far_over_share": 0.359,
-      "inputs": {
-        "rain3_mm": 33.6,
-        "rain3_forecast_mm": 33.6,
-        "ground_idx": 159.967
-      },
-      "weather": {
-        "rain_day0_mm": 0.0,
-        "rain_day1_mm": 10.9,
-        "rain_day2_mm": 22.7,
-        "rain_day0_src": "forecast",
-        "rain_day1_src": "forecast",
-        "rain_day2_src": "forecast",
-        "rain_prob_max_pct": 50,
-        "temp_mean_c": 10.2,
-        "temp_max_c": 12.2,
-        "temp_min_c": 8.6,
-        "sun_mj_m2": 10.38,
-        "wind_max_kmh": 34.7,
-        "wind_dir_deg": 313,
-        "wave_height_max_m": 2.66,
-        "wave_period_max_s": 13.1,
-        "wave_dir_deg": 283,
-        "sea_temp_c": 15.3,
-        "sea_lat": 37.75,
-        "sea_lon": -122.5,
-        "weather_source": "Open-Meteo forecast API (best match, model not named in response); Open-Meteo marine API"
-      },
-      "beyond_experience": false,
-      "beyond_reason": null,
-      "push": {
-        "rain3": {
-          "points": 48.7,
-          "direction": "up",
-          "size": "clear"
-        },
-        "ground": {
-          "points": -9.2,
-          "direction": "down",
-          "size": "a_little"
-        }
-      },
-      "ground_normal": {
-        "normal_idx": 78.378,
-        "pct_of_normal": 204.1,
-        "compared_to_normal": "above",
-        "years": 28,
-        "normal_from": "1998-10-01",
-        "normal_to": "2026-12-27"
-      }
-    },
-    {
-      "date": "2027-01-03",
-      "lead_days": 6,
-      "level": "about 8 in 10",
-      "level_key": "high",
-      "chance": 0.823,
-      "fail_share": 0.778,
-      "far_over_share": 0.359,
-      "inputs": {
-        "rain3_mm": 34.1,
-        "rain3_forecast_mm": 34.1,
-        "ground_idx": 171.092
-      },
-      "weather": {
-        "rain_day0_mm": 23.2,
-        "rain_day1_mm": 0.0,
-        "rain_day2_mm": 10.9,
-        "rain_day0_src": "forecast",
-        "rain_day1_src": "forecast",
-        "rain_day2_src": "forecast",
-        "rain_prob_max_pct": 89,
-        "temp_mean_c": 12.6,
-        "temp_max_c": 14.5,
-        "temp_min_c": 10.4,
-        "sun_mj_m2": 1.67,
-        "wind_max_kmh": 49.7,
-        "wind_dir_deg": 175,
-        "wave_height_max_m": 2.4,
-        "wave_period_max_s": 10.5,
-        "wave_dir_deg": 250,
-        "sea_temp_c": 15.2,
-        "sea_lat": 37.75,
-        "sea_lon": -122.5,
-        "weather_source": "Open-Meteo forecast API (best match, model not named in response); Open-Meteo marine API"
-      },
-      "beyond_experience": false,
-      "beyond_reason": null,
-      "push": {
-        "rain3": {
-          "points": 49.1,
-          "direction": "up",
-          "size": "clear"
-        },
-        "ground": {
-          "points": -9.7,
-          "direction": "down",
-          "size": "a_little"
-        }
-      },
-      "ground_normal": {
-        "normal_idx": 79.889,
-        "pct_of_normal": 214.2,
+        "normal_idx": 81.318,
+        "pct_of_normal": 173.0,
         "compared_to_normal": "above",
         "years": 28,
         "normal_from": "1998-10-01",
@@ -703,6 +703,13 @@
       "level_key": "very_high",
       "level": "about 9 in 10",
       "chance": 0.914,
+      "rule_version": "0.2"
+    },
+    {
+      "date": "2026-12-29",
+      "level_key": "very_high",
+      "level": "about 9 in 10",
+      "chance": 0.891,
       "rule_version": "0.2"
     }
   ]
