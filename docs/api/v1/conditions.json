@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-29T22:12:35Z",
+  "generated_at": "2026-12-30T00:57:15Z",
   "rule_version": "0.2",
   "as_of": "2026-12-29",
   "source": "Open-Meteo forecast API (best match, model not named in response); Open-Meteo marine API; ERA5 archive for past days",
@@ -142,80 +142,80 @@
     },
     {
       "date": "2026-12-29",
-      "rain_mm": 31.6,
+      "rain_mm": 40.5,
       "rain_src": "forecast",
-      "flow_idx": 67.954,
+      "flow_idx": 72.404,
       "ground_idx": 107.796,
-      "rain_shadow": 55.34,
-      "air_temp_mean_c": 11.4,
-      "water_temp_est_c": 10.0
+      "rain_shadow": 64.24,
+      "air_temp_mean_c": 11.8,
+      "water_temp_est_c": 10.1
     },
     {
       "date": "2026-12-30",
-      "rain_mm": 1.6,
+      "rain_mm": 8.4,
       "rain_src": "forecast",
-      "flow_idx": 77.758,
-      "ground_idx": 111.358,
-      "rain_shadow": 42.0,
-      "air_temp_mean_c": 11.3,
-      "water_temp_est_c": 10.5
+      "flow_idx": 89.613,
+      "ground_idx": 111.803,
+      "rain_shadow": 55.3,
+      "air_temp_mean_c": 11.8,
+      "water_temp_est_c": 10.6
     },
     {
       "date": "2026-12-31",
-      "rain_mm": 5.43,
+      "rain_mm": 4.45,
       "rain_src": "forecast",
-      "flow_idx": 73.498,
-      "ground_idx": 115.793,
-      "rain_shadow": 36.09,
-      "air_temp_mean_c": 10.4,
-      "water_temp_est_c": 10.5
+      "flow_idx": 87.077,
+      "ground_idx": 117.41,
+      "rain_shadow": 44.82,
+      "air_temp_mean_c": 10.3,
+      "water_temp_est_c": 10.6
     },
     {
       "date": "2027-01-01",
-      "rain_mm": 35.9,
+      "rain_mm": 0.0,
       "rain_src": "forecast",
-      "flow_idx": 86.813,
-      "ground_idx": 119.669,
-      "rain_shadow": 62.25,
-      "air_temp_mean_c": 8.7,
-      "water_temp_est_c": 10.0
+      "flow_idx": 80.594,
+      "ground_idx": 122.596,
+      "rain_shadow": 32.72,
+      "air_temp_mean_c": 9.2,
+      "water_temp_est_c": 10.2
     },
     {
       "date": "2027-01-02",
       "rain_mm": 0.0,
       "rain_src": "forecast",
-      "flow_idx": 96.081,
-      "ground_idx": 124.76,
-      "rain_shadow": 45.44,
-      "air_temp_mean_c": 10.5,
-      "water_temp_est_c": 9.6
-    },
-    {
-      "date": "2027-01-03",
-      "rain_mm": 18.9,
-      "rain_src": "forecast",
-      "flow_idx": 95.923,
-      "ground_idx": 130.626,
-      "rain_shadow": 52.07,
-      "air_temp_mean_c": 12.0,
+      "flow_idx": 72.535,
+      "ground_idx": 126.977,
+      "rain_shadow": 23.88,
+      "air_temp_mean_c": 10.4,
       "water_temp_est_c": 9.8
     },
     {
-      "date": "2027-01-04",
-      "rain_mm": 8.6,
+      "date": "2027-01-03",
+      "rain_mm": 28.2,
       "rain_src": "forecast",
-      "flow_idx": 100.081,
-      "ground_idx": 136.299,
-      "rain_shadow": 46.61,
-      "air_temp_mean_c": 12.6,
+      "flow_idx": 79.381,
+      "ground_idx": 130.421,
+      "rain_shadow": 45.63,
+      "air_temp_mean_c": 11.8,
       "water_temp_est_c": 9.9
+    },
+    {
+      "date": "2027-01-04",
+      "rain_mm": 3.0,
+      "rain_src": "forecast",
+      "flow_idx": 87.043,
+      "ground_idx": 134.447,
+      "rain_shadow": 36.31,
+      "air_temp_mean_c": 11.9,
+      "water_temp_est_c": 10.0
     }
   ],
   "rain_30d": {
     "from": "2026-11-30",
     "to": "2026-12-29",
-    "total_mm": 124.8,
-    "forecast_mm": 31.6,
+    "total_mm": 133.7,
+    "forecast_mm": 40.5,
     "storms": [
       {
         "start": "2026-11-29",
@@ -248,8 +248,8 @@
       {
         "start": "2026-12-28",
         "end": "2026-12-29",
-        "total_mm": 43.6,
-        "wettest_day_mm": 31.6,
+        "total_mm": 52.5,
+        "wettest_day_mm": 40.5,
         "includes_forecast": true
       }
     ]
@@ -624,13 +624,13 @@
       27.2,
       0.1,
       12.0,
-      31.6,
-      1.6,
-      5.4,
-      35.9,
+      40.5,
+      8.4,
+      4.5,
       0.0,
-      18.9,
-      8.6
+      0.0,
+      28.2,
+      3.0
     ],
     "ground_idx": [
       39.0,
@@ -999,12 +999,12 @@
       103.9,
       105.8,
       107.8,
-      111.4,
-      115.8,
-      119.7,
-      124.8,
-      130.6,
-      136.3
+      111.8,
+      117.4,
+      122.6,
+      127.0,
+      130.4,
+      134.4
     ]
   },
   "water_temp_trend": "steady",
