@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T22:04:17Z",
+  "generated_at": "2026-12-31T00:39:43Z",
   "rule_version": "0.2",
   "as_of": "2026-12-30",
   "source": "Open-Meteo forecast API (best match, model not named in response); Open-Meteo marine API; ERA5 archive for past days",
@@ -142,80 +142,80 @@
     },
     {
       "date": "2026-12-30",
-      "rain_mm": 12.3,
+      "rain_mm": 11.9,
       "rain_src": "forecast",
-      "flow_idx": 90.423,
+      "flow_idx": 90.223,
       "ground_idx": 111.743,
-      "rain_shadow": 58.32,
+      "rain_shadow": 57.92,
       "air_temp_mean_c": 12.3,
       "water_temp_est_c": 10.6
     },
     {
       "date": "2026-12-31",
-      "rain_mm": 5.4,
+      "rain_mm": 13.3,
       "rain_src": "forecast",
-      "flow_idx": 90.231,
-      "ground_idx": 117.433,
-      "rain_shadow": 47.97,
-      "air_temp_mean_c": 10.4,
+      "flow_idx": 93.801,
+      "ground_idx": 117.413,
+      "rain_shadow": 55.58,
+      "air_temp_mean_c": 10.3,
       "water_temp_est_c": 10.5
     },
     {
       "date": "2027-01-01",
       "rain_mm": 36.75,
       "rain_src": "forecast",
-      "flow_idx": 102.283,
-      "ground_idx": 122.933,
-      "rain_shadow": 71.77,
-      "air_temp_mean_c": 9.4,
+      "flow_idx": 109.446,
+      "ground_idx": 123.271,
+      "rain_shadow": 77.32,
+      "air_temp_mean_c": 9.6,
       "water_temp_est_c": 10.2
     },
     {
       "date": "2027-01-02",
-      "rain_mm": 0.7,
+      "rain_mm": 1.9,
       "rain_src": "forecast",
-      "flow_idx": 110.78,
-      "ground_idx": 129.473,
-      "rain_shadow": 53.09,
-      "air_temp_mean_c": 10.6,
+      "flow_idx": 117.826,
+      "ground_idx": 130.517,
+      "rain_shadow": 58.35,
+      "air_temp_mean_c": 10.5,
       "water_temp_est_c": 9.8
     },
     {
       "date": "2027-01-03",
-      "rain_mm": 21.6,
+      "rain_mm": 17.0,
       "rain_src": "forecast",
-      "flow_idx": 110.852,
-      "ground_idx": 136.667,
-      "rain_shadow": 60.36,
-      "air_temp_mean_c": 12.2,
-      "water_temp_est_c": 10.0
+      "flow_idx": 115.494,
+      "ground_idx": 138.384,
+      "rain_shadow": 59.59,
+      "air_temp_mean_c": 11.3,
+      "water_temp_est_c": 9.9
     },
     {
       "date": "2027-01-04",
-      "rain_mm": 3.3,
+      "rain_mm": 0.1,
       "rain_src": "forecast",
-      "flow_idx": 112.217,
-      "ground_idx": 143.652,
-      "rain_shadow": 47.36,
-      "air_temp_mean_c": 12.0,
-      "water_temp_est_c": 10.1
+      "flow_idx": 112.494,
+      "ground_idx": 145.782,
+      "rain_shadow": 43.6,
+      "air_temp_mean_c": 11.0,
+      "water_temp_est_c": 9.8
     },
     {
       "date": "2027-01-05",
-      "rain_mm": 37.5,
+      "rain_mm": 38.4,
       "rain_src": "forecast",
-      "flow_idx": 121.395,
-      "ground_idx": 150.564,
-      "rain_shadow": 72.07,
-      "air_temp_mean_c": 14.2,
-      "water_temp_est_c": 10.6
+      "flow_idx": 120.495,
+      "ground_idx": 152.658,
+      "rain_shadow": 70.23,
+      "air_temp_mean_c": 14.6,
+      "water_temp_est_c": 10.3
     }
   ],
   "rain_30d": {
     "from": "2026-12-01",
     "to": "2026-12-30",
-    "total_mm": 137.1,
-    "forecast_mm": 12.3,
+    "total_mm": 136.7,
+    "forecast_mm": 11.9,
     "storms": [
       {
         "start": "2026-12-03",
@@ -241,7 +241,7 @@
       {
         "start": "2026-12-28",
         "end": "2026-12-30",
-        "total_mm": 63.6,
+        "total_mm": 63.2,
         "wettest_day_mm": 39.3,
         "includes_forecast": true
       }
@@ -617,13 +617,13 @@
       0.1,
       12.0,
       39.3,
-      12.3,
-      5.4,
+      11.9,
+      13.3,
       36.8,
-      0.7,
-      21.6,
-      3.3,
-      37.5
+      1.9,
+      17.0,
+      0.1,
+      38.4
     ],
     "ground_idx": [
       42.8,
@@ -993,15 +993,15 @@
       107.8,
       111.7,
       117.4,
-      122.9,
-      129.5,
-      136.7,
-      143.7,
-      150.6
+      123.3,
+      130.5,
+      138.4,
+      145.8,
+      152.7
     ]
   },
   "water_temp_trend": "falling",
-  "flow_trend": "peak",
+  "flow_trend": "rising",
   "gauge": {
     "source": "CoCoRaHS volunteer gauges via NOAA ACIS; automated gauges from CDEC, OneShoreline and NOAA ACIS",
     "source_url": "https://data.rcc-acis.org/",
