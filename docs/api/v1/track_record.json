@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-25T08:04:24Z",
+  "generated_at": "2026-12-31T22:53:14Z",
   "rule_version": "0.2",
   "note": "Each county test that had a forecast logged for it. A result marked provisional comes from the county's weekly results file and is replaced by the state's copy when that arrives. Each forecast keeps the chance and level name it was issued with; the summary groups versions by level, since their cut-offs are the same. The stated shares come from the 2022-2026 record; with few tests, the shares here will swing a lot.",
   "tests": [
@@ -168,6 +168,39 @@
       "gauge_72h_inches": null,
       "gauge_name": null,
       "provisional": true
+    },
+    {
+      "date": "2026-12-28",
+      "result_mpn": 1467,
+      "compared_to_standard": "over",
+      "far_over": true,
+      "forecasts": {
+        "lead0": {
+          "level": "about 9 in 10",
+          "level_key": "very_high",
+          "chance": 0.914,
+          "rule_version": "0.2"
+        },
+        "lead1": {
+          "level": "about 9 in 10",
+          "level_key": "very_high",
+          "chance": 0.884,
+          "rule_version": "0.2"
+        },
+        "lead3": {
+          "level": "about 9 in 10",
+          "level_key": "very_high",
+          "chance": 0.902,
+          "rule_version": "0.2"
+        }
+      },
+      "rain_assumed_mm": 86.8,
+      "rain_recorded_mm": 39.3,
+      "level_with_recorded_rain": "about 9 in 10",
+      "level_key_with_recorded_rain": "very_high",
+      "gauge_72h_inches": 1.69,
+      "gauge_name": "Pacifica 1.9 S",
+      "provisional": true
     }
   ],
   "summary": [
@@ -205,9 +238,9 @@
       "lead_days": 0,
       "level": "about 9 in 10",
       "level_key": "very_high",
-      "tests": 0,
-      "over": 0,
-      "over_share": null,
+      "tests": 1,
+      "over": 1,
+      "over_share": 1.0,
       "stated_fail_share": 0.873,
       "stated_tests": 55
     },
@@ -245,8 +278,8 @@
       "lead_days": 1,
       "level": "about 9 in 10",
       "level_key": "very_high",
-      "tests": 1,
-      "over": 1,
+      "tests": 2,
+      "over": 2,
       "over_share": 1.0,
       "stated_fail_share": 0.873,
       "stated_tests": 55
@@ -285,9 +318,9 @@
       "lead_days": 3,
       "level": "about 9 in 10",
       "level_key": "very_high",
-      "tests": 0,
-      "over": 0,
-      "over_share": null,
+      "tests": 1,
+      "over": 1,
+      "over_share": 1.0,
       "stated_fail_share": 0.873,
       "stated_tests": 55
     }
